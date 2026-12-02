@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<!-- TEAMWORLD_APP -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team world</title>
+<style>
+/* VOICE calm and plain: one daily job at a time
+   IDEA the course site's sky band and cards, carried into the team site
+   PICTURE today's three cards with their own progress; the station map at setup; the live team room
+   COLOUR Brister and Memphis blue lead, sun-gold for the next action, teal and green for done
+   TYPE system sans; 13 / 15 / 17 / 26 px
+   LAYOUT band with week progress, tabs, then one card per daily job */
+:root{--navy:#1b365d;--blue:#004c97;--sky:#5b9be0;--sky-2:#9cc7f0;--tint:#eaf2fb;--tint-2:#d5e4f5;
+  --sun:#f2a93b;--sun-2:#ffd27a;--sunbg:#fff5e1;--sunink:#6b4400;--teal:#0e7480;--tealbg:#e1f2f3;
+  --ok:#23794f;--okbg:#e3f3ea;--coral:#c2462f;--coralbg:#fde9e4;--gray:#9ea2a2;--mgray:#d0d3d4;
+  --ink:#1b2330;--muted:#5a6270;--line:#e3e7ec;--soft:#f5f7fa;--focus:#5b9be0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+svg.i{width:20px;height:20px;flex:0 0 auto}
+.hidden{display:none!important}
+
+.band{color:#fff;background:radial-gradient(ellipse 60% 90% at 88% 10%,rgba(156,199,240,.45),transparent 60%),linear-gradient(155deg,var(--navy) 0%,#11417f 45%,var(--blue) 80%,#2f74c4 100%)}
+.band .wrap{padding-top:16px;padding-bottom:18px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.mark svg{width:20px;height:20px}
+.top h1{margin:0;font-size:22px;line-height:1.2}
+.who{font-size:14px;color:#c9daf0}
+.who b{color:#fff}
+.prog{margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px}
+.prog .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:#e3edf9}
+.prog .lab b{font-size:18px;color:#fff}
+.bar{height:8px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky-2),#fff);border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar.full i{background:linear-gradient(90deg,#7fd6a4,#c9f2da)}
+.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.tabs button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.tabs button:hover{background:rgba(255,255,255,.2)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
+
+main .wrap{padding-top:18px;padding-bottom:30px}
+.job{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.job b{color:var(--navy)}
+.job a{margin-left:auto;color:var(--blue);font-weight:700;text-decoration:none}
+.job a:hover{text-decoration:underline}
+.list{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--tint-2);box-shadow:0 6px 18px rgba(27,54,93,.08)}
+.head{display:flex;align-items:center;gap:14px}
+.tile{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.tile svg{width:24px;height:24px}
+.t-rec{background:linear-gradient(150deg,var(--sky-2),var(--sky));color:#fff}
+.t-sky{background:var(--tealbg);color:var(--teal)}
+.t-obs{background:var(--okbg);color:var(--ok)}
+.what{flex:1}
+.what b{display:block;font-size:17px;color:var(--navy)}
+.what span{font-size:14px;color:var(--muted)}
+.what span.ok{color:var(--ok);font-weight:600}.what span.late{display:block;color:var(--coral);font-weight:600}.what span.now{color:var(--sunink);font-weight:600}
+.ring{--p:0;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--navy)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.go{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:linear-gradient(150deg,var(--sun-2),var(--sun));color:#3d2600;text-decoration:none;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 3px 10px rgba(242,169,59,.35);transition:transform .15s,box-shadow .2s}
+.go:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(242,169,59,.45)}
+.go[disabled]{background:var(--soft);color:var(--muted);box-shadow:none;cursor:default;transform:none}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sky-2);background:#fff;color:var(--blue);text-decoration:none;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .2s}
+.ghost:hover{background:var(--tint)}
+.go svg,.ghost svg{width:18px;height:18px}
+.textbtn{border:0;background:none;padding:2px 0;color:var(--blue);font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.days{display:grid;gap:6px;margin-top:12px}
+.d{border:1px solid var(--line);border-radius:10px;padding:5px 2px 6px;text-align:center;font-size:12px;color:var(--muted)}
+.d b{display:block;font-size:13px;color:var(--navy)}
+.d.today{border:2px solid var(--sun);background:var(--sunbg)}
+.halves{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.h{width:14px;height:8px;border-radius:4px;background:#fff;border:1.5px solid var(--gray)}
+.h.on{background:var(--ok);border-color:var(--ok)}
+.h.miss{background:var(--soft);border-color:var(--mgray)}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--sunbg);border:1px solid #f6dca8;color:var(--sunink);font-size:15px}
+.note.ok{background:var(--okbg);border-color:#bfe2cc;color:#1d5a3b}
+.readings{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.readings th{font-size:12px;font-weight:700;color:var(--muted);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.readings td{text-align:right;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.readings th:first-child,.readings td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.hint a{color:var(--blue);font-weight:600}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);margin-top:10px}
+.field select,.field input,.field textarea{font-size:16px;color:var(--ink);padding:9px 10px;border:1px solid var(--mgray);border-radius:10px;background:#fff;width:100%}
+.field textarea{min-height:70px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.err{color:var(--coral);font-weight:600;font-size:14px;margin:8px 0 0}
+h2{font-size:15px;color:var(--navy);margin:0 0 6px}
+.frame{width:100%;border:1px solid var(--line);border-radius:12px}
+
+/* setup */
+.steps{display:flex;gap:6px;margin-top:12px}
+.steps i{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.22)}
+.steps i.on{background:#fff}
+.mapbox{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f4f6f3}
+.mapbox svg{display:block;width:100%;height:auto}
+.pt{cursor:pointer;outline:none}
+.pt .ring2{fill:none;stroke:var(--navy);opacity:0;transition:opacity .2s}
+.pt.sel .ring2,.pt:focus-visible .ring2{opacity:1}
+.pt:focus-visible .ring2{stroke:var(--focus)}
+.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.confirm{margin-top:12px;padding:14px;border-radius:14px;background:var(--tint);border:1px solid var(--tint-2)}
+.confirm b{color:var(--navy)}
+/* job room and team room */
+.qcard{background:linear-gradient(150deg,var(--tint),#fff);border:1px solid var(--tint-2)}
+.qcard .k{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.qcard p.q{margin:4px 0 0;font-size:17px;font-weight:600;color:var(--navy)}
+.gp{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--sunink);background:var(--sunbg);border:1px solid #f6dca8;border-radius:999px;padding:3px 10px}
+ol.steps2{margin:10px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.steps2 li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+ol.steps2 li:before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+ol.steps2 li.done{background:var(--okbg);border-color:#bfe2cc}
+ol.steps2 li.done:before{content:"\2713";background:var(--ok)}
+ol.steps2 li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
+ol.steps2 input{margin-top:4px;width:18px;height:18px;accent-color:var(--ok)}
+.dues{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.due{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.due b{display:block;color:var(--navy);font-size:15px}
+.rot{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.rot th,.rot td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.rot th{font-size:12px;color:var(--muted)}
+.rot tr.me td{background:var(--sunbg);font-weight:700;color:var(--sunink)}
+.rot td.now{font-weight:700;color:var(--navy)}
+#room-slot{margin-top:10px}
+ol.steps2 input{position:absolute;opacity:0;width:1px;height:1px}
+ol.steps2 li:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+ol.steps2 li label{flex-direction:column;gap:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.testbar{margin-top:24px;padding:10px 12px;border:1px dashed var(--mgray);border-radius:12px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.testbar input{font-size:13px;padding:4px 6px;border:1px solid var(--mgray);border-radius:8px}
+@media(max-width:600px){.top h1{font-size:20px}.d{font-size:11px}.readings{font-size:13px}.job a{margin-left:0}}
+/* Nature log for Team world, v1 */
+.nm { --nm-ink: #1f2933; --nm-soft: #52606d; --nm-line: #d9dee3; --nm-card: #ffffff;
+      --nm-gold: #b7791f; --nm-gold-bg: #fdf3dc; --nm-green: #2f6b3a; --nm-track: #eef1f4;
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--nm-ink); }
+.nm h3 { font-size: 1.05rem; margin: 0 0 .35rem; letter-spacing: .01em; }
+.nm-sub { color: var(--nm-soft); font-size: .88rem; margin: .2rem 0 .6rem; }
+.nm-error { color: #8a1c1c; font-size: .9rem; }
+
+/* card */
+.nm-card { background: var(--nm-card); border: 1px solid var(--nm-line); border-radius: 12px; padding: 1rem 1.1rem; }
+.nm-lead { margin: 0 0 .5rem; }
+.nm-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.nm-btn { display: inline-block; background: var(--nm-green); color: #fff; border: 0; border-radius: 8px;
+          padding: .5rem .9rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.nm-btn:hover { filter: brightness(1.08); }
+.nm-btn:focus-visible, .nm a:focus-visible, .nm input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.nm-btn-quiet { background: #fff; color: var(--nm-green); border: 1px solid var(--nm-green); }
+.nm-prog { height: 10px; background: var(--nm-track); border-radius: 6px; overflow: hidden; }
+.nm-prog-fill { display: block; height: 100%; background: var(--nm-green); transition: width .6s ease; }
+.nm-login { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; border-top: 1px solid var(--nm-line); padding-top: .7rem; }
+.nm-login label { font-size: .9rem; font-weight: 600; }
+.nm-login input { font: inherit; padding: .4rem .55rem; border: 1px solid #9aa5b1; border-radius: 6px; min-width: 12rem; }
+.nm-login .nm-sub { flex-basis: 100%; margin: 0; }
+
+/* team strip */
+.nm-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem;
+           grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.nm-tile a { display: flex; flex-direction: column; height: 100%; background: var(--nm-card); border: 1px solid var(--nm-line);
+             border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+.nm-tile a:hover { border-color: #9aa5b1; }
+.nm-tile img, .nm-nophoto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #e8ece9; }
+.nm-nophoto { display: flex; align-items: center; justify-content: center; color: var(--nm-soft); font-size: .85rem; }
+.nm-body { display: flex; flex-direction: column; gap: .1rem; padding: .45rem .55rem .55rem; }
+.nm-name { font-weight: 600; font-size: .92rem; }
+.nm-sci { font-style: italic; color: var(--nm-soft); font-size: .8rem; }
+.nm-meta, .nm-stage { font-size: .8rem; color: var(--nm-soft); }
+.nm-stage { color: var(--nm-green); }
+.nm-q { align-self: flex-start; margin-top: .25rem; font-size: .74rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; }
+.nm-q-research { background: #e3f1e6; color: #1f5130; }
+.nm-q-needs_id { background: #fff4d6; color: #6b4d00; }
+.nm-q-casual { background: #eceff3; color: #3e4c59; }
+.nm-more { display: inline-block; margin-top: .6rem; color: var(--nm-green); font-weight: 600; }
+
+/* race */
+.nm-race { background: var(--nm-card); border: 1px solid var(--nm-line); border-radius: 12px; padding: 1rem 1.1rem; }
+.nm-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.nm-bar { display: grid; grid-template-columns: 6.2rem 1fr 2.6rem; align-items: center; gap: .55rem; padding: .15rem .3rem; border-radius: 6px; }
+.nm-bar-label { font-size: .88rem; font-weight: 600; }
+.nm-bar-track { height: 14px; background: var(--nm-track); border-radius: 7px; overflow: hidden; }
+.nm-bar-fill { display: block; height: 100%; background: #7c9a83; border-radius: 7px; transition: width .8s ease; }
+.nm-bar-val { font-variant-numeric: tabular-nums; text-align: right; font-size: .88rem; }
+.nm-bar.is-lead .nm-bar-fill { background: var(--nm-green); }
+.nm-bar.is-mine { background: var(--nm-gold-bg); }
+.nm-bar.is-mine .nm-bar-fill { background: var(--nm-gold); }
+.nm-bar.is-mine .nm-bar-label::after { content: " (you)"; font-weight: 400; color: var(--nm-soft); }
+.nm-last { margin: .7rem 0 0; font-size: .88rem; color: var(--nm-soft); }
+@media (prefers-reduced-motion: reduce) { .nm-bar-fill, .nm-prog-fill { transition: none; } }
+
+/* ---- Team world look for the nature parts ---- */
+.nm{--nm-ink:var(--ink);--nm-soft:var(--muted);--nm-line:var(--line);--nm-green:var(--ok);--nm-gold:var(--sun);--nm-gold-bg:var(--sunbg);--nm-track:var(--line);font:inherit;color:var(--ink)}
+.nm-card,.nm-race{border-radius:16px;padding:14px 16px;transition:box-shadow .2s,border-color .2s}
+.nm-card:hover,.nm-race:hover{border-color:var(--tint-2);box-shadow:0 6px 18px rgba(27,54,93,.08)}
+.nm h3{font-size:17px;color:var(--navy);margin:0;letter-spacing:0}
+.nm-card h3{display:flex;align-items:center;gap:14px}
+.nm-card h3:before{content:"";flex:0 0 46px;height:46px;border-radius:12px;background:var(--okbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21v-8M12 13c0-4 2.5-6.5 7-7-.3 4.5-3 7-7 7zM12 15c0-3-2-5-6-5.5.3 3.4 2.4 5.5 6 5.5z' fill='none' stroke='%2323794f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat}
+.nm-lead{font-size:14px;color:var(--muted);margin:8px 0 0}
+.nm-sub,.nm-last{font-size:14px;color:var(--muted)}
+.nm-status{margin-top:8px}.nm-status:empty{display:none}
+.nm-prog{height:8px;border-radius:999px}.nm-prog-fill{border-radius:999px}
+.nm-actions{gap:8px;margin-top:12px;align-items:center}
+.nm-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:linear-gradient(150deg,var(--sun-2),var(--sun));color:#3d2600;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 3px 10px rgba(242,169,59,.35)}
+.nm-btn:hover{filter:none;box-shadow:0 6px 16px rgba(242,169,59,.45)}
+.nm-btn-quiet{border:1.5px solid var(--sky-2);background:#fff;color:var(--blue);padding:9px 18px;box-shadow:none}
+.nm-btn-quiet:hover{background:var(--tint);box-shadow:none}
+.nm-btn:focus-visible,.nm a:focus-visible,.nm input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nm-login{border-top-color:var(--line)}
+.nm-login label{font-size:14px;color:var(--muted)}
+.nm-login input{font-size:16px;padding:8px 10px;border:1px solid var(--mgray);border-radius:10px}
+.nm-who{margin:10px 0 0}
+.card .nm-team>h3{display:none}
+.card .nm-team .nm-sub{margin-top:0}
+.nm-tile a{border-radius:12px}
+.nm-stage{color:var(--ok)}
+.nm-more{color:var(--blue)}
+.nm-bar{grid-template-columns:5.6rem 1fr 2.6rem}
+.nm-bar-fill{background:var(--sky-2)}
+.nm-bar.is-lead .nm-bar-fill{background:var(--ok)}
+.nm-bar.is-mine{background:var(--sunbg)}
+.nm-bar.is-mine .nm-bar-fill{background:var(--sun)}
+.nm-race>.nm-sub{margin:4px 0 10px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- v14: the team room on one screen ---------- */
+body.wide .wrap{max-width:1280px}
+body.wide .band .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+body.wide #bandExtra{display:flex;align-items:center;gap:14px;flex:1 1 520px;justify-content:flex-end;flex-wrap:wrap}
+body.wide .prog{margin:0;padding:6px 12px;flex:1 1 260px;max-width:420px}
+body.wide .prog .lab{font-size:13px}body.wide .prog .lab b{font-size:15px}
+body.wide .tabs{margin:0}
+body.wide main .wrap{padding-top:12px;padding-bottom:12px}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"stage side" "tiles tiles" "strip strip";gap:12px}
+.stage{grid-area:stage;position:relative;border-radius:18px;overflow:hidden;background:#1b365d;min-height:300px;height:clamp(260px,calc(100vh - 330px),470px);box-shadow:0 10px 30px rgba(27,54,93,.18)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;background:rgba(10,18,32,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.cap b{font-weight:700}
+.loc{position:absolute;right:12px;top:12px;width:132px;height:auto;background:rgba(10,18,32,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px;padding:6px}
+.side{grid-area:side;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:#fff}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.dial{margin:0;text-align:center}
+.dial svg{width:100%;max-width:92px;height:auto;display:block;margin:0 auto -6px}
+.dial figcaption{display:flex;flex-direction:column;line-height:1.15}
+.dial b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial b small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.dial span{font-size:12.5px;color:var(--muted);font-weight:600}
+.dial em{font-style:normal;font-size:12px;color:var(--teal)}
+.k.dew{display:inline-block;width:10px;height:2px;background:var(--teal);vertical-align:middle;margin-right:4px}
+.src{margin:2px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.recbox{display:flex;align-items:center;gap:12px;margin-top:auto}
+.rec{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;min-width:124px;padding:11px 16px;border-radius:14px;font-size:17px;font-weight:800;letter-spacing:.02em;color:#3d2600;background:linear-gradient(150deg,var(--sun-2),var(--sun));box-shadow:0 6px 18px rgba(242,169,59,.4);transition:transform .15s,box-shadow .15s}
+.rec:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(242,169,59,.5)}
+.rec[disabled]{background:var(--soft);color:var(--muted);box-shadow:none;cursor:default;transform:none}
+.rec svg{width:20px;height:20px}
+.recst{display:flex;flex-direction:column;font-size:13px;color:var(--muted);line-height:1.3}
+.recst b{font-size:14px;color:var(--ink)}
+.recst .ok{color:var(--ok);display:inline-flex;align-items:center;gap:4px}.recst .ok svg{width:14px;height:14px}
+.late{color:var(--coral);font-style:normal;font-weight:600}
+.side .days{margin-top:0;gap:4px}
+.side .d{font-size:11px;padding:4px 2px}
+.side .d b{font-size:11px}
+.tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile2{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:box-shadow .2s,border-color .2s}
+.tile2:hover{border-color:var(--tint-2);box-shadow:0 6px 18px rgba(27,54,93,.08)}
+.th{display:flex;align-items:center;gap:10px}
+.tic{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.t-sky2 .tic{background:var(--tint);color:var(--blue)}.t-anc .tic{background:var(--okbg);color:var(--ok)}.t-sea .tic{background:var(--sunbg);color:#9a6200}.t-nat .tic{background:var(--tealbg);color:var(--teal)}
+.tt{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.tt b{font-size:14.5px}.tt span{font-size:12.5px;color:var(--muted)}
+.th .ring{width:38px;height:38px}.th .ring span{width:29px;height:29px;font-size:11px}
+.tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.tb .hint{margin:0;font-size:12.5px}
+.go.sm,.ghost.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.strip{grid-area:strip;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--soft);min-height:62px}
+.sl{font-size:13px;white-space:nowrap;color:var(--navy)}
+.nm-strip{flex:1;overflow:hidden}
+.nm-strip .nm-sub,.nm-strip .nm-more,.nm-strip h3{display:none}
+.nm-strip .nm-grid{grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);grid-template-columns:none;overflow-x:auto;scrollbar-width:thin}
+.nm-strip .nm-tile a{flex-direction:row;align-items:center}
+.nm-strip .nm-tile img,.nm-strip .nm-nophoto{width:44px;height:44px;aspect-ratio:auto;flex:0 0 44px;border-radius:8px}
+.nm-strip .nm-body{padding:2px 8px}.nm-strip .nm-sci,.nm-strip .nm-stage,.nm-strip .nm-q{display:none}
+.nm-strip .nm-error,.nm-strip>p{font-size:13px;color:var(--muted);margin:0}
+.scrim{position:fixed;inset:0;background:rgba(10,18,32,.45);z-index:20}
+.dlg{position:fixed;z-index:21;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 24px 60px rgba(10,18,32,.35)}
+.dlg h2{margin:0 0 4px;font-size:19px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--sky);background:var(--tint)}
+.opt input{margin-top:4px}
+.opt span{display:flex;flex-direction:column}.opt em{font-style:normal;font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.mapbox svg{max-height:52vh;width:auto;max-width:100%;margin:0 auto}
+@media(max-width:980px){.room{grid-template-columns:1fr;grid-template-areas:"stage" "side" "tiles" "strip"}.stage{height:300px}.tiles{grid-template-columns:1fr 1fr}.gauges{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.gauges{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.loc{width:96px}}
+@media (prefers-reduced-motion: reduce){.rec,.tile2{transition:none}}
+
+.side .d{padding:3px 2px}.side .halves{margin-top:2px}
+.side .days .d b{display:block;line-height:1.1}
+.nm-strip .nm-tile a{padding:0;min-height:0}.nm-strip .nm-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.nm-strip .nm-meta{font-size:11.5px;white-space:nowrap}
+.nm-strip .nm-tile img,.nm-strip .nm-nophoto{width:38px;height:38px;flex-basis:38px}
+.strip{min-height:54px;padding:6px 12px}
+.src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile2{padding:9px 12px;gap:6px}
+.stage{height:auto;min-height:clamp(260px,calc(100vh - 330px),470px);align-self:stretch}
+.nm-strip .nm-team:has(.nm-grid:empty) .nm-sub{display:block;margin:0;font-size:13px}
+.namebtn{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;margin-left:4px}.namebtn:hover{background:rgba(255,255,255,.28)}
+
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloudsun" viewBox="0 0 32 32"><circle cx="12" cy="11" r="5" fill="#ffd27a"/><path d="M10 25h13a5 5 0 0 0 .6-10 7 7 0 0 0-13.2 1.6A4.2 4.2 0 0 0 10 25z" fill="#fff"/></symbol>
+  <symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="1.8" fill="currentColor"/><path d="M12 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.3A3.4 3.4 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="band"><div class="wrap">
+  <div class="top"><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-cloudsun"/></svg></div>
+    <div><h1 id="title">Team world</h1><div class="who" id="who"></div></div></div>
+  <div id="bandExtra"></div>
+</div></div>
+<main><div class="wrap" id="main"></div></main>
+<script>
+/* Nature log for Team world (ESCI 1010), v1.
+   Plain script (no modules). Reads the class iNaturalist projects live.
+   Exposes window.NatureModule: init, mountCard, mountTeam, mountRace, classWeek, weekOf. */
+(function (global) {
+  'use strict';
+
+  var cfg = {
+    API: 'https://api.inaturalist.org/v1',
+    SITE: 'https://www.inaturalist.org',
+    CLASS_PROJECT: '',      // umbrella project (slug or id) that holds every team project
+    TEAMS: [],              // [{team: 1, project: 'slug-or-id', size: 4}, ...]
+    NATURE_WEEKS: [],       // course weeks where nature observations are required
+    REQUIRED_PER_WEEK: 3,
+    TZ: 'America/Chicago',
+    CACHE_MIN: 10,          // minutes a live answer is reused
+    GAP_MS: 350,            // pause between calls (iNaturalist asks for 60 a minute or fewer)
+    fetchJSON: null         // optional stand-in for fetch (review copy and tests)
+  };
+
+  /* ---------- small helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function qs(p) {
+    return Object.keys(p).filter(function (k) { return p[k] !== undefined && p[k] !== null && p[k] !== ''; })
+      .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
+  }
+  function fmt1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+
+  /* Dates in Memphis time. Dates are carried as 'YYYY-MM-DD'. */
+  function todayStr(now) {
+    var d = now || new Date();
+    return new Intl.DateTimeFormat('en-CA', { timeZone: cfg.TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  }
+  function addDays(s, n) {
+    var d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function weekOf(dayStr) {           // Monday to Sunday holding dayStr
+    var dow = new Date(dayStr + 'T12:00:00Z').getUTCDay();   // 0 = Sunday
+    var mon = addDays(dayStr, -((dow + 6) % 7));
+    return { d1: mon, d2: addDays(mon, 6) };
+  }
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function dayName(s) { return s ? DAYS[new Date(s.slice(0, 10) + 'T12:00:00Z').getUTCDay()] : ''; }
+
+  /* ---------- cache (browser storage may be blocked inside Canvas; memory is the fallback) ---------- */
+  var mem = {};
+  function cacheGet(key) {
+    var hit = mem[key];
+    if (!hit) { try { hit = JSON.parse(localStorage.getItem('nm:' + key) || 'null'); } catch (e) { hit = null; } }
+    if (hit && hit.until > Date.now()) return hit.data;
+    return null;
+  }
+  function cacheSet(key, data, minutes) {
+    var rec = { until: Date.now() + minutes * 60000, data: data };
+    mem[key] = rec;
+    try { localStorage.setItem('nm:' + key, JSON.stringify(rec)); } catch (e) { /* storage full or blocked */ }
+  }
+
+  /* ---------- calls to iNaturalist, one at a time ---------- */
+  var line = Promise.resolve();
+  function getJSON(path, params, minutes) {
+    var url = cfg.API + path + (params ? '?' + qs(params) : '');
+    var hit = cacheGet(url);
+    if (hit) return Promise.resolve(hit);
+    var run = line.then(function () {
+      if (cfg.fetchJSON) return cfg.fetchJSON(url);
+      return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('iNaturalist answered ' + r.status);
+        return r.json();
+      });
+    }).then(function (j) { cacheSet(url, j, minutes || cfg.CACHE_MIN); return j; });
+    line = run.catch(function () {}).then(function () { return wait(cfg.GAP_MS); });
+    return run;
+  }
+
+  /* ---------- annotations: ids are looked up from iNaturalist's own list, never typed in ---------- */
+  var termsP = null;
+  function terms() {
+    if (!termsP) {
+      termsP = getJSON('/controlled_terms', null, 60 * 24 * 7).then(function (j) {
+        var map = {};
+        (j.results || []).forEach(function (a) {
+          var vals = {};
+          (a.values || []).forEach(function (v) { vals[v.id] = v.label; });
+          map[a.id] = { label: a.label, values: vals };
+        });
+        return map;
+      }).catch(function () { termsP = null; return {}; });
+    }
+    return termsP;
+  }
+  var PLAIN = {
+    'leaves': { 'breaking leaf buds': 'leaf buds opening', 'green leaves': 'green leaves',
+      'colored leaves': 'colored leaves', 'no live leaves': 'no live leaves' },
+    'flowers and fruits': { 'flowers': 'in flower', 'fruits or seeds': 'fruit or seeds',
+      'flower buds': 'flower buds', 'no flowers or fruits': 'no flowers or fruit' },
+    'plant phenology': { 'flowering': 'in flower', 'flower budding': 'flower buds',
+      'fruiting': 'fruit', 'no evidence of flowering': 'no flowers' }
+  };
+  var SHOWN = { 'leaves': 'Leaves', 'flowers and fruits': 'Flowers', 'plant phenology': 'Flowers', 'life stage': 'Life stage' };
+  var LEAF_STAGE = { 'breaking leaf buds': 'buds', 'green leaves': 'green', 'colored leaves': 'colored', 'no live leaves': 'bare' };
+
+  function decode(o, tmap) {
+    var out = { notes: [], leaf: null, flower: null, life: null };
+    (o.annotations || []).forEach(function (a) {
+      if (a.vote_score != null && a.vote_score < 0) return;      // voted down by others
+      var t = tmap[a.controlled_attribute_id]; if (!t) return;
+      var attr = String(t.label || '').toLowerCase();
+      var val = String(t.values[a.controlled_value_id] || '').toLowerCase();
+      if (!val || !SHOWN[attr]) return;                          // only leaves, flowers and life stage
+      var words = (PLAIN[attr] && PLAIN[attr][val]) || val;
+      out.notes.push(SHOWN[attr] + ': ' + words);
+      if (attr === 'leaves') out.leaf = LEAF_STAGE[val] || null;
+      if (SHOWN[attr] === 'Flowers') out.flower = words;
+      if (attr === 'life stage') out.life = val;
+    });
+    return out;
+  }
+
+  var GRADE = {
+    research: { text: 'Research Grade', tip: 'At least two people agree on what it is.' },
+    needs_id: { text: 'Needs ID', tip: 'Waiting for others to check what it is.' },
+    casual: { text: 'Casual', tip: 'Planted or captive, or missing a photo, date or place.' }
+  };
+
+  function simplify(o, tmap) {
+    var t = o.taxon || {};
+    var photo = o.photos && o.photos[0] ? o.photos[0] : null;
+    var ll = o.geojson && o.geojson.coordinates ? o.geojson.coordinates : null;
+    var d = decode(o, tmap);
+    return {
+      id: o.id,
+      url: o.uri || (cfg.SITE + '/observations/' + o.id),
+      date: o.observed_on || (o.time_observed_at || '').slice(0, 10),
+      who: o.user ? o.user.login : '',
+      common: t.preferred_common_name || '',
+      sci: t.name || '',
+      group: t.iconic_taxon_name || '',
+      taxonId: t.id || null,
+      grade: o.quality_grade || 'needs_id',
+      photo: photo ? String(photo.url || '').replace('/square.', '/medium.') : '',
+      credit: photo ? (photo.attribution || '') : '',
+      sound: !!(o.sounds && o.sounds.length),
+      lng: ll ? ll[0] : null, lat: ll ? ll[1] : null,
+      notes: d.notes, leaf: d.leaf, flower: d.flower, life: d.life
+    };
+  }
+
+  /* ---------- data ---------- */
+  function teamOf(n) {
+    for (var i = 0; i < cfg.TEAMS.length; i++) if (String(cfg.TEAMS[i].team) === String(n)) return cfg.TEAMS[i];
+    return null;
+  }
+  function wk(ctx) { return weekOf(ctx && ctx.today ? ctx.today : todayStr()); }
+
+  function teamWeek(team, w) {         // every observation the team posted this week, newest first
+    return Promise.all([terms(), getJSON('/observations', {
+      project_id: team.project, d1: w.d1, d2: w.d2, order_by: 'observed_on', order: 'desc',
+      per_page: 48, locale: 'en'
+    })]).then(function (r) {
+      return { total: r[1].total_results || 0, list: (r[1].results || []).map(function (o) { return simplify(o, r[0]); }) };
+    });
+  }
+  function ownCount(team, login, w) {
+    if (!login) return Promise.resolve(null);
+    return getJSON('/observations', { project_id: team.project, user_login: login, d1: w.d1, d2: w.d2, per_page: 0 })
+      .then(function (j) { return j.total_results || 0; });
+  }
+  function raceWeek(w, minutes) {       // per-member count for every team; wild, with photo or sound
+    return Promise.all(cfg.TEAMS.map(function (t) {
+      return getJSON('/observations', { project_id: t.project, d1: w.d1, d2: w.d2, verifiable: 'true', per_page: 0 }, minutes)
+        .then(function (j) {
+          var n = j.total_results || 0, size = Math.max(1, Number(t.size) || 4);
+          return { team: t.team, n: n, size: size, per: n / size };
+        });
+    })).then(function (rows) {
+      return rows.sort(function (a, b) { return b.per - a.per || Number(a.team) - Number(b.team); });
+    });
+  }
+  /* Whole class, one week, for the room and the 3D world. opts.grade: 'research' to keep only checked IDs. */
+  function classWeek(opts) {
+    opts = opts || {};
+    var w = opts.d1 ? { d1: opts.d1, d2: opts.d2 } : wk(opts);
+    return Promise.all([terms(), getJSON('/observations', {
+      project_id: cfg.CLASS_PROJECT, d1: w.d1, d2: w.d2, quality_grade: opts.grade || '',
+      iconic_taxa: opts.group || '', per_page: 200, order_by: 'observed_on', locale: 'en'
+    })]).then(function (r) { return (r[1].results || []).map(function (o) { return simplify(o, r[0]); }); });
+  }
+
+  /* ---------- views ---------- */
+  function errorLine(box) {
+    box.innerHTML = '';
+    box.appendChild(el('p', 'nm-error', 'Nature observations are not loading right now. Try again in a few minutes.'));
+  }
+
+  function mountCard(box, ctx) {
+    box.innerHTML = '';
+    box.classList.add('nm');
+    var team = teamOf(ctx.team), w = wk(ctx);
+    var required = cfg.NATURE_WEEKS.indexOf(Number(ctx.week)) !== -1;
+    var card = el('section', 'nm-card');
+    card.setAttribute('aria-labelledby', 'nm-card-h');
+    var h = el('h3', null, 'Nature'); h.id = 'nm-card-h'; card.appendChild(h);
+    card.appendChild(el('p', 'nm-lead', required
+      ? 'This week your team observation is nature: ' + cfg.REQUIRED_PER_WEEK + ' needed.'
+      : 'Not required this week. Every plant, bird or butterfly you post fills in the team world.'));
+    var status = el('div', 'nm-status'); card.appendChild(status);
+
+    var acts = el('div', 'nm-actions');
+    var post = el('a', 'nm-btn', 'Post on iNaturalist');
+    post.href = cfg.SITE + '/observations/upload'; post.target = '_blank'; post.rel = 'noopener';
+    acts.appendChild(post);
+    if (team) {
+      var join = el('a', 'nm-btn nm-btn-quiet', 'Team ' + team.team + ' project');
+      join.href = cfg.SITE + '/projects/' + team.project; join.target = '_blank'; join.rel = 'noopener';
+      acts.appendChild(join);
+    }
+    card.appendChild(acts);
+
+    if (!ctx.login) {
+      var f = el('form', 'nm-login');
+      var lab = el('label', null, 'Your iNaturalist username');
+      var inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
+      inp.id = 'nm-login-in'; lab.htmlFor = 'nm-login-in'; inp.maxLength = 40;
+      var b = el('button', 'nm-btn', 'Save'); b.type = 'submit';
+      var msg = el('p', 'nm-sub');
+      f.appendChild(lab); f.appendChild(inp); f.appendChild(b); f.appendChild(msg);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = inp.value.trim();
+        if (!/^[A-Za-z0-9_-]{2,40}$/.test(v)) { msg.textContent = 'Use the username shown on your iNaturalist profile (letters, numbers, - or _).'; return; }
+        ctx.login = v;
+        if (typeof ctx.onLogin === 'function') ctx.onLogin(v);
+        mountCard(box, ctx);
+      });
+      card.appendChild(f);
+    }
+    box.appendChild(card);
+
+    if (!team) { status.textContent = 'Your team is not set up for nature observations yet.'; return Promise.resolve(); }
+    status.textContent = 'Loading…';
+    return ownCount(team, ctx.login, w).then(function (n) {
+      status.innerHTML = '';
+      if (n == null) { status.textContent = 'Save your username to see your count.'; return; }
+      if (required) {
+        var need = cfg.REQUIRED_PER_WEEK, done = Math.min(n, need);
+        var bar = el('div', 'nm-prog');
+        bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', String(need)); bar.setAttribute('aria-valuenow', String(done));
+        bar.setAttribute('aria-label', 'Nature observations this week');
+        var fill = el('span', 'nm-prog-fill'); fill.style.width = (100 * done / need) + '%';
+        bar.appendChild(fill); status.appendChild(bar);
+        status.appendChild(el('p', 'nm-sub', n >= need
+          ? 'Done: ' + n + ' posted this week. Extra ones still count for your team in the race.'
+          : done + ' of ' + need + ' posted this week.'));
+      } else {
+        status.appendChild(el('p', 'nm-sub', 'You this week: ' + n + ' posted.'));
+      }
+    }).catch(function () { status.textContent = 'Your count is not loading right now.'; });
+  }
+
+  function tile(o) {
+    var li = el('li', 'nm-tile');
+    var a = el('a'); a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+    var name = o.common || o.sci || 'Not named yet';
+    if (o.photo) {
+      var img = el('img'); img.src = o.photo; img.loading = 'lazy';
+      img.alt = name + ', posted by ' + o.who; if (o.credit) img.title = o.credit;
+      a.appendChild(img);
+    } else {
+      var ph = el('span', 'nm-nophoto', o.sound ? 'Sound recording' : 'No photo');
+      a.appendChild(ph);
+    }
+    var body = el('span', 'nm-body');
+    body.appendChild(el('span', 'nm-name', name));
+    if (o.common && o.sci) body.appendChild(el('span', 'nm-sci', o.sci));
+    body.appendChild(el('span', 'nm-meta', o.who + ' · ' + dayName(o.date)));
+    o.notes.forEach(function (n) { body.appendChild(el('span', 'nm-stage', n)); });
+    var g = GRADE[o.grade] || GRADE.needs_id;
+    var q = el('span', 'nm-q nm-q-' + o.grade, g.text); q.title = g.tip;
+    body.appendChild(q);
+    a.appendChild(body); li.appendChild(a);
+    return li;
+  }
+
+  function mountTeam(box, ctx) {
+    box.innerHTML = '';
+    box.classList.add('nm');
+    var team = teamOf(ctx.team), w = wk(ctx);
+    var sec = el('section', 'nm-team');
+    sec.setAttribute('aria-labelledby', 'nm-team-h');
+    var h = el('h3', null, team ? 'Team ' + team.team + ' this week' : 'Your team this week'); h.id = 'nm-team-h';
+    sec.appendChild(h);
+    var sub = el('p', 'nm-sub', 'Loading…'); sec.appendChild(sub);
+    var grid = el('ul', 'nm-grid'); sec.appendChild(grid);
+    box.appendChild(sec);
+    if (!team) { sub.textContent = 'Your team is not set up for nature observations yet.'; return Promise.resolve(); }
+    return teamWeek(team, w).then(function (r) {
+      var rg = r.list.filter(function (o) { return o.grade === 'research'; }).length;
+      sub.textContent = r.total === 0
+        ? 'Nothing yet this week. Your posts show here a few minutes after you share them.'
+        : r.total + ' observation' + (r.total === 1 ? '' : 's') + (r.total > r.list.length ? ' (newest ' + r.list.length + ' shown)' : '') +
+          ' · ' + rg + ' Research Grade so far';
+      r.list.forEach(function (o) { grid.appendChild(tile(o)); });
+      if (r.total > r.list.length) {
+        var more = el('a', 'nm-more', 'See all on iNaturalist');
+        more.href = cfg.SITE + '/observations?project_id=' + encodeURIComponent(team.project) + '&d1=' + w.d1 + '&d2=' + w.d2;
+        more.target = '_blank'; more.rel = 'noopener';
+        sec.appendChild(more);
+      }
+    }).catch(function () { errorLine(box); });
+  }
+
+  function mountRace(box, ctx) {
+    box.innerHTML = '';
+    box.classList.add('nm');
+    var w = wk(ctx);
+    var sec = el('section', 'nm-race');
+    sec.setAttribute('aria-labelledby', 'nm-race-h');
+    var h = el('h3', null, 'Nature race' + (ctx.week ? ' · Week ' + ctx.week : '')); h.id = 'nm-race-h';
+    sec.appendChild(h);
+    sec.appendChild(el('p', 'nm-sub', 'Wild plants and animals posted with a photo or sound, per team member. Starts over every Monday. Not graded.'));
+    var list = el('ol', 'nm-bars'); sec.appendChild(list);
+    var last = el('p', 'nm-last'); sec.appendChild(last);
+    box.appendChild(sec);
+    if (!cfg.TEAMS.length) { last.textContent = 'Teams are not set up yet.'; return Promise.resolve(); }
+    list.appendChild(el('li', 'nm-sub', 'Loading…'));
+    return raceWeek(w).then(function (rows) {
+      list.innerHTML = '';
+      var top = rows.length ? rows[0].per : 0;
+      if (top === 0) list.appendChild(el('li', 'nm-sub', 'No observations yet this week. The first one puts your team in front.'));
+      rows.forEach(function (r, i) {
+        var li = el('li', 'nm-bar' + (String(r.team) === String(ctx.team) ? ' is-mine' : '') + (i === 0 && top > 0 ? ' is-lead' : ''));
+        li.appendChild(el('span', 'nm-bar-label', 'Team ' + r.team));
+        var track = el('span', 'nm-bar-track'); track.setAttribute('aria-hidden', 'true');
+        var fill = el('span', 'nm-bar-fill'); fill.style.width = (top > 0 ? 100 * r.per / top : 0) + '%';
+        track.appendChild(fill); li.appendChild(track);
+        var val = el('span', 'nm-bar-val', fmt1(r.per));
+        val.setAttribute('aria-label', fmt1(r.per) + ' per member, ' + r.n + ' in all');
+        val.title = r.n + ' observations, ' + r.size + ' members';
+        li.appendChild(val);
+        list.appendChild(li);
+      });
+      // last week's leader: counts no longer change much, so keep the answer for a day
+      var prev = { d1: addDays(w.d1, -7), d2: addDays(w.d2, -7) };
+      return raceWeek(prev, 60 * 24).then(function (p) {
+        if (p.length && p[0].per > 0) last.textContent = 'Last week: Team ' + p[0].team + ' led with ' + fmt1(p[0].per) + ' per member.';
+      }).catch(function () {});
+    }).catch(function () { errorLine(box); });
+  }
+
+  global.NatureModule = {
+    init: function (o) { Object.keys(o || {}).forEach(function (k) { cfg[k] = o[k]; }); return cfg; },
+    mountCard: mountCard,
+    mountTeam: mountTeam,
+    mountRace: mountRace,
+    classWeek: classWeek,   // e.g. classWeek({grade: 'research', group: 'Plantae'}) -> [{taxonId, sci, leaf, lat, lng, date, ...}]
+    weekOf: weekOf,
+    today: todayStr,
+    _decode: decode, _simplify: simplify
+  };
+})(window);
+
+</script>
+
+
+<script>
+/* Station scene for the team room: the sky and ground at the student's weather station, drawn from live conditions.
+   Scene.mount(canvas) ; Scene.set(cond) with cond = {lat, lon, low, mid, high (cloud cover %), vis (m), code (WMO weather code),
+   wspd (mph), wdir (deg, from), temp (°F), time (Date)}. Facing south: east is on the left, west on the right. */
+(function (G) {
+  "use strict";
+  var cv, cx, W = 0, H = 0, DPR = 1, C = null, layers = null, trees = null, stars = null, ridge = null, t0 = performance.now(), raf = 0, lastKey = "";
+  var reduce = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- sun position (NOAA approximation) ---------- */
+  function sun(d, lat, lon) {
+    var rad = Math.PI / 180, jd = d.getTime() / 864e5 + 2440587.5, n = jd - 2451545.0;
+    var L = (280.46 + 0.9856474 * n) % 360, g = (357.528 + 0.9856003 * n) % 360;
+    var lam = L + 1.915 * Math.sin(g * rad) + 0.02 * Math.sin(2 * g * rad), eps = 23.439 - 0.0000004 * n;
+    var ra = Math.atan2(Math.cos(eps * rad) * Math.sin(lam * rad), Math.cos(lam * rad)), dec = Math.asin(Math.sin(eps * rad) * Math.sin(lam * rad));
+    var gmst = (18.697374558 + 24.06570982441908 * n) % 24, lst = (gmst * 15 + lon) * rad, ha = lst - ra;
+    var el = Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha));
+    var az = Math.atan2(-Math.sin(ha), Math.tan(dec) * Math.cos(lat * rad) - Math.sin(lat * rad) * Math.cos(ha));
+    return { el: el / rad, az: (az / rad + 360) % 360 };
+  }
+
+  /* ---------- noise ---------- */
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+  function valueNoise(w, h, cell, seed) { // tileable value noise, smooth
+    var r = rng(seed), gw = Math.max(1, Math.round(w / cell)); cell = w / gw; var gh = Math.ceil(h / cell) + 1, g = [];
+    for (var i = 0; i < gw * gh; i++) g.push(r());
+    var out = new Float32Array(w * h);
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var fx = x / cell, fy = y / cell, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
+      tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+      var a = g[(iy % gh) * gw + ix % gw], b = g[(iy % gh) * gw + (ix + 1) % gw], c = g[((iy + 1) % gh) * gw + ix % gw], d = g[((iy + 1) % gh) * gw + (ix + 1) % gw];
+      out[y * w + x] = a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+    }
+    return out;
+  }
+  function fbm(w, h, base, oct, seed, stretch) {
+    var acc = new Float32Array(w * h), amp = 1, tot = 0, cell = base;
+    for (var o = 0; o < oct; o++) {
+      var n = valueNoise(w, h, Math.max(2, cell), seed + o * 101);
+      for (var i = 0; i < acc.length; i++) acc[i] += n[i] * amp;
+      tot += amp; amp *= 0.5; cell /= 2;
+    }
+    for (var j = 0; j < acc.length; j++) acc[j] /= tot;
+    return acc;
+  }
+  var NOISE = null;
+  function noiseSet() {
+    if (NOISE) return NOISE;
+    NOISE = { low: fbm(1024, 256, 150, 6, 7), mid: fbm(1024, 160, 56, 6, 31), high: fbm(1024, 96, 220, 5, 77) };
+    return NOISE;
+  }
+
+  /* ---------- colours ---------- */
+  function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function rgb(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (a == null ? 1 : a) + ")"; }
+  function skyCols(el, oc) {
+    var day = [[47, 104, 176], [164, 200, 232]], gold = [[58, 98, 160], [242, 178, 116]], dusk = [[24, 40, 78], [214, 120, 86]], night = [[6, 10, 24], [24, 33, 60]];
+    var top, hor;
+    if (el > 12) { top = day[0]; hor = day[1]; }
+    else if (el > 0) { var f = el / 12; top = mix(gold[0], day[0], f); hor = mix(gold[1], day[1], f); }
+    else if (el > -7) { var g = (el + 7) / 7; top = mix(dusk[0], gold[0], g); hor = mix(dusk[1], gold[1], g); }
+    else if (el > -14) { var h = (el + 14) / 7; top = mix(night[0], dusk[0], h); hor = mix(night[1], dusk[1], h); }
+    else { top = night[0]; hor = night[1]; }
+    var light = Math.max(0, Math.min(1, (el + 8) / 20));
+    var grey = mix([22, 25, 31], [150, 156, 164], light), greyH = mix([30, 33, 40], [178, 183, 189], light);
+    return { top: mix(top, grey, oc * 0.85), hor: mix(hor, greyH, oc * 0.8), light: light };
+  }
+  function cloudLit(el, light, under) { // colour of a cloud's lit side and its base
+    var lit = el > 8 ? [250, 250, 252] : el > 0 ? mix([255, 196, 150], [250, 250, 252], el / 8) : el > -7 ? mix([96, 80, 88], [255, 170, 130], (el + 7) / 7) : [92, 80, 78];
+    var base = mix([48, 42, 46], [118, 124, 136], light);
+    return under ? base : lit;
+  }
+
+  /* ---------- cloud layers (rebuilt when the conditions change) ---------- */
+  function buildLayers() {
+    var N = noiseSet(), s = C ? sun(C.time || new Date(), C.lat, C.lon) : { el: 30, az: 180 }, sc = skyCols(s.el, 0);
+    function make(field, w, h, cover, softness, under, darkBase, alphaMax) {
+      var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"), img = x.createImageData(w, h);
+      var srt = Array.prototype.slice.call(field).sort(function (a, b) { return a - b; }), cv0 = Math.max(0, Math.min(1, cover / 100));
+      var q = srt[Math.min(srt.length - 1, Math.floor((1 - cv0) * srt.length))], lit = cloudLit(s.el, sc.light, false), base = cloudLit(s.el, sc.light, true);
+      var prof = function (y, i) { var f = y / h, cut = 0.64 + 0.05 * Math.sin(i / 37) + 0.04 * field[Math.floor(h * 0.5) * w + i]; return under ? (f < cut ? 1 : Math.max(0, 1 - (f - cut) / 0.05)) : 1; };
+      for (var i = 0; i < w; i++) { var run = 0;
+        for (var y = 0; y < h; y++) {
+          var v = field[y * w + i] * prof(y, i), a = Math.max(0, Math.min(1, (v - q) / softness + 0.5));
+          if (cover <= 2) a = 0; if (cover >= 97) a = Math.max(a, 0.92);
+          var dens = Math.max(0, Math.min(1, (v - q) / 0.12)), shade = darkBase ? Math.min(1, dens * 0.55 + (y / h) * (under ? 0.75 : 0.35)) : 0;
+          var col = mix(lit, base, shade * (under ? 0.95 : 0.55));
+          var ef = Math.min(1, y / (h * 0.2), (h - 1 - y) / (h * 0.2)); a *= ef * ef * (3 - 2 * ef);
+          var p = (y * w + i) * 4; img.data[p] = col[0]; img.data[p + 1] = col[1]; img.data[p + 2] = col[2]; img.data[p + 3] = a * 255 * alphaMax;
+        } }
+      x.putImageData(img, 0, 0); return c;
+    }
+    var low = C ? C.low : 20, mid = C ? C.mid : 10, high = C ? C.high : 20;
+    layers = {
+      high: make(N.high, 1024, 96, high, 0.08, false, false, 0.6),
+      mid: make(N.mid, 1024, 160, mid, 0.035, false, true, 0.92),
+      low: make(N.low, 1024, 256, low, 0.045, true, true, 0.98)
+    };
+  }
+
+  /* ---------- trees (branching, leaf state by date) ---------- */
+  function growTree(seed, x, h, kind) {
+    var r = rng(seed), segs = [], tips = [];
+    function br(x0, y0, ang, len, wid, depth, hfrac) {
+      var x1 = x0 + Math.cos(ang) * len, y1 = y0 - Math.sin(ang) * len;
+      segs.push([x0, y0, x1, y1, wid, hfrac]);
+      if (depth <= 0 || len < 4) { tips.push([x1, y1, hfrac]); return; }
+      var n = kind === "oak" ? 3 : 2;
+      for (var i = 0; i < n; i++) {
+        var spread = kind === "oak" ? 0.75 : 0.55, a = ang + (r() - 0.5) * spread * 2 + (i - (n - 1) / 2) * 0.35;
+        a = a * 0.85 + (Math.PI / 2) * 0.15;
+        br(x1, y1, a, len * (0.68 + r() * 0.12), wid * 0.66, depth - 1, Math.min(1, hfrac + len / h));
+      }
+      if (r() < 0.45 && depth > 2) br(x1, y1, ang + (r() - 0.5) * 1.4, len * 0.5, wid * 0.5, depth - 2, hfrac + len / h);
+    }
+    br(x, 0, Math.PI / 2 + (r() - 0.5) * 0.08, h * 0.3, h * 0.045, kind === "oak" ? 6 : 7, 0);
+    return { segs: segs, tips: tips, x: x, h: h, kind: kind, seed: seed };
+  }
+  function leafState(d) { // 0 bare, 1 buds/flowers, 2 young leaves, 3 full
+    var m = d.getMonth() + 1, day = d.getDate(), v = m * 100 + day;
+    if (v < 301) return 0; if (v < 325) return 1; if (v < 415) return 2; if (v < 1025) return 3; if (v < 1201) return 2; return 0;
+  }
+
+  /* ---------- layout ---------- */
+  function resize() {
+    var r = cv.getBoundingClientRect(); DPR = Math.min(2, G.devicePixelRatio || 1);
+    W = Math.max(300, r.width | 0); H = Math.max(180, r.height | 0);
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var hy = H * 0.74, r2 = rng(5);
+    trees = [growTree(11, W * 0.16, H * 0.62, "oak"), growTree(23, W * 0.36, H * 0.45, "maple"), growTree(41, W * 0.58, H * 0.34, "oak")];
+    ridge = []; var cur = 0; for (var i = 0; i <= 240; i++) { cur = cur * 0.7 + r2() * 0.3; ridge.push(hy - H * (0.012 + 0.03 * cur + 0.012 * Math.abs(Math.sin(i * 0.9)))); }
+    stars = []; var r3 = rng(9); for (var k = 0; k < 140; k++) stars.push([r3() * W, r3() * hy * 0.9, r3() * 1.2 + 0.3, r3()]);
+  }
+
+  /* ---------- draw ---------- */
+  function draw(now) {
+    raf = 0; if (!cv || !cv.isConnected) return;
+    var t = (now - t0) / 1000, d = (C && C.time) || new Date(), s = sun(d, C ? C.lat : 35.15, C ? C.lon : -90.05);
+    var low = C ? C.low : 20, mid = C ? C.mid : 10, oc = Math.max(low, mid * 0.8) / 100, sc = skyCols(s.el, oc);
+    var hy = H * 0.74, light = sc.light * (1 - oc * 0.45);
+    // sky
+    var g = cx.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, rgb(sc.top)); g.addColorStop(1, rgb(sc.hor));
+    cx.fillStyle = g; cx.fillRect(0, 0, W, hy + 2);
+    var nightK = Math.max(0, Math.min(1, (-s.el - 2) / 8));
+    if (nightK > 0) { var sg = cx.createLinearGradient(0, hy * 0.35, 0, hy); sg.addColorStop(0, "rgba(255,150,80,0)"); sg.addColorStop(1, "rgba(255,150,80," + (0.16 + 0.22 * oc) * nightK + ")"); cx.fillStyle = sg; cx.fillRect(0, 0, W, hy); }
+    if (s.el < -6 && oc < 0.85) { cx.fillStyle = "#fff"; stars.forEach(function (p) { cx.globalAlpha = (0.35 + 0.5 * p[3]) * (1 - oc) * Math.min(1, (-6 - s.el) / 6) * (0.8 + 0.2 * Math.sin(t * 2 + p[3] * 9)); cx.fillRect(p[0], p[1], p[2], p[2]); }); cx.globalAlpha = 1; }
+    // sun (facing south, 120° wide view)
+    var sx = W / 2 - ((s.az - 180) / 60) * (W / 2), sy = hy - (s.el / 50) * hy;
+    if (s.el > -2 && sx > -80 && sx < W + 80) {
+      var rg = cx.createRadialGradient(sx, sy, 0, sx, sy, H * 0.45), al = (1 - oc) * 0.55;
+      rg.addColorStop(0, "rgba(255,244,214," + al + ")"); rg.addColorStop(1, "rgba(255,244,214,0)"); cx.fillStyle = rg; cx.fillRect(0, 0, W, hy);
+      cx.fillStyle = "rgba(255,250,236," + (1 - oc * 0.9) + ")"; cx.beginPath(); cx.arc(sx, sy, Math.max(6, H * 0.022), 0, 7); cx.fill();
+    }
+    // clouds drift with the wind: wind from the west carries them east, which is to the left when facing south
+    var ws = C ? C.wspd || 0 : 5, wd = C ? C.wdir || 200 : 200, toward = (wd + 180) % 360, sway0 = reduce ? 0 : Math.min(1, ws / 30) * Math.sin(t * 1.3);
+    var dx = -Math.sin(toward * Math.PI / 180), speed = reduce ? 0 : (2 + ws * 1.6);
+    function band(img, y0, y1, k) {
+      var hgt = y1 - y0, scale = hgt / img.height, w = img.width * scale * 1.15, off = ((t * speed * k * dx) % w + w) % w;
+      for (var x = -off; x < W; x += w) cx.drawImage(img, x, y0, w, hgt);
+    }
+    if (layers) {
+      band(layers.high, hy * 0.02, hy * 0.42, 0.35);
+      band(layers.mid, hy * 0.18, hy * 0.62, 0.6);
+      band(layers.low, hy * 0.32, hy * 0.98, 1);
+    }
+    // distant tree line
+    var fg = mix([8, 10, 14], [52, 66, 48], light * 0.9), far = mix(sc.hor, fg, 0.55);
+    cx.fillStyle = rgb(far); cx.beginPath(); cx.moveTo(0, hy + 2);
+    ridge.forEach(function (y, i) { cx.lineTo(i / 240 * W, y); }); cx.lineTo(W, hy + 2); cx.closePath(); cx.fill();
+    // ground: dormant grass in winter, green from spring
+    var ls = leafState(d), grass = ls >= 2 ? [84, 118, 58] : ls === 1 ? [112, 116, 70] : [128, 118, 84];
+    var gr = cx.createLinearGradient(0, hy, 0, H); gr.addColorStop(0, rgb(mix(fg, grass, light * 0.85))); gr.addColorStop(1, rgb(mix([4, 5, 7], mix(grass, [40, 48, 30], 0.5), light * 0.8)));
+    cx.fillStyle = gr; cx.fillRect(0, hy, W, H - hy);
+    var r5 = rng(17); cx.strokeStyle = rgb(mix(fg, grass, light * 0.6), 0.5); cx.lineWidth = 1;
+    for (var b2 = 0; b2 < 700; b2++) { var gy = hy + Math.pow(r5(), 1.6) * (H - hy), gx = r5() * W, gl = 2 + (gy - hy) / (H - hy) * 9; cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(gx + (r5() - 0.5) * 3 + sway0 * gl * 0.4, gy - gl); cx.stroke(); }
+    // street lamp at night
+    var dark = 1 - light;
+    if (dark > 0.4) {
+      var lx = W * 0.47, ly = hy - H * 0.26, lg = cx.createRadialGradient(lx, ly, 0, lx, ly, H * 0.2);
+      lg.addColorStop(0, "rgba(255,206,140," + 0.7 * dark + ")"); lg.addColorStop(1, "rgba(255,196,120,0)");
+      cx.fillStyle = lg; cx.fillRect(lx - H * 0.2, ly - H * 0.2, H * 0.4, H * 0.4);
+      var pool = cx.createRadialGradient(lx, hy + H * 0.1, 0, lx, hy + H * 0.1, H * 0.3); pool.addColorStop(0, "rgba(255,196,120," + 0.3 * dark + ")"); pool.addColorStop(1, "rgba(255,196,120,0)");
+      cx.save(); cx.scale(1, 0.35); cx.fillStyle = pool; cx.beginPath(); cx.arc(lx, (hy + H * 0.1) / 0.35, H * 0.3, 0, 7); cx.fill(); cx.restore();
+      cx.strokeStyle = "#0b0d12"; cx.lineWidth = Math.max(2, H * 0.008); cx.beginPath(); cx.moveTo(lx, hy + H * 0.1); cx.lineTo(lx, ly); cx.lineTo(lx + H * 0.03, ly); cx.stroke();
+      cx.fillStyle = "rgba(255,230,180," + dark + ")"; cx.beginPath(); cx.ellipse(lx + H * 0.03, ly + 2, H * 0.012, H * 0.005, 0, 0, 7); cx.fill();
+    }
+    // trees sway with the wind
+    var sway = reduce ? 0 : Math.min(1, ws / 30), lc = rgb(fg);
+    trees.forEach(function (tr, k) {
+      var base = hy + H * 0.06 * (k === 0 ? 1.2 : k === 1 ? 0.6 : 0.2);
+      var bend = function (hf) { return sway * hf * hf * (tr.h * 0.05) * (Math.sin(t * (1.2 + k * 0.17) + k) + 0.6 * dx) ; };
+      cx.strokeStyle = lc; cx.lineCap = "round";
+      tr.segs.forEach(function (s) {
+        cx.lineWidth = Math.max(0.6, s[4]); cx.beginPath();
+        cx.moveTo(s[0] + bend(s[5]), base + s[1]); cx.lineTo(s[2] + bend(Math.min(1, s[5] + 0.06)), base + s[3]); cx.stroke();
+      });
+      if (ls > 0) {
+        var leafCol = ls === 1 ? mix([150, 60, 50], fg, 0.45 + 0.5 * dark) : ls === 2 ? mix([150, 190, 90], fg, 0.35 + 0.55 * dark) : mix([62, 98, 44], fg, 0.3 + 0.6 * dark);
+        var rad = ls === 1 ? 1.6 : ls === 2 ? 3.2 : 6.5, rr = rng(tr.seed);
+        cx.fillStyle = rgb(leafCol, ls === 3 ? 0.85 : 0.75);
+        tr.tips.forEach(function (p) { var bx = p[0] + bend(p[2]); for (var j = 0; j < (ls === 3 ? 3 : 2); j++) { cx.beginPath(); cx.arc(bx + (rr() - 0.5) * rad * 2.4, base + p[1] + (rr() - 0.5) * rad * 2, rad * (0.7 + rr() * 0.6), 0, 7); cx.fill(); } });
+      }
+    });
+    // the weather station (right foreground)
+    stationDraw(W * 0.82, H * 0.97, H * 0.62, t, ws, wd, fg, light);
+    // fog, rain, snow, lightning
+    var code = C ? C.code || 0 : 0, vis = C && C.vis != null ? C.vis : 20000;
+    if (vis < 8000 || code === 45 || code === 48) {
+      var fa = Math.min(0.85, code === 45 || code === 48 ? Math.max(0.55, 1 - vis / 8000) : 1 - vis / 8000), fc = mix([30, 33, 40], [205, 210, 214], light);
+      var fgG = cx.createLinearGradient(0, 0, 0, H); fgG.addColorStop(0, rgb(fc, fa * 0.6)); fgG.addColorStop(0.75, rgb(fc, fa)); fgG.addColorStop(1, rgb(fc, fa * 0.7));
+      cx.fillStyle = fgG; cx.fillRect(0, 0, W, H);
+    }
+    var rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95, snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+    if (rain || snow) {
+      var heavy = code % 10 >= 5 || code === 82 || code >= 95 ? 1 : code % 10 >= 3 ? 0.6 : 0.3, n = Math.round((snow ? 220 : 360) * heavy), r4 = rng(3);
+      var slant = dx * Math.min(0.6, ws / 25);
+      cx.strokeStyle = snow ? "rgba(255,255,255,.9)" : rgb(mix([120, 130, 150], [210, 220, 235], light), 0.55); cx.fillStyle = "rgba(255,255,255,.9)"; cx.lineWidth = 1;
+      for (var q = 0; q < n; q++) {
+        var x0 = r4() * W, sp = snow ? 30 + r4() * 25 : 700 + r4() * 300, y = ((r4() * H + t * sp) % (H + 40)) - 20, x = (x0 + y * slant + W) % W;
+        if (snow) { cx.beginPath(); cx.arc(x + Math.sin(t + q) * 4, y, 1.2 + r4() * 1.5, 0, 7); cx.fill(); }
+        else { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + slant * 14, y + 14); cx.stroke(); }
+      }
+    }
+    if (code >= 95 && !reduce) { var fl = (Math.sin(t * 0.9) > 0.995 || Math.sin(t * 1.7 + 2) > 0.997); if (fl) { cx.fillStyle = "rgba(235,240,255,.55)"; cx.fillRect(0, 0, W, H); } }
+    if (!reduce) raf = requestAnimationFrame(draw);
+  }
+
+  function stationDraw(x, y, h, t, ws, wd, fg, light) {
+    var c = rgb(fg), rim = rgb(mix(fg, [235, 238, 240], 0.25 + 0.35 * light));
+    cx.strokeStyle = c; cx.fillStyle = c; cx.lineCap = "round";
+    // tripod and mast
+    cx.lineWidth = Math.max(2, h * 0.012);
+    cx.beginPath(); cx.moveTo(x, y - h * 0.16); cx.lineTo(x - h * 0.1, y); cx.moveTo(x, y - h * 0.16); cx.lineTo(x + h * 0.1, y); cx.moveTo(x, y - h * 0.16); cx.lineTo(x + h * 0.015, y); cx.stroke();
+    cx.lineWidth = Math.max(2, h * 0.016); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x, y - h); cx.stroke();
+    cx.strokeStyle = rim; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x + h * 0.008, y - h * 0.15); cx.lineTo(x + h * 0.008, y - h * 0.98); cx.stroke(); cx.strokeStyle = c;
+    // radiation shield (stacked plates)
+    var sy = y - h * 0.42, sw = h * 0.07;
+    for (var i = 0; i < 7; i++) { cx.beginPath(); cx.ellipse(x - h * 0.09, sy - i * h * 0.016, sw, h * 0.008, 0, 0, 7); cx.fill(); }
+    cx.lineWidth = Math.max(1.5, h * 0.008); cx.beginPath(); cx.moveTo(x, sy - h * 0.05); cx.lineTo(x - h * 0.09, sy - h * 0.05); cx.stroke();
+    // solar panel
+    cx.beginPath(); cx.moveTo(x, y - h * 0.62); cx.lineTo(x + h * 0.13, y - h * 0.66); cx.lineTo(x + h * 0.12, y - h * 0.56); cx.lineTo(x, y - h * 0.53); cx.closePath(); cx.fill();
+    cx.strokeStyle = rim; cx.lineWidth = 0.8; cx.stroke(); cx.strokeStyle = c;
+    // cross arm
+    var ay = y - h * 0.9, aw = h * 0.22; cx.lineWidth = Math.max(1.5, h * 0.009);
+    cx.beginPath(); cx.moveTo(x - aw, ay); cx.lineTo(x + aw, ay); cx.stroke();
+    // anemometer: three cups spinning with the wind
+    var ax = x - aw, spin = reduce ? 0.4 : t * (0.4 + ws * 0.55);
+    cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(ax, ay - h * 0.06); cx.stroke();
+    for (var k = 0; k < 3; k++) {
+      var a = spin + k * 2.094, ex = ax + Math.cos(a) * h * 0.07, ey = ay - h * 0.06 + Math.sin(a) * h * 0.012;
+      cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(ax, ay - h * 0.06); cx.lineTo(ex, ey); cx.stroke();
+      cx.beginPath(); cx.ellipse(ex, ey, h * 0.018 * (0.5 + 0.5 * Math.abs(Math.sin(a))), h * 0.016, 0, 0, 7); cx.fill();
+    }
+    // wind vane: points into the wind (facing south, a wind from the west points the vane's head to the right)
+    var vx = x + aw, from = wd * Math.PI / 180, side = -Math.sin(from) * -1, depth = Math.cos(from), len = h * 0.11;
+    cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(vx, ay); cx.lineTo(vx, ay - h * 0.05); cx.stroke();
+    var hx = vx + side * len * 0.5, tx = vx - side * len * 0.5, vy = ay - h * 0.05;
+    cx.lineWidth = Math.max(1.5, h * 0.007); cx.beginPath(); cx.moveTo(tx, vy); cx.lineTo(hx, vy); cx.stroke();
+    cx.beginPath(); cx.moveTo(hx + side * h * 0.02, vy); cx.lineTo(hx, vy - h * 0.012); cx.lineTo(hx, vy + h * 0.012); cx.closePath(); cx.fill();
+    cx.beginPath(); cx.moveTo(tx, vy); cx.lineTo(tx - side * h * 0.035, vy - h * 0.03 * (0.4 + 0.6 * Math.abs(depth) + 0.3)); cx.lineTo(tx - side * h * 0.035, vy + h * 0.01); cx.closePath(); cx.fill();
+  }
+
+  G.Scene = {
+    mount: function (canvas) {
+      cv = canvas; cx = cv.getContext("2d"); resize(); if (!layers) buildLayers();
+      if (G.ResizeObserver) new ResizeObserver(function () { if (cv && cv.isConnected) { resize(); if (reduce) draw(performance.now()); } }).observe(cv);
+      if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
+    },
+    set: function (c) {
+      C = c; var key = [Math.round(c.low / 5), Math.round(c.mid / 5), Math.round(c.high / 5), Math.round(sun(c.time || new Date(), c.lat, c.lon).el / 3)].join(",");
+      if (key !== lastKey) { lastKey = key; buildLayers(); }
+      if (cv && !raf) raf = requestAnimationFrame(draw);
+    },
+    sun: sun
+  };
+})(window);
+
+</script>
+<script>
+var D = {"points":[{"id":"KTNMEMPH360","area":"Downtown","lat":35.163,"lon":-90.048,"backup":"KTNMEMPH223"},{"id":"KTNMEMPH273","area":"Midtown","lat":35.155,"lon":-89.989,"backup":"KTNMEMPH269"},{"id":"KTNMEMPH268","area":"Frayser","lat":35.205,"lon":-90.025},{"id":"KTNMEMPH309","area":"University area","lat":35.11,"lon":-89.935},{"id":"KTNMEMPH306","area":"East Memphis","lat":35.142,"lon":-89.89},{"id":"KTNMILLI94","area":"Millington","lat":35.315,"lon":-89.9},{"id":"KTNBARTL20","area":"Bartlett","lat":35.206,"lon":-89.844},{"id":"KTNARLIN66","area":"Arlington","lat":35.291,"lon":-89.657},{"id":"KTNCORDO33","area":"Cordova","lat":35.162,"lon":-89.777,"backup":"KTNCORDO76"},{"id":"KTNGERMA128","area":"Germantown","lat":35.089,"lon":-89.793,"backup":"KTNGERMA89"},{"id":"KTNCOLLI193","area":"Collierville","lat":35.045,"lon":-89.662},{"id":"KMSSOUTH33","area":"Southaven","lat":34.987,"lon":-89.979},{"id":"KMSHORNL7","area":"Horn Lake","lat":34.938,"lon":-90.025},{"id":"KMSOLIVE37","area":"Olive Branch","lat":34.953,"lon":-89.83},{"id":"KARWESTM9","area":"West Memphis","lat":35.157,"lon":-90.151},{"id":"KARMARIO22","area":"Marion","lat":35.217,"lon":-90.172}],"map":{"counties":[{"n":"Marshall","d":"M997 660L997 523L606 522L606 660Z"},{"n":"Fayette","d":"M1015 0L907 -1L907 -3L797 -6L790 -4L785 -1L785 -2L779 0L775 -1L776 2L773 0L772 3L770 2L767 5L765 5L762 2L757 6L756 5L754 6L754 3L752 5L752 3L748 7L746 8L745 6L738 7L735 10L730 11L729 14L720 15L717 18L718 22L715 21L712 24L708 24L707 22L707 27L703 29L702 31L699 106L700 162L699 164L701 165L698 166L699 167L698 167L698 260L691 521L1015 523Z"},{"n":"Crittenden","d":"M6 463L10 461L36 463L40 468L46 470L51 474L65 473L90 482L98 482L119 457L126 443L123 443L127 434L127 428L124 423L118 421L133 368L139 359L152 351L170 346L184 349L195 356L205 361L213 362L219 361L226 358L236 350L246 337L248 323L244 315L232 309L210 295L204 289L202 281L196 279L192 273L194 259L202 259L214 264L222 242L231 247L236 241L236 231L227 218L225 208L220 200L217 195L202 186L192 186L170 190L159 188L148 175L138 155L143 135L150 127L158 125L170 130L179 127L186 123L193 124L200 122L215 63L233 32L231 20L227 15L211 4L197 -14L191 -15L171 -15L167 -11L164 -7L162 0L163 8L164 15L173 30L162 33L142 33L128 23L127 19L136 -15L-15 -15L-15 660L31 660L44 652L52 645L60 632L62 610L60 589L58 582L55 579L33 570L5 546L-1 538L-8 524L-11 512L-11 505L-5 497L-6 489L-1 480L3 466Z"},{"n":"DeSoto","d":"M606 660L606 522L472 522L-9 520L-5 531L5 546L33 570L55 579L58 582L60 589L62 610L60 632L54 644L48 649L31 660Z"},{"n":"Tipton","d":"M265 -15L256 -5L269 4L345 8L393 8L432 12L485 11L487 12L495 10L514 12L526 11L549 16L551 -7L599 -1L597 -7L601 -8L600 -9L610 -8L621 -6L622 -12L629 -11L628 -5L629 -5L629 14L692 15L691 17L692 16L693 18L690 22L690 32L688 36L689 37L694 32L698 33L698 30L703 31L703 29L707 28L707 22L708 24L712 24L714 22L717 22L719 21L717 18L720 15L729 14L730 11L735 10L738 7L745 6L746 8L748 7L752 3L752 5L754 3L754 6L756 5L757 6L759 3L762 2L765 5L767 5L770 2L772 3L773 0L776 2L775 -1L779 0L785 -2L785 -1L789 -4L796 -5L796 -6L869 -4L870 -15ZM127 18L128 23L142 33L162 33L173 30L164 15L162 0L164 -7L171 -15L191 -15L197 -14L213 5L234 20L250 18L259 14L243 -10L247 -15L136 -15Z"},{"n":"Shelby","d":"M697 245L699 195L698 167L699 167L698 166L701 165L699 164L700 162L699 106L702 31L698 30L698 32L694 32L689 37L690 32L690 22L693 18L692 16L691 17L692 15L629 14L629 -5L628 -5L629 -11L622 -12L621 -6L610 -8L600 -9L601 -8L597 -7L599 -1L551 -7L549 16L526 11L514 12L495 10L487 12L485 11L432 12L393 8L345 8L272 4L269 9L251 18L237 20L231 18L233 25L233 32L215 63L200 122L193 124L186 123L179 127L170 130L158 125L150 127L143 135L138 155L148 175L159 188L170 190L192 186L202 186L217 195L220 200L225 208L227 218L236 231L236 241L231 247L222 242L214 264L202 259L194 259L192 273L196 279L202 281L204 289L210 295L232 309L244 315L248 323L246 337L239 346L227 358L215 362L203 360L184 349L172 346L160 348L145 354L137 361L133 368L118 421L124 423L127 428L127 434L123 443L126 443L125 446L115 463L98 481L90 482L65 473L51 474L46 470L40 468L36 463L8 462L3 466L-1 480L-6 489L-5 497L-10 504L-11 509L-9 520L472 522L691 521L698 260Z"}],"water":"M110 529L115 529L136 542L149 545L156 542L163 535L166 536L167 528L166 525L158 523L160 525L159 533L154 538L147 540L134 538L118 525L112 524ZM132 413L133 416L138 411L142 411L149 407L152 406L153 409L152 407L154 407L165 413L166 413L166 415L163 416L160 415L147 415L146 415L146 417L167 418L168 414L170 417L171 416L174 418L186 420L188 422L199 424L205 423L214 415L224 401L229 387L230 376L228 376L228 375L226 376L224 394L221 402L214 411L213 412L212 411L212 414L209 415L208 418L204 420L201 421L194 419L193 418L188 417L185 413L172 411L162 405L156 404L143 405L138 408ZM245 -6L256 11L267 2L256 -5L265 -15L256 -15L252 -10ZM190 110L191 116L195 124L200 122L204 96L203 92L202 92L201 99L200 103L199 103L196 115L196 119L194 118L192 114L192 108L194 101L192 101ZM36 660L49 652L63 634L64 631L65 609L61 583L55 574L42 566L41 567L39 566L23 556L12 545L8 532L7 521L-9 521L-6 531L5 546L14 551L21 559L48 573L53 579L58 582L59 585L62 610L60 632L52 645L44 652L31 660ZM214 55L217 51L221 50L223 47L233 28L231 19L228 15L224 30ZM202 112L208 93L215 63L228 44L233 32L233 28L223 47L221 50L217 51L214 55L210 76L205 85L206 87L203 97ZM59 63L61 72L64 78L72 81L80 78L80 74L76 69L71 56L65 62ZM256 -5L267 2L266 1L267 0L278 -7L289 -10L290 -11L287 -15L293 -15L265 -15ZM262 -2L271 -13L275 -10L274 -6ZM275 -13L279 -15L284 -15L283 -13L286 -14L288 -11L278 -9ZM227 12L229 13L228 15L232 19L237 20L251 18L257 14L252 17L246 18L248 13L253 9L255 8L256 11L245 -6L233 3L231 3L232 5L228 12ZM245 7L247 3L249 2L249 7ZM-12 518L-9 529L-1 544L17 562L25 567L33 580L33 583L31 582L32 584L37 584L37 581L41 574L53 579L33 570L5 546L-6 531L-11 514ZM-12 510L-11 514L-11 505L-9 501L-5 497L-6 495L-5 497L-10 502ZM-15 636L-8 644L-7 637L-12 628L-9 629L-13 626L-15 618ZM209 190L213 202L211 218L214 234L221 244L222 242L216 232L214 224L226 225L230 227L231 231L233 237L233 245L236 239L237 234L236 231L227 218L225 208L220 200L216 195ZM212 216L213 209L214 212L215 210L217 212L220 217L213 221L213 217L213 216L212 217ZM215 221L217 219L220 220L219 221ZM223 223L223 220L225 223L224 224ZM32 508L32 509L36 507L59 499L50 501L50 500L47 501L46 502L40 503L35 505ZM130 371L130 379L133 368L137 361L135 361L133 363ZM48 472L53 472L58 470L65 468L67 468L58 473L53 474L61 473L73 475L91 463L92 461L100 454L104 449L104 445L104 449L108 444L115 442L116 444L115 451L104 464L101 469L99 470L97 469L93 472L91 472L90 476L84 480L91 482L98 482L119 456L126 443L124 443L127 434L127 428L124 423L118 421L130 379L130 371L133 363L135 361L137 361L143 355L152 351L170 346L184 349L195 356L205 361L213 362L220 361L227 358L236 349L246 337L247 329L246 320L244 318L246 318L244 314L239 312L242 317L241 327L240 328L239 336L234 346L222 352L215 353L214 351L213 352L209 349L197 348L185 346L176 341L168 339L171 338L178 339L193 339L175 337L159 341L145 348L129 364L126 374L125 382L122 386L117 401L113 424L112 428L110 429L103 440L94 450L88 455L85 456L77 464L69 467L65 467L57 469L52 472ZM92 475L95 472L97 473L94 475ZM109 443L112 439L117 436L117 440ZM198 350L200 349L204 351L201 352ZM195 124L197 132L197 147L198 159L209 190L216 195L220 200L225 208L227 218L236 230L237 233L236 241L232 246L222 242L221 244L222 244L226 249L225 250L227 256L226 264L223 268L224 269L223 271L220 261L224 255L220 260L219 259L224 276L225 285L227 291L231 296L230 299L233 300L235 302L236 310L239 312L244 314L246 318L248 318L246 336L239 346L238 351L244 346L254 332L258 320L257 318L255 328L252 332L256 297L255 279L253 267L253 247L242 220L237 214L239 216L237 211L230 196L227 183L227 175L222 169L217 144L208 145L212 144L212 143L214 144L217 143L216 139L209 132L208 128L209 123L211 128L213 128L213 121L209 121L209 120L212 121L213 116L211 119L210 118L213 115L214 111L212 111L213 106L213 104L212 104L212 103L212 96L215 92L214 97L215 97L218 89L221 74L222 60L226 52L235 39L244 22L251 18L237 20L231 18L233 25L233 32L228 44L216 61L208 93L202 110L200 122ZM210 114L213 112L212 115ZM220 176L221 170L226 174L226 187L230 201L234 209L227 200L226 192ZM229 274L236 256L238 254L242 259L244 275L242 298L240 298L241 297L241 295L239 296L240 298L234 292L230 282ZM-11 514L-9 521L7 521L9 515L20 508L26 506L26 503L30 500L32 500L29 502L48 495L54 494L69 494L88 492L97 486L104 479L121 458L127 447L130 435L133 420L129 398L129 389L136 368L144 359L148 358L147 361L140 366L139 369L151 357L158 353L180 352L192 360L203 365L218 368L222 367L230 362L238 351L236 349L226 358L220 361L213 362L203 360L195 356L184 349L172 346L160 348L145 354L137 361L133 368L118 421L124 423L127 428L127 434L124 443L126 443L125 446L115 463L98 481L91 482L82 479L71 480L73 475L62 473L55 474L43 477L41 476L41 475L48 472L45 472L35 477L23 480L14 484L5 495L-3 502ZM21 484L34 480L37 482L35 484ZM43 481L51 479L61 479L59 482L56 483ZM63 483L67 480L65 483ZM71 482L73 480L76 481ZM31 660L44 652L52 645L60 632L62 619L60 589L58 582L54 579L41 574L37 581L37 584L32 584L31 585L33 595L32 632L29 634L31 639L27 643L17 647L0 660ZM35 640L38 632L43 630L40 636ZM36 612L37 607L36 609L38 609L39 608L40 602L41 606L40 592L43 586L45 586L47 589L47 593L54 603L55 613L55 618L50 627L44 631L43 630L39 631L39 626Z","streams":{"Loosahatchie River":"M430 161L429 164L432 165L430 168L432 171L432 167L436 161M904 125L902 130L892 126L886 127L885 131L887 129L887 131L888 130L888 132L893 133L894 131L895 134L900 133L901 136L901 134L914 136L918 135L920 122L924 117M456 160L457 160M441 161L441 168M399 172L405 170M251 242L257 236L258 229L263 227L259 222L260 220L271 218L271 213L278 210L276 203L281 200L281 194L286 194L284 190L286 189M436 161L441 161M390 177L399 172M419 163L421 162M457 160L601 151L628 137M436 161L441 161M457 160L464 162L463 164L464 165M441 161L457 160M641 136L647 137L651 144L652 149L656 152M313 184L311 183M405 170L408 172L416 169L424 174L425 178M390 177L394 172L399 172M311 183L308 173L311 171L313 172L310 176L319 180L326 181L332 178L339 178L342 187L347 189L352 183L390 177M430 161L436 161M292 185L293 182L304 180L307 181L304 187L311 183M690 120L686 120M405 170L419 163M286 189L290 191L292 185M421 162L422 159L424 159L420 126M421 162L430 161M286 189L292 185M419 163L422 165L421 162M399 172L403 169L405 170M619 147L625 143L626 140L628 142L630 139L631 141L635 141L635 138L639 138L639 135","Wolf River":"M445 324L449 325L449 327M488 359L490 359M287 273L282 268L279 271M379 272L377 271M493 360L495 363M323 270L331 268L333 273M318 268L322 268L323 270M376 273L376 272M430 302L431 303M443 318L445 319M319 274L320 270M430 302L431 303M376 273L372 276M376 272L377 271M357 278L362 276M374 275L376 272M377 271L377 271M445 319L446 320M428 301L430 302M320 270L318 268M418 286L420 288M376 273L376 272M412 278L418 286M443 317L443 318M443 315L443 317M443 314L443 315M426 297L427 298M443 317L445 319M357 278L357 278M316 271L316 268L318 268M426 297L427 298M385 264L387 262L387 256L392 254L398 255L412 278M424 294L426 297M1015 481L1011 479L1006 481L996 480L994 478L991 482L976 479L973 476M479 358L480 360M443 314L443 315M376 272L376 273M318 273L317 277L315 277M337 272L346 273L352 279L357 278M445 324L467 342L479 358M377 271L379 268M431 303L437 309M299 281L299 275M363 276L370 276M420 288L424 294M488 359L490 359M788 440L785 440L783 438L785 437L780 435L777 440L774 435L773 439L771 435L768 434L767 436L765 432L758 436L757 432L750 434L747 430L744 432L735 430L733 432L731 429L728 432L721 427L718 429L719 426L715 424L711 426L705 421L698 420L699 418L695 417L698 413L694 410M790 442L789 438L792 439L793 442L797 441L799 445L801 442L802 445L804 444L806 447L811 447L813 444L822 443L832 440L832 438L834 440L834 437L837 438L839 431L841 432L842 429L844 431L844 428L847 430L852 428L851 425L853 424L863 423L865 426L875 425L881 422L881 420L883 422L886 420L887 422L888 421L891 423L894 422L893 420L896 422L903 419L905 423L907 421L915 425L915 429L918 428L921 431L926 432L928 431L927 433L930 431L931 435L933 434L932 436L944 444L942 445L944 448L947 447L945 456L950 460L950 466L953 468L956 466L959 473L966 473L974 481M443 318L445 324M437 309L443 314M427 298L428 301M434 306L437 306L437 309M418 286L420 288M377 271L376 272M427 303L422 297L424 294M308 273L313 269M479 358L488 359M428 301L430 301L430 302M490 359L493 360M412 278L417 277L414 280L420 283L418 286M493 360L518 366L523 364L529 365L535 371L550 379L565 382L587 377L590 374L592 375L593 372L595 373L597 376L606 379L608 382L616 384L617 382L617 388L620 391L622 388L628 394L629 391L630 394L638 394L638 398L640 394L642 397L644 395L643 393L647 394L650 393L647 391L651 391L662 398L668 397L667 399L670 402L671 402L672 407L675 406L676 403L678 406L677 408L679 407L682 410L688 411L690 408L691 412L694 410M320 270L323 270M428 301L427 298","Nonconnah Creek":"M596 483L645 467L654 480L671 487L680 502L689 510L689 514M379 415L377 414M710 554L712 553M321 424L310 425L306 428L296 427L294 430L291 431L279 421L269 420L260 423L255 418L236 416L231 411L223 408M223 408L220 407M596 484L593 488L586 508L577 520L578 522M414 416L424 410L441 409L482 431L509 453M596 483L596 484M494 496L495 507M596 484L601 488L605 511L608 518L611 518L612 521M514 455L546 472L569 472L594 480L596 483M509 453L509 454M494 494L494 495M747 534L731 538L729 536L726 539L720 532L711 533M509 453L514 455M514 455L510 458L513 464L511 472L493 484L493 495M223 408L223 408"},"roads":{"I-55":"M313 521L315 547L325 626M62 -12L27 11L23 14L22 20L21 50L86 201L112 292L115 296L179 326L184 327L224 341L235 350M235 350L224 341L176 324L160 315L155 314L116 295L113 292L86 201L21 49L22 20L23 15L27 11L62 -12M325 626L314 548L313 521M235 350L240 354L245 354L237 370L236 379L235 402L238 409L243 412L253 412L286 421L288 430L298 439L311 463L313 470L313 521M235 350L240 354L245 354L237 370L236 378L235 402L238 409L242 412L253 412L289 422L290 431L298 439L312 463L313 471L313 521","I-40":"M34 325L113 295L157 315L185 313L209 318L246 318M700 157L721 144L789 85L874 37L924 18L949 -1M700 157L722 143L789 85L874 37L923 17L948 -1M700 157L616 211L580 237L549 256L484 292L448 309L442 315L439 321L427 312L401 270L398 268L393 267L375 270L322 267L304 269L300 272L297 276L296 303L292 321L284 322L264 318L246 318M34 325L104 299L112 295L158 315L185 313L209 318L246 318M246 318L264 318L284 321L292 321L296 303L298 270L301 268L320 266L373 270L391 267L398 268L402 271L428 312L433 316L439 317L449 308L484 291L550 255L580 237L615 211L700 157","I-269":"M401 88L429 90L460 112L471 116L495 118L527 119L555 115L571 116L615 114L631 119L641 136L651 150L654 162L655 183L675 216L679 235L685 283L697 302M398 90L429 91L460 112L471 116L496 118L513 118L528 119L555 115L571 116L615 114L631 119L641 137L651 150L654 162L655 184L675 217L679 235L684 284L697 303M692 521L694 534L694 591L690 603L669 635L663 641L654 647L624 657M691 479L691 514M691 480L691 513M695 471L691 480M691 513L692 521M692 521L694 534L694 591L690 603L669 635L663 642L655 647L625 657M694 472L691 479M691 514L692 521","385":"M697 302L697 307L696 326L694 338L695 344L698 349L698 381L698 388L694 393L685 403L684 413L686 419L693 426L696 430L698 434L697 463L696 468L695 472L691 476M447 411L451 414L461 418L469 424L482 430L485 433L490 440L498 446L501 447L512 447L516 450L518 457L520 460L552 479L582 480L595 484L600 484L605 483L622 475L640 471L646 474L652 479L658 485L663 487L669 488L673 487L691 476","I-240":"M435 317L450 331L455 341L452 397L448 404L443 406L429 408L411 415L402 415L370 409L354 415L325 417L294 423L286 421L289 413L289 399L285 383L285 370L291 351L290 337L295 306M296 304L290 338L291 351L286 370L285 383L289 398L289 422L294 423L328 416L339 416L354 415L369 409L402 414L411 414L429 407L443 406L448 404L452 397L455 341L450 331L436 319"},"labels":[{"t":"Memphis","lat":35.08,"lon":-90.03,"big":true,"major":true},{"t":"West Memphis","lat":35.1496,"lon":-90.1993,"major":true},{"t":"Marion","lat":35.2043,"lon":-90.2067},{"t":"Millington","lat":35.3337,"lon":-89.8996,"major":true},{"t":"Bartlett","lat":35.2342,"lon":-89.8203,"major":true},{"t":"Arlington","lat":35.2525,"lon":-89.6611},{"t":"Germantown","lat":35.082,"lon":-89.7826,"major":true},{"t":"Collierville","lat":35.0489,"lon":-89.6971,"major":true},{"t":"Southaven","lat":34.9519,"lon":-89.9768,"major":true},{"t":"Horn Lake","lat":34.9522,"lon":-90.0492},{"t":"Olive Branch","lat":34.9558,"lon":-89.8411,"major":true},{"t":"Oakland","lat":35.2261,"lon":-89.5382},{"t":"Somerville","lat":35.2322,"lon":-89.3756},{"t":"Rossville","lat":35.031,"lon":-89.562}]}};
+var CFG = {
+  TEAMS: (function(){var a=[];for(var i=1;i<=100;i++)a.push("Team "+i);return a;})(),
+  FORM_URL: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=6loUrrLNakSwWnhY3eXdupvd1SJck49KibOY-Gj9qtNURFhEVFdFUDZaTDM2QUwxRVJaWFJKTVpDQy4u",
+  FORM_Q: {team:"r0a6ce2e3546743d285dc13a556e83b59", number:"r18f8a970d7a947a790949ff87c483cf8", week:"r880ed4dd2ebd42eab1abf2edd0921b7b", date:"rad648d1202ef4ce3b60436635d3e19c4", status:"r35de6ae7e3b5451aa7342e08430ff5e3", temp:"rb0e10f2fd5ec4dcb92143b9c2662ce5b", notes:"rb8d71385e7484f8dab42b5ba98b8a819"},
+  SHEET_EMBED: "https://livememphis-my.sharepoint.com/personal/erraines_memphis_edu/_layouts/15/Doc.aspx?sourcedoc={6c610a66-4349-4202-b48a-af7bb41a05bf}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=False&wdInConfigurator=True",
+  teamRange: function(team){ var t=parseInt(String(team).replace("Team ",""),10); var a=60*(t-1)+1; return "'Boards'!A"+a+":E"+(a+59); },
+  classRange: "'Class view'!A1:N103",
+  WX_URL: "",          // readings feed (JSON by station). Blank: not connected yet (test version uses sample readings)
+  SKYLOG_URL: "https://skylog.tail399189.ts.net/", // Skylog test server (students open their own invite link on their phone)
+  NWS_BACK_DAYS: 7,
+  ROSTER_URL: "https://eronraines.github.io/esci1010-teamroom/roster.json", // team and number by Canvas user, scrambled (built from the OneDrive roster) // the National Weather Service keeps about 7 days of station readings
+  WEEK1_MONDAY: "2027-01-18", SPRING_BREAK_AFTER_WEEK: 7,
+  MIN_GAP_HOURS: 3,   // records at least this far apart
+  MAX_BACK_DAYS: 14,  // the longest gap one record fills (spring break is 9 days); keeps the form answer under its 4,000 characters
+  JOBS: ["Collector","Forecaster","Skeptic","Reporter"],
+  DESKS: {Collector:"https://memphis.instructure.com/courses/220032/discussion_topics/840510",Forecaster:"https://memphis.instructure.com/courses/220032/discussion_topics/840509",Skeptic:"https://memphis.instructure.com/courses/220032/discussion_topics/840508",Reporter:"https://memphis.instructure.com/courses/220032/discussion_topics/840507"},
+  GROUPS_URL: "https://memphis.instructure.com/groups",
+  TEAMS_URL: "https://teams.cloud.microsoft/", // link to the class team in Microsoft Teams (paste the Spring 2027 class team link in January)
+  SKYLOG_PROGRESS_URL: "", // Skylog's "Clouds this week" page (counts by team and number). Blank hides the card. Hidden for now; the link was https://skylog.tail399189.ts.net/progress/VeoyGwP0QkV45ps8pssYHVWX7yVSoqbh
+  NATURE: { // iNaturalist (guide 57). In January: CLASS_PROJECT = the class umbrella project; TEAMS = one project per home team with its size; NATURE_WEEKS = the weeks nature is required
+    CLASS_PROJECT: "",
+    TEAMS: [{team:1, project:"esci-1010-test-team", size:4}], // test project on the instructor's account, standing in for Team 1 until the real team projects are made
+    NATURE_WEEKS: [],
+    REQUIRED_PER_WEEK: 3
+  },
+  TEST_MODE: false
+};
+{
+// ---------- SCORM 1.2 ----------
+var API=null, scormOK=false;
+function findAPI(w){ var n=0; while(w && !w.API && n<10){ if(w.parent===w) break; w=w.parent; n++; } return w?w.API:null; }
+function scormInit(){ try{ API=findAPI(window)||(window.opener?findAPI(window.opener):null); }catch(e){}
+  if(API){ scormOK=(API.LMSInitialize("")+"")=="true"; }
+  if(scormOK && API.LMSGetValue("cmi.core.lesson_status")=="not attempted") API.LMSSetValue("cmi.core.lesson_status","incomplete"); }
+function sget(k){ if(scormOK) return API.LMSGetValue(k); try{ return localStorage.getItem("tw14."+k)||""; }catch(e){ return ""; } }
+function sset(k,v){ if(scormOK){ API.LMSSetValue(k,v); API.LMSCommit(""); } else { try{ localStorage.setItem("tw14."+k,v); }catch(e){} } }
+window.addEventListener("beforeunload",function(){ if(scormOK){ API.LMSCommit(""); API.LMSFinish(""); } });
+
+var S={team:"",number:0,station:"",set:"",r:[],k:[],last:"",mk:"",wa:null,ws:null,nm:"",ol:[],sent:[],lr:null,js:{},nat:""};
+function load(){ try{ var d=sget("cmi.suspend_data"); if(d){ var x=JSON.parse(d); for(var k in x) S[k]=x[k]; } }catch(e){} }
+function save(){ S.sent=S.sent.slice(-6); sset("cmi.suspend_data",JSON.stringify(S)); }
+
+
+// ---------- who is this? Canvas user number from the SCORM learner id; team and number from the roster ----------
+function canvasUser(){ if(!scormOK) return ""; var id=String(API.LMSGetValue("cmi.core.student_id")||""); var m=/(\d+)\s*$/.exec(id.split(".").pop()||""); return m?m[1]:""; }
+function canvasName(){ if(!scormOK) return ""; var n=String(API.LMSGetValue("cmi.core.student_name")||"").trim(); if(!n) return "";
+  var p=n.split(","); var first=(p.length>1?p[1]:p[0]).trim().split(/\s+/)[0]||"", last=(p.length>1?p[0]:n.split(/\s+/).slice(-1)[0]).trim(); return (first+(last&&last!==first?" "+last.charAt(0)+".":"")).trim(); }
+function sha(s){ if(!(window.crypto&&crypto.subtle)) return Promise.resolve(""); return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("").slice(0,20); }); }
+var ROSTER={state:"", team:"", number:0};
+function rosterLookup(){
+  var u=canvasUser(), salt=(window.TW_SHELL&&TW_SHELL.salt)||""; if(!S.nm){ var cn=canvasName(); if(cn){ S.nm=cn; save(); } }
+  if(!u||!salt||!CFG.ROSTER_URL) return Promise.resolve();
+  return Promise.all([sha(salt+":"+u), fetch(CFG.ROSTER_URL+"?t="+Math.floor(Date.now()/6e5),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })]).then(function(x){
+    var hit=(x[1].map||{})[x[0]]; if(!hit){ ROSTER.state="missing"; return; }
+    var p=String(hit).split("."), t="Team "+parseInt(p[0],10), n=parseInt(p[1],10);
+    ROSTER.state="found"; ROSTER.team=t; ROSTER.number=n;
+    if(S.team!==t||S.number!==n){ S.team=t; S.number=n; save(); }
+  }).catch(function(){ ROSTER.state="offline"; });
+}
+
+// ---------- dates ----------
+var simDate="";
+function now(){ if(CFG.TEST_MODE && simDate){ var t=new Date(), qh=/[?&]h=(\d+)/.exec(location.search); if(qh) t.setHours(+qh[1],0,0,0); return new Date(simDate+"T"+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+":00"); } return new Date(); }
+function weekMonday(w){ var d=new Date(CFG.WEEK1_MONDAY+"T00:00:00"); var k=w-1; if(w>CFG.SPRING_BREAK_AFTER_WEEK) k++; d.setDate(d.getDate()+7*k); return d; }
+function currentWeek(){ var t=now(); for(var w=14;w>=1;w--){ if(t>=weekMonday(w)) return w; } return 1; }
+function logDays(w){ return w==1?[1,2,3,4,5]:w==14?[0,1,2]:[0,1,2,3,4,5]; }
+function dayIdx(w){ return Math.floor((now()-weekMonday(w))/864e5); }
+function dkey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function half(d){ return d.getHours()<12?"a":"p"; }
+function dn(d){ var a=new Date(CFG.WEEK1_MONDAY+"T00:00:00"), b=new Date(d.getFullYear(),d.getMonth(),d.getDate()); return Math.round((b-a)/864e5); }
+function recHas(d,h){ return S.r.indexOf(dn(d)*2+(h=="p"?1:0))>-1; }
+function skyHas(d){ return S.k.indexOf(dn(d))>-1; }
+var DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function hm(d){ var h=d.getHours(),m=d.getMinutes(),ap=h<12?"am":"pm"; h=h%12||12; return h+(m?":"+String(m).padStart(2,"0"):"")+" "+ap; }
+function jobOf(n,w){ w=Math.max(2,w); return CFG.JOBS[((n-1)+(w-2)+400)%4]; }
+
+// ---------- helpers ----------
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function ic(id){ return '<svg class="i" aria-hidden="true"><use href="#i-'+id+'"/></svg>'; }
+function stationOf(id){ return D.points.filter(function(p){return p.id==id;})[0]; }
+function code(s){ var h=0; for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%9000; return String(h+1000); }
+function teamCode(t){ var i=parseInt(String(t).replace("Team ",""),10); return String(((i*7919+4513)%9000)+1000); }
+
+// ---------- nature watches (guide 124) ----------
+// Anchor watch: one all term, same spot. Season watch: from the list open that week; swap when its window closes.
+// Windows are Memphis-area iNaturalist records by week (checked 1 Dec 2026), kept to at least 3 weeks inside the term.
+var WATCH={
+ anchor:[
+  {id:"tree",name:"One tree, all term",how:"The same tree each time, seen from the same spot. Look at its buds, flowers and leaves.",photo:1,
+   m:["Stage:Bare, buds closed|Buds swelling|Flowers open|Leaves unfolding|Leaves full size","Branch tips with new leaves (%):0|1–25|26–50|51–75|76–100"]},
+  {id:"birds",name:"10-minute bird count",how:"Stand at the same spot for 10 minutes. Count every bird you see or hear.",photo:1,
+   m:["Birds seen or heard:#","Kinds of birds:#"]},
+  {id:"shadow",name:"Day length and shadow",how:"Write down today's sunset time. Near 12 pm (1 pm after March 14), measure the shadow of a 1 m stick standing straight up.",photo:0,
+   m:["Sunset time:~","Shadow of a 1 m stick (cm):#"]},
+  {id:"ground",name:"One patch of ground",how:"The same patch of lawn or bare ground each time, about one step across.",photo:0,
+   m:["Ground:Frost|Dry|Damp|Wet|Puddles|Snow or ice","Green cover (%):0|1–25|26–50|51–75|76–100"]}
+ ],
+ season:[
+  {id:"winterbirds",name:"Winter birds leaving",from:"01-18",to:"04-25",how:"White-throated sparrows, dark-eyed juncos and yellow-rumped warblers spend the winter here and leave in spring. Count them for 10 minutes.",photo:1,
+   m:["Winter birds counted:#","Which:White-throated sparrow|Dark-eyed junco|Yellow-rumped warbler|More than one kind|None"]},
+  {id:"frost",name:"Frost mornings",from:"01-18",to:"03-28",how:"Before 9 am, look at grass, roofs and car windows for frost.",photo:0,
+   m:["Frost:Yes|No","Air temperature then (°F):#"]},
+  {id:"frogs",name:"Frogs calling at dusk",from:"02-01",to:"03-21",how:"Chorus frogs call from wet ditches and ponds on mild evenings. Listen for 5 minutes after sunset.",photo:0,
+   m:["Calling:None|A few|Many, overlapping","Air temperature then (°F):#"]},
+  {id:"daffodils",name:"Daffodils in bloom",from:"02-08",to:"04-04",how:"Find one patch of daffodils and follow it.",photo:1,
+   m:["Stage:Leaves only|Buds|First flowers|Full bloom|Fading","Flowers open:#"]},
+  {id:"lawnweeds",name:"Lawn weeds in flower",from:"02-22",to:"04-11",how:"Henbit and purple deadnettle flower in lawns in late winter. Count flowering plants in one square metre.",photo:1,
+   m:["Flowering plants in 1 m²:#","Stage:Leaves only|First flowers|Full bloom|Fading"]},
+  {id:"pear",name:"Callery pear in bloom",from:"02-22",to:"03-28",how:"Callery (Bradford) pears flower white before their leaves come out. Follow one tree.",photo:1,
+   m:["Stage:Buds|First flowers|Full bloom|Petals falling|Leaves out"]},
+  {id:"redbud",name:"Redbud in bloom",from:"03-01",to:"04-11",how:"Redbuds flower pink-purple on bare branches. Follow one tree.",photo:1,
+   m:["Stage:Buds|First flowers|Full bloom|Fading|Leaves out"]},
+  {id:"swallows",name:"Martins and swallows arriving",from:"03-01",to:"05-02",how:"Purple martins and barn swallows return from South America. Watch open sky over water or fields for 10 minutes.",photo:1,
+   m:["Martins or swallows seen:#","Where:Over water|Over a field|Around houses|None seen"]},
+  {id:"butterflies",name:"First butterflies",from:"03-15",to:"05-02",how:"Red admirals and tiger swallowtails fly on warm, sunny afternoons. Walk your spot for 10 minutes.",photo:1,
+   m:["Butterflies seen:#","Air temperature then (°F):#"]},
+  {id:"dogwood",name:"Dogwood in bloom",from:"03-21",to:"04-18",how:"Flowering dogwoods open white in early spring. Follow one tree.",photo:1,
+   m:["Stage:Buds|First flowers|Full bloom|Fading|Leaves out"]},
+  {id:"hummers",name:"Hummingbirds back",from:"04-05",to:"05-02",how:"Ruby-throated hummingbirds return in April. Watch flowers or a feeder for 10 minutes.",photo:1,
+   m:["Hummingbirds seen:#","Visiting:Flowers|Feeder|Both|None seen"]},
+  {id:"swifts",name:"Chimney swifts over town",from:"04-05",to:"05-02",how:"Chimney swifts twitter high over town in the evening. Watch the sky for 10 minutes.",photo:0,
+   m:["Swifts seen:#","Time:~"]},
+  {id:"honeysuckle",name:"Honeysuckle in flower",from:"04-12",to:"05-02",how:"Japanese honeysuckle opens white and yellow flowers along fences. Follow one patch.",photo:1,
+   m:["Stage:Buds|First flowers|Full bloom|Fading","Flowers open in one arm's length:#"]}
+ ]
+};
+function md(d){ return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function inSeason(o,d){ var k=md(d||now()); return k>=o.from && k<=o.to; }
+function seasonOpen(){ return WATCH.season.filter(function(o){ return inSeason(o); }); }
+function watchOf(kind,id){ return WATCH[kind].filter(function(o){return o.id==id;})[0]; }
+
+function weekStats(w){
+  var days=logDays(w), mon=weekMonday(w), rec=0, sky=0;
+  days.forEach(function(i){ var d=addDays(mon,i); if(recHas(d,"a")) rec++; if(recHas(d,"p")) rec++; if(skyHas(d)) sky++; });
+  var sess=S.ol.filter(function(x){return Math.floor(x/10)==w;}), na=sess.filter(function(x){return x%10==1;}).length, ns=sess.filter(function(x){return x%10==2;}).length;
+  var obsN=w>=2?3:0, obs=Math.min(obsN,na+ns), mixOK=na>0&&ns>0; if(!mixOK && obs==3) obs=2;
+  var need=days.length*2+days.length+obsN, got=rec+sky+obs;
+  return {rec:rec,recN:days.length*2,sky:sky,skyN:days.length,obs:obs,obsN:obsN,na:na,ns:ns,p:Math.round(100*got/need),got:got,need:need};
+}
+
+// ---------- readings ----------
+// Readings at the 3-hour marks (12 am, 3 am ... 9 pm). Each record takes every mark after the last one already recorded,
+// up to the newest reading in the feed, so nothing is skipped: the readings after an afternoon record come with the next morning's.
+function marksBetween(from,to){ var out=[]; var t=new Date(to); t.setMinutes(0,0,0); t.setHours(Math.floor(t.getHours()/3)*3);
+  while(t>from){ out.unshift(new Date(t)); t.setHours(t.getHours()-3); } return out; }
+function startOf(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function recordFrom(){ var t=now(), w1=new Date(CFG.WEEK1_MONDAY+"T00:00:00");
+  var from=S.mk?new Date(S.mk):S.last?new Date(S.last):startOf(S.set?new Date(S.set):t);
+  if(from<w1) from=new Date(w1.getTime()-1);
+  var cap=new Date(t.getTime()-CFG.MAX_BACK_DAYS*864e5); if(from<cap) from=cap; return from; }
+function nextOpen(){ if(!S.last) return null; var n=new Date(new Date(S.last).getTime()+CFG.MIN_GAP_HOURS*36e5), t=now(); return (n>t && t>=new Date(S.last))?n:null; }
+function missedThisWeek(w,ti){ var t=now(), n=0; logDays(w).forEach(function(i){ var d=addDays(weekMonday(w),i); ["a","p"].forEach(function(x){ if(!recHas(d,x) && (i<ti || (i==ti && x=="a" && half(t)=="p"))) n++; }); }); return n; }
+function sampleReading(st,t){ // test version only
+  var h=t.getHours()+t.getMinutes()/60, doy=Math.floor((t-new Date(t.getFullYear(),0,1))/864e5), seed=(st.lat*1000+st.lon*100)%7;
+  var temp=44+0.25*(doy-40)+9*Math.sin((h-9)/24*2*Math.PI)+seed*0.4, dew=temp-8-4*Math.sin((h-9)/24*2*Math.PI);
+  var rh=Math.round(100*Math.exp(17.62*((dew-32)/1.8)/(243.12+(dew-32)/1.8))/Math.exp(17.62*((temp-32)/1.8)/(243.12+(temp-32)/1.8)));
+  return {t:t.toISOString(),temp:Math.round(temp),dew:Math.round(dew),rh:rh,wdir:["S","SW","W","NW","N","SE"][Math.floor((doy+h/6)%6)],wspd:Math.round(4+4*Math.abs(Math.sin(h/5))),pres:(30.05+0.12*Math.sin(doy/2.3)).toFixed(2)};
+}
+// ---------- live weather at the student's station ----------
+// Gauges and records: the backyard-station feed (CFG.WX_URL) when connected; until then the nearest official
+// National Weather Service station (api.weather.gov). The scene's sky: Open-Meteo at the station's spot.
+var LIVE={nws:null,latest:null,om:null,err:"",t:0,busy:false};
+function km(a,b,c,d){ var r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371*Math.hypot(x,y); }
+var COMP=["N","NE","E","SE","S","SW","W","NW"];
+function compass(deg){ return deg==null?"":COMP[Math.round(((deg%360)+360)%360/45)%8]; }
+function fromNWS(p){ var v=function(o){ return o&&o.value!=null?o.value:null; };
+  var tc=v(p.temperature), dc=v(p.dewpoint), wd=v(p.windDirection), wk=v(p.windSpeed), pa=v(p.seaLevelPressure)||v(p.barometricPressure);
+  if(tc==null) return null;
+  return {t:p.timestamp,temp:Math.round(tc*9/5+32),dew:dc==null?null:Math.round(dc*9/5+32),rh:v(p.relativeHumidity)==null?null:Math.round(v(p.relativeHumidity)),
+    wdeg:wd,wdir:wk===0?"Calm":compass(wd),wspd:wk==null?null:Math.round(wk*0.621371),pres:pa==null?null:(pa/3386.389).toFixed(2),text:p.textDescription||""}; }
+function getJ(u){ return fetch(u,{headers:{Accept:"application/geo+json, application/json"}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+function findNWS(st){
+  var key="tw14.nws."+st.id; try{ var c=JSON.parse(localStorage.getItem(key)||"null"); if(c&&c.id) return Promise.resolve(c); }catch(e){}
+  return getJ("https://api.weather.gov/points/"+st.lat.toFixed(4)+","+st.lon.toFixed(4)).then(function(p){ return getJ(p.properties.observationStations); }).then(function(s){
+    var f=s.features[0], co=f.geometry.coordinates, o={id:f.properties.stationIdentifier,name:f.properties.name,km:Math.round(km(st.lat,st.lon,co[1],co[0]))};
+    try{ localStorage.setItem(key,JSON.stringify(o)); }catch(e){} return o; });
+}
+function refreshLive(){
+  var st=stationOf(S.station); if(!st||LIVE.busy) return; LIVE.busy=true;
+  if(CFG.TEST_MODE){ var t=now(), r=sampleReading(st,t); LIVE.nws={id:"KMEM",name:"Memphis International Airport",km:9}; LIVE.latest={t:t.toISOString(),temp:r.temp,dew:r.dew,rh:r.rh,wdeg:225,wdir:r.wdir,wspd:r.wspd,pres:r.pres,text:"Partly cloudy"};
+    LIVE.om={low:35,mid:20,high:40,vis:16000,code:2,wspd:r.wspd,wdir:225}; LIVE.t=Date.now(); LIVE.busy=false; paintLive(); return; }
+  var om="https://api.open-meteo.com/v1/forecast?latitude="+st.lat+"&longitude="+st.lon+"&current=cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,weather_code,wind_speed_10m,wind_direction_10m,temperature_2m&wind_speed_unit=mph&temperature_unit=fahrenheit&timezone=America%2FChicago";
+  var p1=fetch(om).then(function(r){return r.json();}).then(function(j){ var c=j.current; LIVE.om={low:c.cloud_cover_low,mid:c.cloud_cover_mid,high:c.cloud_cover_high,vis:c.visibility,code:c.weather_code,wspd:c.wind_speed_10m,wdir:c.wind_direction_10m,temp:c.temperature_2m}; }).catch(function(){});
+  var p2=(CFG.WX_URL?fetch(CFG.WX_URL+S.station+".json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){ var r=(j.readings||[]).slice(-1)[0]; LIVE.nws=null; LIVE.feed=true;
+        if(r) LIVE.latest={t:r.t,temp:r.temp,dew:r.dew,rh:r.rh,wdeg:null,wdir:r.wdir,wspd:r.wspd,pres:r.pres,text:""}; })
+    :findNWS(st).then(function(n){ LIVE.nws=n; return getJ("https://api.weather.gov/stations/"+n.id+"/observations?limit=6"); }).then(function(j){
+        var list=(j.features||[]).map(function(f){return fromNWS(f.properties);}).filter(Boolean); if(list.length) LIVE.latest=list[0]; })).catch(function(){ LIVE.err="Live readings are not loading right now."; });
+  Promise.all([p1,p2]).then(function(){ LIVE.t=Date.now(); LIVE.busy=false; paintLive(); });
+}
+setInterval(function(){ if(document.visibilityState!=="hidden") refreshLive(); },10*60*1000);
+function getReadings(cb){
+  var st=stationOf(S.station), from=recordFrom();
+  function build(readings,upto){ var rows=marksBetween(from,upto).map(function(m){ var best=null; readings.forEach(function(r){ var dt=Math.abs(new Date(r.t)-m); if(dt<=45*6e4&&(!best||dt<best.dt)) best={dt:dt,r:r}; }); return best?{t:m.toISOString(),temp:best.r.temp,dew:best.r.dew,rh:best.r.rh,wdir:best.r.wdir,wspd:best.r.wspd,pres:best.r.pres}:{t:m.toISOString(),missing:true}; }); cb(rows); }
+  if(CFG.WX_URL){ fetch(CFG.WX_URL+S.station+".json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      var up=new Date(j.updated||0), t=now(); build(j.readings||[], up<t?up:t); }).catch(function(){ cb(null); }); return; }
+  if(CFG.TEST_MODE){ var t=now(); cb(marksBetween(from,t).map(function(m){return sampleReading(st,m);})); return; }
+  var cap=new Date(now().getTime()-CFG.NWS_BACK_DAYS*864e5); if(from<cap) from=cap;
+  findNWS(st).then(function(n){ return getJ("https://api.weather.gov/stations/"+n.id+"/observations?start="+encodeURIComponent(from.toISOString())); })
+    .then(function(j){ var list=(j.features||[]).map(function(f){return fromNWS(f.properties);}).filter(Boolean); build(list, now()); })
+    .catch(function(){ cb(null); });
+}
+
+function two(n){ return (n<10?"0":"")+n; }
+function packRow(r){ var d=new Date(r.t); return two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+" "+(r.missing?"-":r.temp+"/"+r.dew+"/"+r.rh+"/"+r.wdir+r.wspd+"/"+r.pres); }
+function formUrl(row){ var Q=CFG.FORM_Q,e=encodeURIComponent,qt=function(v){return e('"'+v+'"');};
+  return CFG.FORM_URL+"&"+Q.team+"="+e(row.team)+"&"+Q.number+"="+qt(row.number)+"&"+Q.week+"="+e(row.week)+"&"+Q.date+"="+qt(row.date)+"&"+Q.status+"="+qt("OK")+(row.temp!=null&&row.temp!==""?"&"+Q.temp+"="+e(row.temp):"")+"&"+Q.notes+"="+e(row.notes); }
+
+// ---------- state for the page ----------
+var doneOpen=false, doneMsg="", lastP=0, showAll=false, showCode=false, tab="today", openCard="", lastRows=null, recMsg="", obsMsg="", pickSel="", confirmStation=false, choosingObs=false;
+
+// ---------- band ----------
+function band(){
+  var h="";
+  if(!S.team || !S.number || !S.station){
+    var step=!S.team?1:!S.number?2:3;
+    $("title").textContent="Set up Team world";
+    $("who").innerHTML="Step "+step+" of 3 · you do this once";
+    h='<div class="steps" aria-hidden="true"><i class="on"></i><i class="'+(step>=2?'on':'')+'"></i><i class="'+(step>=3?'on':'')+'"></i></div>';
+    $("bandExtra").innerHTML=h; return;
+  }
+  var w=currentWeek(), s=weekStats(w), st=stationOf(S.station);
+  $("title").textContent="Team world";
+  $("who").innerHTML="<b>"+esc(S.team)+"</b> · "+(S.nm?"<b>"+esc(S.nm)+"</b> (number "+S.number+")":"Number "+S.number)+' <button class="namebtn" data-act="editname">'+(S.nm?"Change name":"Add your name")+'</button> · <b>'+esc(st?st.area:S.station)+"</b> station";
+  var mon=weekMonday(w), sat=addDays(mon,5);
+  h='<div class="prog"><div class="lab"><span>Week '+w+' · '+MN[mon.getMonth()]+' '+mon.getDate()+'–'+(sat.getMonth()!=mon.getMonth()?MN[sat.getMonth()]+' ':'')+sat.getDate()+' · '+(s.p===100?'All done':s.got+' of '+s.need+' done')+'</span><b>'+s.p+'%</b></div><div class="bar'+(s.p===100?' full':'')+'" role="progressbar" aria-label="This week" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.p+'"><i style="width:'+lastP+'%" data-w="'+s.p+'"></i></div></div>';
+  h+='<div class="tabs" role="tablist">'+[["today","Today"],["job","My job"],["team","Team"],["class","Class"]].map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(tab==t[0])+'">'+t[1]+'</button>';}).join("")+'</div>';
+  $("bandExtra").innerHTML=h;
+}
+
+// ---------- setup ----------
+function setupView(){
+  var h='';
+  if(!S.team){
+    h+='<div class="card"><h2>Your team</h2><p class="hint" style="margin-top:0">Choose the team Packback put you in.</p><label class="field">Team<select id="e-team"><option value="">Choose your team</option>'+CFG.TEAMS.map(function(t){return '<option>'+t+'</option>';}).join("")+'</select></label><p class="err" id="e-err"></p><div class="acts"><button class="go" data-act="team">Next</button></div></div>';
+  } else if(!S.number){
+    h+='<div class="card"><h2>Your number in '+esc(S.team)+'</h2><p class="hint" style="margin-top:0">Find your name on your team board and choose the number next to it. If the board asks you to sign in, use your Memphis Microsoft account.</p><iframe class="frame" id="e-frame" style="height:220px" title="Your team board" src="'+CFG.SHEET_EMBED+"&Item="+encodeURIComponent(CFG.teamRange(S.team))+'"></iframe><label class="field">Your number<select id="e-num"><option value="">Choose your number</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label class="field">Your name, as your team will see it<input id="e-name" maxlength="30" autocomplete="name" placeholder="First name and last initial"></label><p class="err" id="e-err2"></p><div class="acts"><button class="go" data-act="number">Next</button><button class="textbtn" data-act="backteam">Wrong team</button></div></div>';
+  } else {
+    var p=pickSel?stationOf(pickSel):null;
+    h+='<div class="card"><h2>Your weather station</h2><p class="hint" style="margin-top:0">Pick one backyard weather station near you. You will record its weather all term. Each person on your team picks a different one.</p>';
+    h+='<div class="mapbox"><svg id="map" viewBox="0 0 1000 644" role="group" aria-label="Map of Memphis with backyard weather stations"></svg></div>';
+    h+='<div class="pick"><label class="field" style="margin-top:0;flex:1 1 240px">Or choose from the list<select id="ptlist"><option value="">Choose a station</option>'+D.points.map(function(q){return '<option value="'+q.id+'"'+(pickSel==q.id?' selected':'')+'>'+esc(q.area)+'</option>';}).join("")+'</select></label></div>';
+    if(p){
+      h+='<div class="confirm"><p style="margin:0">'+(confirmStation?'<b>Keep '+esc(p.area)+' for the whole term?</b> You cannot change it later.':'<b>'+esc(p.area)+'</b> · backyard station '+p.id+'. <a class="hint" style="font-weight:600;color:var(--blue)" href="https://www.wunderground.com/dashboard/pws/'+p.id+'" target="_blank" rel="noopener">See it online</a>')+'</p><div class="acts">'+(confirmStation?'<button class="go" data-act="station">'+ic("check")+'Yes, keep '+esc(p.area)+'</button><button class="textbtn" data-act="unconfirm">Pick another</button>':'<button class="go" data-act="confirm">'+ic("pin")+'Use this station</button>')+'</div></div>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+
+// ---------- today: the team room ----------
+function dial(lab,val,unit,min,max,col,sub,val2,col2){
+  var a0=-120,a1=120, f=function(v){ return a0+(a1-a0)*Math.max(0,Math.min(1,(v-min)/(max-min))); };
+  var arc=function(r,from,to){ var p=function(a){ var t=(a-90)*Math.PI/180; return [50+r*Math.cos(t),52+r*Math.sin(t)]; }, s=p(from), e=p(to); return 'M'+s[0].toFixed(1)+' '+s[1].toFixed(1)+' A'+r+' '+r+' 0 '+((to-from)>180?1:0)+' 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1); };
+  var needle=function(v,c,w){ var t=(f(v)-90)*Math.PI/180; return '<line x1="50" y1="52" x2="'+(50+34*Math.cos(t)).toFixed(1)+'" y2="'+(52+34*Math.sin(t)).toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'; };
+  var ok=val!=null&&val!=="";
+  return '<figure class="dial"><svg viewBox="0 0 100 84" aria-hidden="true"><path d="'+arc(40,a0,a1)+'" fill="none" stroke="#e3e7ec" stroke-width="7" stroke-linecap="round"/>'+(ok?'<path d="'+arc(40,a0,f(+val))+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/>'+(val2!=null?needle(+val2,col2,2.2):'')+needle(+val,"#1b2330",2.6):'')+'<circle cx="50" cy="52" r="3.4" fill="#1b2330"/></svg>'+
+    '<figcaption><b>'+(ok?esc(val)+'<small>'+unit+'</small>':'–')+'</b><span>'+lab+'</span>'+(sub?'<em>'+sub+'</em>':'')+'</figcaption></figure>';
+}
+function windDial(dir,deg,spd){
+  var ok=spd!=null, arrow=deg==null?'':'<g transform="rotate('+(deg+180)+' 50 44)"><line x1="50" y1="24" x2="50" y2="62" stroke="#1b2330" stroke-width="2.6" stroke-linecap="round"/><path d="M50 66 l-6 -10 h12z" fill="#1b2330"/></g>';
+  return '<figure class="dial"><svg viewBox="0 0 100 84" aria-hidden="true"><circle cx="50" cy="44" r="27" fill="none" stroke="#e3e7ec" stroke-width="5"/>'+
+    '<g font-size="9" font-weight="700" fill="#5a6270" text-anchor="middle" dominant-baseline="middle"><text x="50" y="8">N</text><text x="88" y="44">E</text><text x="50" y="80">S</text><text x="12" y="44">W</text></g>'+arrow+'<circle cx="50" cy="44" r="3.2" fill="#1b2330"/></svg>'+
+    '<figcaption><b>'+(ok?spd+'<small>mph</small>':'–')+'</b><span>Wind'+(dir?' from '+esc(dir):'')+'</span></figcaption></figure>';
+}
+function liveBlock(){
+  var L=LIVE.latest, n=LIVE.nws, h='<div class="gauges">';
+  h+=dial("Temperature",L?L.temp:null,"°F",10,105,"#e07b39",L&&L.dew!=null?'<i class="k dew"></i>Dew point '+L.dew+' °F':'',L?L.dew:null,"#0e7480");
+  h+=dial("Humidity",L?L.rh:null,"%",0,100,"#5b9be0");
+  h+=windDial(L?L.wdir:"",L?L.wdeg:null,L?L.wspd:null);
+  h+=dial("Pressure",L?L.pres:null,"in",29.4,30.6,"#6a5acd");
+  h+='</div>';
+  var when=L?hm(new Date(L.t)):"";
+  h+='<p class="src">'+(LIVE.err&&!L?esc(LIVE.err):L?(LIVE.feed?'Your station · '+when:n?esc(n.id)+' · '+esc(n.name.replace(/International/,'Intl.'))+', '+n.km+' km · '+when:when):'Loading readings…')+'</p>';
+  return h;
+}
+function paintLive(){
+  var g=$("live"); if(g) g.innerHTML=liveBlock();
+  var st=stationOf(S.station), o=LIVE.om, cap=$("cap");
+  if(window.Scene && st && o) Scene.set({lat:st.lat,lon:st.lon,low:o.low,mid:o.mid,high:o.high,vis:o.vis,code:o.code,wspd:o.wspd,wdir:o.wdir,time:now()});
+  if(cap && st){ var L=LIVE.latest; cap.innerHTML='<b>'+esc(st.area)+'</b>'+(o?' · '+esc(skyWords(o)):'')+(L?' · '+L.temp+' °F':''); }
+}
+function skyWords(o){ var c=o.code;
+  if(c>=95) return "Thunderstorm"; if(c>=85||(c>=71&&c<=77)) return "Snow"; if(c>=80) return "Showers"; if(c>=61) return c>=65?"Heavy rain":c>=63?"Rain":"Light rain";
+  if(c>=51) return "Drizzle"; if(c==45||c==48) return "Fog"; var cov=Math.max(o.low,o.mid,o.high*0.6);
+  return cov>=88?"Overcast":cov>=60?"Mostly cloudy":cov>=30?"Partly cloudy":cov>=10?"Mostly clear":"Clear"; }
+function locator(){
+  var st=stationOf(S.station); if(!st) return "";
+  var pts=D.points.map(function(p){ var xy=XY(p.lat,p.lon); return '<circle cx="'+xy[0].toFixed(0)+'" cy="'+xy[1].toFixed(0)+'" r="'+(p.id==st.id?22:11)+'" fill="'+(p.id==st.id?'#f2a93b':'rgba(255,255,255,.7)')+'"'+(p.id==st.id?' stroke="#fff" stroke-width="7"':'')+'/>'; }).join("");
+  return '<svg class="loc" viewBox="0 0 1000 644" role="img" aria-label="Map: your station, '+esc(st.area)+', among the class stations"><path d="'+D.map.water+'" fill="rgba(156,199,240,.55)"/>'+pts+'</svg>';
+}
+function ring(p,txt){ return '<span class="ring" style="--p:'+Math.max(0,Math.min(100,p))+'"><span>'+txt+'</span></span>'; }
+function recPanel(w,ti){
+  var days=logDays(w), mon=weekMonday(w), t=now(), s=weekStats(w), isDay=days.indexOf(ti)>-1, wait=nextOpen(), miss=missedThisWeek(w,ti);
+  var doneNow=recHas(t,half(t)), label=half(t)=="a"?"morning":"afternoon";
+  var status=!isDay?'No records today':doneNow?'<span class="ok">'+ic("check")+'Recorded this '+label+'</span>':wait?'Next record opens at '+hm(wait):'Record your '+label+' weather';
+  var h='<div class="recbox"><button class="rec" data-act="record"'+(!isDay||doneNow||wait?' disabled':'')+'>'+ic("rec")+(doneNow?'Recorded':'Record')+'</button><div class="recst"><b>'+status+'</b><span>'+s.rec+' of '+s.recN+' this week'+(miss?' · <i class="late">'+miss+' missed</i>':'')+'</span></div></div>';
+  h+='<div class="days" style="grid-template-columns:repeat('+days.length+',minmax(0,1fr))">'+days.map(function(i){ var d=addDays(mon,i), past=i<ti;
+      var hh=["a","p"].map(function(x){ var on=recHas(d,x), ms=!on&&(past||(i==ti&&x=="a"&&half(t)=="p")); return '<span class="h'+(on?' on':ms?' miss':'')+'" title="'+(x=="a"?"Morning":"Afternoon")+(on?" recorded":ms?" missed":"")+'"></span>'; }).join("");
+      return '<div class="d'+(i==ti?' today':'')+'"><b>'+DN[i]+'</b><div class="halves">'+hh+'</div></div>'; }).join("")+'</div>';
+  return h;
+}
+function watchTile(kind,w){
+  var s=weekStats(w), cur=kind=="anchor"?S.wa:S.ws, o=cur?watchOf(kind,cur.id):null, stale=kind=="season"&&o&&!inSeason(o);
+  var n=kind=="anchor"?s.na:s.ns, title=kind=="anchor"?"All-term watch":"Season watch";
+  var h='<div class="tile2 '+(kind=="anchor"?"t-anc":"t-sea")+'"><div class="th"><span class="tic">'+ic("leaf")+'</span><span class="tt"><b>'+title+'</b><span>'+(o&&!stale?esc(o.name)+' · '+esc(cur.spot):stale?'<i class="late">'+esc(o.name)+' is over. Pick a new one.</i>':kind=="anchor"?'Pick one to follow all term':'Pick one that is happening now')+'</span></span>'+ring(n?100:0,n+'')+'</div>';
+  h+='<div class="tb">'+(o&&!stale?'<button class="go sm" data-act="log-'+kind+'">Log a session</button><button class="textbtn" data-act="pick-'+kind+'">Change</button>':'<button class="go sm" data-act="pick-'+kind+'">Choose</button>')+'</div></div>';
+  return h;
+}
+function skyTile(w){
+  var s=weekStats(w), today=skyHas(now());
+  return '<div class="tile2 t-sky2"><div class="th"><span class="tic">'+ic("cloud")+'</span><span class="tt"><b>Clouds</b><span>'+(today?'Skylog opened today':'10 photos a week')+'</span></span>'+ring(Math.round(100*s.sky/s.skyN),s.sky+'/'+s.skyN)+'</div>'+
+    '<div class="tb"><a class="go sm" data-act="sky" href="'+CFG.SKYLOG_URL+'" target="_blank" rel="noopener">'+ic("out")+'Open Skylog</a><span class="hint">On your phone</span></div></div>';
+}
+function todayView(){
+  var w=currentWeek(), ti=dayIdx(w), s=weekStats(w), job=jobOf(S.number,w);
+  var h='<div class="room">';
+  h+='<section class="stage" aria-label="Your station now"><canvas id="scene" aria-hidden="true"></canvas><div class="cap" id="cap"></div>'+locator()+'</section>';
+  h+='<aside class="side"><div id="live">'+liveBlock()+'</div>'+recPanel(w,ti)+'</aside>';
+  h+='<div class="tiles">'+skyTile(w)+watchTile("anchor",w)+watchTile("season",w)+
+     '<div class="tile2 t-nat"><div class="th"><span class="tic">'+ic("leaf")+'</span><span class="tt"><b>Nature this week</b><span>'+(s.obsN?s.obs+' of 3 sessions'+(s.obs<3&&(!s.na||!s.ns)?', one of each watch':''):'Choose both watches. Sessions start in Week 2.')+'</span></span>'+ring(s.obsN?Math.round(100*s.obs/3):((S.wa?50:0)+(S.ws?50:0)),s.obsN?s.obs+'/3':((S.wa?1:0)+(S.ws?1:0))+'/2')+'</div><div class="tb"><button class="ghost sm" data-act="inat">'+ic("out")+'iNaturalist</button>'+(w>=2?'<button class="textbtn" data-tab="job">Your job: '+job+'</button>':'')+'</div></div></div>';
+  h+='<div class="strip"><b class="sl">'+esc(S.team)+' this week</b><div id="nm-team" class="nm-strip"></div><button class="textbtn" data-tab="team">Team board</button></div>';
+  return h+'</div>';
+}
+// ---------- dialog (logging, choosing, record result) ----------
+var dlg=null, ev=null;
+function openDlg(kind,arg){ dlg={kind:kind,arg:arg,msg:""}; render(); var f=document.querySelector(".dlg [autofocus], .dlg select, .dlg input, .dlg button"); if(f) f.focus(); }
+function dlgView(){
+  if(!dlg) return "";
+  var h='<div class="scrim" data-act="closedlg"></div><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">';
+  if(dlg.kind=="pick"){
+    var kind=dlg.arg, list=kind=="anchor"?WATCH.anchor:seasonOpen(), cur=kind=="anchor"?S.wa:S.ws;
+    h+='<h2 id="dlg-t">'+(kind=="anchor"?'Your all-term watch':'Your season watch')+'</h2><p class="hint">'+(kind=="anchor"?'Something you follow at one spot from now to May. It shows the season changing.':'Something happening in Memphis right now. When it ends, you pick another.')+'</p>';
+    h+='<div class="opts">'+list.map(function(o){ return '<label class="opt"><input type="radio" name="w-pick" value="'+o.id+'"'+(cur&&cur.id==o.id?' checked':'')+'><span><b>'+esc(o.name)+'</b><em>'+esc(o.how)+(o.to?' Until '+MN[+o.to.slice(0,2)-1]+' '+(+o.to.slice(3))+'.':'')+'</em></span></label>'; }).join("")+'</div>';
+    h+='<label class="field">Name your spot (no address)<input id="w-spot" maxlength="40" value="'+esc(cur?cur.spot:"")+'" placeholder="Oak by the fence"></label><p class="err" id="w-err"></p>';
+    h+='<div class="acts"><button class="go" data-act="setwatch">Save</button><button class="textbtn" data-act="closedlg">Cancel</button></div>';
+  } else if(dlg.kind=="log"){
+    var kind2=dlg.arg, cur2=kind2=="anchor"?S.wa:S.ws, o=watchOf(kind2,cur2.id);
+    h+='<h2 id="dlg-t">'+esc(o.name)+' · '+esc(cur2.spot)+'</h2><p class="hint">'+esc(o.how)+'</p><div class="grid2">'+o.m.map(function(m,i){ var p=m.split(":"), lab=p[0], opts=p.slice(1).join(":");
+        return '<label class="field">'+esc(lab)+(opts=="#"?'<input id="o-m'+i+'" inputmode="decimal">':opts=="~"?'<input id="o-m'+i+'" maxlength="20">':'<select id="o-m'+i+'"><option value=""></option>'+opts.split("|").map(function(x){return '<option>'+esc(x)+'</option>';}).join("")+'</select>')+'</label>'; }).join("")+'</div>';
+    h+='<label class="field">Field note: one sentence on what you noticed<textarea id="o-note" maxlength="300"></textarea></label><p class="err" id="o-err"></p>';
+    if(o.photo) h+='<p class="hint">Then post a photo of it in iNaturalist, so it shows in your team’s strip.</p>';
+    h+='<div class="acts"><button class="go" data-act="sendobs">'+ic("check")+'Continue to the form</button><button class="textbtn" data-act="closedlg">Cancel</button></div>';
+  } else if(dlg.kind=="done"){
+    h+='<h2 id="dlg-t">'+esc(dlg.title)+'</h2>'+dlg.body+'<div class="acts"><button class="go" data-act="closedlg" autofocus>Done</button></div>';
+  } else if(dlg.kind=="name"){
+    h+='<h2 id="dlg-t">Your name</h2><p class="hint">This is how your name shows in Team world. Your number stays '+S.number+'.</p><label class="field">Name<input id="n-name" maxlength="30" autocomplete="name" value="'+esc(S.nm||"")+'" placeholder="First name and last initial"></label><p class="err" id="n-err"></p><div class="acts"><button class="go" data-act="savename">Save</button><button class="textbtn" data-act="closedlg">Cancel</button></div>';
+  } else if(dlg.kind=="inat"){
+    h+='<h2 id="dlg-t">iNaturalist</h2><p class="hint">Post your nature photos in the iNaturalist app. They appear in your team’s strip and count toward the class nature race.</p><div id="nm-card"></div>';
+    h+='<div class="acts"><a class="go" href="https://www.inaturalist.org/observations/upload" target="_blank" rel="noopener">'+ic("out")+'Post a photo</a><button class="textbtn" data-act="closedlg">Close</button></div>';
+  }
+  return h+'</div>';
+}
+
+// ---------- the team's week (guide 28) ----------
+var WK={
+ 1:{topic:"Weather data",q:"No team yet. On your own: write one dated note about the weather, in the form of this week's Thoreau reading."},
+ 2:{topic:"Energy and temperature",q:"Meet your team and agree how you will work. Make your team's first degree-day curve."},
+ 3:{topic:"Pressure and wind",q:"Write your data plan and one hypothesis that links temperature and pressure.",gp:1},
+ 4:{topic:"Moisture",q:"What was the dew point on the mornings when fog or dew appeared?"},
+ 5:{topic:"Clouds and stability",q:"Write one testable prediction. Make your team's first Skylog figure."},
+ 6:{topic:"Global circulation",q:"What evidence would test your prediction? Mark the first flower and first bird dates on your temperature curve."},
+ 7:{topic:"Fronts and cyclones",q:"Trace one front through your pressure records and cloud photos.",gp:2},
+ 8:{topic:"Winter storms and thunderstorms",q:"Test your predictions against the record so far. Make a storm debrief figure."},
+ 9:{topic:"Thunderstorms and tornadoes",q:"Draft the observations section of the chapter."},
+ 10:{topic:"Hurricanes",q:"Draft the observations and evidence. Make a figure of the river against the rain.",gp:3},
+ 11:{topic:"Forecasting",q:"What does your record show so far? Make a figure of your team's forecast errors."},
+ 12:{topic:"Pollution, heat island and climates",q:"Compare this spring with the 30-year normal for Memphis."},
+ 13:{topic:"Climate change",q:"Write your interpretations and suggestions for next year's class.",gp:4},
+ 14:{topic:"Review",q:"Read the finished chapter and sign it off."}
+};
+var JOBINFO={
+ Collector:{what:"You keep your team's record complete.",icon:"therm",steps:[
+   "Open the Team tab and look at your team board. Check that each person recorded twice a day, opened Skylog and logged their observation.",
+   "List the gaps: who, which day, and what is missing.",
+   "Write a short data note: what came in this week, what is missing, and anything your team should fix next week. Upload it as your job piece."]},
+ Forecaster:{what:"You forecast next week's Memphis weather and check your team's last forecast.",icon:"cloud",steps:[
+   "Look at this week's records on your team board and the class board.",
+   "Predict next week's Memphis high, low and whether it will rain, with one reason for each.",
+   "Check last week's forecast against what happened (from Week 3 on). Upload your forecast and check as your job piece."]},
+ Skeptic:{what:"You find what does not fit, so your team's claims hold up.",icon:"pin",steps:[
+   "Read your team's records and last week's paragraph.",
+   "Name what does not fit: a reading that disagrees with a nearby station, a gap, or a value that looks wrong.",
+   "Say how you would check it. Upload your note as your job piece."]},
+ Reporter:{what:"You write your team's answer to this week's question.",icon:"leaf",steps:[
+   "Answer this week's question with your team's own data: one paragraph and one figure.",
+   "Write it in the form of this week's reading.",
+   "Post it in Packback for your team to respond to, then upload it as your job piece. Your team uploads the final version as the week's group product."]}
+};
+function dueDay(w){ return w==14?"Wednesday":"Saturday"; }
+function jobView(){
+  var w=currentWeek(), wk=WK[w];
+  if(w<2) return '<div class="list"><div class="card qcard"><span class="k">Week 1 · '+esc(wk.topic)+'</span><p class="q">'+esc(wk.q)+'</p></div><div class="card"><h2>Team jobs start in Week 2</h2><p class="hint" style="margin-top:0">From Week 2 your number gives you one job each week: Collector, Forecaster, Skeptic or Reporter. It changes every week so everyone does each job.</p></div></div>';
+  var job=jobOf(S.number,w), J=JOBINFO[job], key=w+"", done=(S.js&&S.js[key])||"";
+  var h='<div class="list"><div class="card qcard"><span class="k">Week '+w+' · '+esc(wk.topic)+' · your team’s question</span><p class="q">'+esc(wk.q)+'</p>'+(wk.gp?'<span class="gp">Goal post '+wk.gp+(job=="Reporter"?' · you go to the reporters’ meeting':' · your reporter goes to the reporters’ meeting')+'</span>':'')+'</div>';
+  h+='<div class="card"><div class="head"><span class="tile t-rec">'+ic(J.icon)+'</span><span class="what"><b>You are the '+job+'</b><span>'+esc(J.what)+'</span></span><span class="ring" style="--p:'+Math.round(100*done.length/3)+'"><span>'+done.length+'/3</span></span></div>';
+  h+='<ol class="steps2">'+J.steps.map(function(s,i){ var on=done.indexOf(String(i))>-1; return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-step="'+i+'"'+(on?' checked':'')+'><span>'+esc(s)+'</span></label></li>'; }).join("")+'</ol>';
+  h+=doneOpen?'<div class="confirm"><label class="field" style="margin-top:0">What did you upload? One line for your team<input id="j-note" maxlength="120" placeholder="Data note: 2 gaps on Tuesday, all else in"></label><div class="acts"><button class="go" data-act="senddone">'+ic("check")+'Continue to the form</button><button class="textbtn" data-act="canceldone">Cancel</button></div></div>':'<div class="acts"><button class="go" data-act="done">'+ic("check")+'Tell my team I’m done</button><span class="hint" style="margin:0">After you upload your piece to Packback. Your teammates get an alert in Microsoft Teams.</span></div>';
+  if(doneMsg) h+=doneMsg;
+  h+='<div class="dues"><div class="due"><b>Your job piece</b>Packback · Week '+w+' your job piece · due '+dueDay(w)+' 11 pm</div><div class="due"><b>Your team’s product</b>Packback · Week '+w+' group product · due '+dueDay(w)+' 11 pm</div></div>';
+  h+='<div class="acts"><a class="ghost" href="'+CFG.DESKS[job]+'" target="_blank" rel="noopener">'+ic("out")+'Ask on the '+job+'s’ desk</a><button class="textbtn" data-tab="team">See your team board</button></div>';
+  h+='<p class="hint">Stuck? Other students with your job this week are on the '+job+'s’ desk. If your team has three people, the job on number 4 this week ('+jobOf(4,w)+') is shared by all three.</p></div>';
+  h+='<div class="card"><h2>Your jobs this term</h2><div class="scroll"><table class="rot"><thead><tr><th>Week</th><th>Your job</th></tr></thead><tbody>';
+  for(var x=Math.max(2,w-1);x<=Math.min(14,w+3);x++) h+='<tr'+(x==w?' class="me"':'')+'><td>Week '+x+(x==w?' (this week)':'')+'</td><td>'+jobOf(S.number,x)+'</td></tr>';
+  h+='</tbody></table></div></div></div>';
+  return h;
+}
+
+function teamView(){
+  var st=stationOf(S.station), w=currentWeek();
+  var h='<div class="list">';
+  h+='<div class="card"><h2>Nature this week</h2><p class="hint" style="margin-top:0">Your team’s posts on iNaturalist since Monday, newest first.</p><div id="nm-team" style="margin-top:10px"></div></div><div id="nm-race"></div>';
+  h+='<div class="card"><h2>Team board</h2><p class="hint" style="margin-top:0">Your team’s records and sessions. It updates a minute or so after you press Submit in the form. If it asks you to sign in, use your Memphis Microsoft account.</p><iframe class="frame" style="height:360px;margin-top:8px" title="Team board" src="'+CFG.SHEET_EMBED+"&Item="+encodeURIComponent(CFG.teamRange(S.team))+'"></iframe></div>';
+  h+='<div class="card"><h2>Team chat</h2><p class="hint" style="margin-top:0">Your team has a private channel in Microsoft Teams named '+esc(S.team)+'. You get an alert there each time a teammate records the weather or logs a nature session.</p><div class="acts"><a class="ghost" href="'+CFG.TEAMS_URL+'" target="_blank" rel="noopener">'+ic("out")+'Open Microsoft Teams</a><a class="ghost" href="'+CFG.GROUPS_URL+'" target="_blank" rel="noopener">'+ic("out")+'Team wiki</a></div></div>';
+  var mine=S.sent.slice(-8).reverse();
+  h+='<div class="card"><h2>My recent entries</h2>'+(mine.length?'<div class="scroll"><table class="readings"><thead><tr><th>Sent</th><th style="text-align:left">What</th></tr></thead><tbody>'+mine.map(function(r){var d=new Date(r.ts);return '<tr><td>'+DN[(d.getDay()+6)%7]+' '+hm(d)+'</td><td style="text-align:left;white-space:normal">'+esc(r.what)+'</td></tr>';}).join("")+'</tbody></table></div>':'<p class="hint" style="margin-top:0">Nothing yet.</p>')+'</div>';
+  h+=showCode?'<div class="card"><h2>Code from your instructor</h2><p class="hint" style="margin-top:0">Your instructor gives you a code to move you to a new team, or to switch your station if it stops reporting'+(st?' (yours: '+esc(st.area)+')':'')+'.</p><div class="pick"><label class="field" style="margin-top:0;max-width:180px">Code<input id="m-code" inputmode="numeric" maxlength="4"></label><button class="ghost" data-act="code">Use code</button></div><p class="err" id="m-err"></p></div></div>':'</div><p class="hint" style="margin-top:14px"><button class="textbtn" data-act="showcode">I have a code from my instructor</button></p>';
+  return h;
+}
+
+function classView(){
+  return '<div class="list"><div class="card"><h2>Class board</h2><p class="hint" style="margin-top:0">Every team’s score for each finished week and the class average, which is half of everyone’s mark. A week appears after its deadline.</p><iframe class="frame" style="height:440px;margin-top:8px" title="Class board" src="'+CFG.SHEET_EMBED+"&Item="+encodeURIComponent(CFG.classRange)+'"></iframe></div><div id="nm-race"></div></div>';
+}
+
+// ---------- map ----------
+var SY=1000/(0.95*Math.cos(35.15*Math.PI/180));
+function XY(lat,lon){ return [(lon+90.30)*1000/0.95,(35.40-lat)*SY]; }
+function drawMap(){
+  var svg=$("map"); if(!svg) return; var M=D.map, K=1000/Math.max(280,svg.clientWidth||600);
+  var s='<rect width="1000" height="644" fill="#f4f6f3"/>';
+  s+=M.counties.map(function(c){return '<path d="'+c.d+'" fill="none" stroke="#c3c9cf" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';}).join("");
+  s+='<path d="'+M.water+'" fill="#b7d4ef"/>';
+  for(var k in M.streams) s+='<path d="'+M.streams[k]+'" fill="none" stroke="#9cc3ea" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+  var roads=""; for(var r in M.roads) roads+=M.roads[r];
+  s+='<path d="'+roads+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+roads+'" fill="none" stroke="#cfc4ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  s+='<g font-weight="700" fill="#aab1b9" font-size="'+13*K+'" letter-spacing="'+2*K+'"><text x="985" y="500" text-anchor="end">TENNESSEE</text><text x="985" y="'+(545+13*K)+'" text-anchor="end">MISSISSIPPI</text><text x="20" y="'+(40+13*K)+'">ARKANSAS</text></g>';
+  var dots=D.points.map(function(p){return XY(p.lat,p.lon);}), placed=[], narrow=svg.clientWidth<430, fs=12*K;
+  var LB=M.labels.filter(function(l){return !narrow||l.major||l.big;}).sort(function(a,b){return (b.big?2:b.major?1:0)-(a.big?2:a.major?1:0);});
+  s+='<g fill="#7b838c" font-size="'+fs+'">'+LB.map(function(l){ var xy=XY(l.lat,l.lon),x=xy[0],y=xy[1],size=l.big?15*K:fs,w=l.t.length*size*0.58;
+      var tries=[[0,-9*K,"middle"],[0,18*K,"middle"],[9*K,4*K,"start"],[-9*K,4*K,"end"]], best=null,bn=1e9,bl=0,bd=0,bb=null;
+      tries.forEach(function(t){ if(bn===0) return; var x0=t[2]=="middle"?x+t[0]-w/2:t[2]=="start"?x+t[0]:x+t[0]-w, y0=y+t[1]-size;
+        var nd=dots.filter(function(d){return d[0]>x0-8*K&&d[0]<x0+w+8*K&&d[1]>y0-8*K&&d[1]<y0+size+8*K;}).length;
+        var nl=placed.filter(function(b){return x0<b[2]+4*K&&x0+w>b[0]-4*K&&y0<b[3]+3*K&&y0+size>b[1]-3*K;}).length;
+        var n=nd+3*nl+(x0<4||x0+w>996?5:0); if(n<bn){bn=n;best=t;bl=nl;bd=nd;bb=[x0,y0,x0+w,y0+size];} });
+      if(!l.big&&(bl>0||bd>0||bn>=5)) return ""; placed.push(bb);
+      return '<text x="'+(x+best[0]).toFixed(0)+'" y="'+(y+best[1]).toFixed(0)+'" text-anchor="'+best[2]+'"'+(l.big?' font-size="'+size+'" font-weight="700" fill="#5a6270"':'')+'>'+esc(l.t)+'</text>'; }).join("")+'</g>';
+  s+=D.points.map(function(p){ var xy=XY(p.lat,p.lon),x=xy[0],y=xy[1],r=7*K,sel=pickSel==p.id;
+    return '<g class="pt'+(sel?' sel':'')+'" data-pt="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.area)+' station"><circle cx="'+x+'" cy="'+y+'" r="'+16*K+'" fill="transparent"/><circle class="ring2" cx="'+x+'" cy="'+y+'" r="'+13*K+'" stroke-width="'+2.4*K+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(sel?'#f2a93b':'#0e7480')+'" stroke="#fff" stroke-width="'+2*K+'"/></g>'; }).join("");
+  var lp=pickSel?stationOf(pickSel):null;
+  if(lp){ var xy=XY(lp.lat,lp.lon),t=lp.area,size=12.5*K,w=t.length*size*0.56+14*K,left=xy[0]+w+18*K>1000,bx=left?xy[0]-16*K-w:xy[0]+16*K,by=xy[1]-size;
+    s+='<g pointer-events="none"><rect x="'+bx+'" y="'+by+'" width="'+w+'" height="'+size*1.75+'" rx="'+6*K+'" fill="#1b365d"/><text x="'+(bx+7*K)+'" y="'+(by+size*1.25)+'" font-size="'+size+'" font-weight="700" fill="#fff">'+esc(t)+'</text></g>'; }
+  svg.innerHTML=s;
+}
+
+// ---------- nature (iNaturalist, guide 57) ----------
+var natReq=false, natSample=false, natProbe=null;
+function teamNum(t){ return parseInt(String(t).replace("Team ",""),10)||0; }
+function natPrep(){
+  var N=CFG.NATURE;
+  NatureModule.init({CLASS_PROJECT:N.CLASS_PROJECT,TEAMS:N.TEAMS,NATURE_WEEKS:(CFG.TEST_MODE&&natReq)?[currentWeek()]:N.NATURE_WEEKS,REQUIRED_PER_WEEK:N.REQUIRED_PER_WEEK});
+  if(!CFG.TEST_MODE) return Promise.resolve();
+  if(!natProbe) natProbe=fetch("https://api.inaturalist.org/v1/controlled_terms",{headers:{Accept:"application/json"}}).then(function(r){ if(!r.ok) throw new Error(r.status); }).catch(function(){ natSample=true; render(); });
+  return natProbe.then(function(){
+    if(natSample && window.NatSample) NatureModule.init({TEAMS:NatSample.set({team:teamNum(S.team),login:S.nat,today:dkey(now())}),fetchJSON:NatSample.fetchJSON,GAP_MS:0,CACHE_MIN:0});
+  });
+}
+function mountNature(){
+  if(!window.NatureModule) return;
+  var c=$("nm-card"), t=$("nm-team"), r=$("nm-race");
+  if(!c&&!t&&!r) return;
+  natPrep().then(function(){
+    var ctx={team:teamNum(S.team),week:currentWeek(),today:dkey(now()),login:S.nat||"",onLogin:function(v){ S.nat=v; save(); setTimeout(render,0); }};
+    if(c&&c.isConnected){ NatureModule.mountCard(c,ctx); var sec=c.querySelector(".nm-card"); if(sec&&S.nat) sec.insertAdjacentHTML("beforeend",'<p class="nm-sub nm-who">Your iNaturalist username: <b>'+esc(S.nat)+'</b> · <button class="textbtn" data-act="natreset">Change</button></p>'); }
+    if(t&&t.isConnected) NatureModule.mountTeam(t,ctx);
+    if(r&&r.isConnected) NatureModule.mountRace(r,ctx);
+  });
+}
+
+// ---------- render ----------
+function render(){
+  var fa=document.activeElement, fk=fa&&fa.getAttribute&&(fa.getAttribute("data-act")?'[data-act="'+fa.getAttribute("data-act")+'"]':fa.getAttribute("data-tab")?'[data-tab="'+fa.getAttribute("data-tab")+'"]':"");
+  band();
+  var main=$("main");
+  if(!S.team||!S.number||!S.station) main.innerHTML=setupView();
+  else main.innerHTML=(tab=="today"?todayView():tab=="job"?jobView():tab=="team"?teamView():classView());
+  if(CFG.TEST_MODE) main.insertAdjacentHTML("beforeend",'<div class="testbar">Test version: sample readings and sky, saved in this browser only. Date <input type="date" id="simdate" value="'+simDate+'"> <label><input type="checkbox" id="natreq"'+(natReq?' checked':'')+'> Nature required this week</label> <button class="textbtn" data-act="reset">Start over</button>'+(natSample?'<span>Nature: made-up sample posts, because iNaturalist cannot be reached here.</span>':'')+'</div>');
+  if(dlg) main.insertAdjacentHTML("beforeend",dlgView());
+  document.body.classList.toggle("wide",!!(S.team&&S.number&&S.station&&tab=="today"));
+  var cvs=$("scene"); if(cvs && window.Scene){ Scene.mount(cvs); if(!LIVE.t) refreshLive(); else paintLive(); }
+  if(S.team&&S.number&&S.station) mountNature();
+  var bar=document.querySelector(".bar i"); if(bar){ lastP=+bar.getAttribute("data-w"); requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width=bar.getAttribute("data-w")+"%";});}); }
+  drawMap();
+  if(fk){ var f=document.querySelector(fk); if(f && !f.disabled) f.focus(); }
+}
+
+// ---------- actions ----------
+function act(a,el){
+  var w=currentWeek();
+  if(a=="team"){ var t=$("e-team").value; if(!t){ $("e-err").textContent="Choose your team first."; return; } S.team=t; S.number=0; save(); render(); }
+  else if(a=="number"){ var n=parseInt($("e-num").value,10); if(!(n>=1&&n<=4)){ $("e-err2").textContent="Choose the number next to your name."; return; } var nm=(($("e-name")||{}).value||"").trim(); if(!nm){ $("e-err2").textContent="Write your name."; return; } S.number=n; S.nm=nm.replace(/\|/g,"/"); save(); render(); }
+  else if(a=="backteam"){ S.team=""; save(); render(); }
+  else if(a=="confirm"){ confirmStation=true; render(); }
+  else if(a=="unconfirm"){ confirmStation=false; pickSel=""; render(); }
+  else if(a=="station"){ S.station=pickSel; if(!S.set) S.set=now().toISOString(); save(); confirmStation=false; pickSel=""; if(scormOK){ API.LMSSetValue("cmi.core.lesson_status","completed"); API.LMSCommit(""); } render(); }
+  else if(a=="record"){
+    if(nextOpen()||recHas(now(),half(now()))) return;
+    var win=CFG.FORM_URL?window.open("","_blank"):null, t=now();
+    openDlg("done"); dlg.title="Loading your station’s readings…"; dlg.body='<p class="hint">One moment.</p>'; render();
+    getReadings(function(rows){
+      if(!rows){ if(win) win.close(); dlg={kind:"done",title:"Readings are not loading",body:'<p class="hint">Nothing was recorded. Try again in a few minutes.</p>'}; render(); return; }
+      var st=stationOf(S.station), good=rows.filter(function(r){return !r.missing;}), hf=half(t)=="a"?"AM":"PM", src=CFG.WX_URL?S.station:(LIVE.nws?LIVE.nws.id:"NWS");
+      var notes="REC "+hf+" "+S.station+(CFG.WX_URL?"":" via "+src)+(rows.length?" | "+rows.map(packRow).join("; "):" | no new readings yet");
+      var row={team:S.team,number:S.number,week:w,date:dkey(t),temp:good.length?good[good.length-1].temp:"",notes:notes};
+      var rk=dn(t)*2+(half(t)=="p"?1:0); if(S.r.indexOf(rk)<0) S.r.push(rk); S.last=t.toISOString(); if(rows.length) S.mk=rows[rows.length-1].t;
+      S.sent.push({ts:t.toISOString(),what:"Weather record: "+rows.length+" readings"}); save();
+      if(scormOK){ API.LMSSetValue("cmi.core.score.raw","100"); API.LMSCommit(""); }
+      var u=formUrl(row); if(win){ try{ win.location.href=u; }catch(e){} }
+      var show=rows.slice(-4);
+      dlg={kind:"done",title:"Weather recorded",body:'<p class="note ok">'+(win&&!win.closed?'The class form opened in a new tab with '+rows.length+' reading'+(rows.length==1?'':'s')+' filled in. Press <b>Submit</b> there to finish. Your team gets an alert.':'Your browser blocked the form. <a target="_blank" rel="noopener" href="'+u+'">Open the form</a> and press <b>Submit</b>.')+'</p>'+
+        (show.length?'<div class="scroll"><table class="readings"><thead><tr><th>Time</th><th>Temp</th><th>Dew point</th><th>Humidity</th><th>Wind</th><th>Pressure</th></tr></thead><tbody>'+show.map(function(r){ var d=new Date(r.t), tm=DN[(d.getDay()+6)%7]+' '+hm(d); return r.missing?'<tr><td>'+tm+'</td><td colspan="5" style="text-align:left;color:var(--muted)">No reading from the station</td></tr>':'<tr><td>'+tm+'</td><td>'+r.temp+' °F</td><td>'+(r.dew==null?'–':r.dew+' °F')+'</td><td>'+(r.rh==null?'–':r.rh+'%')+'</td><td>'+esc(r.wdir)+' '+(r.wspd==null?'':r.wspd+' mph')+'</td><td>'+(r.pres==null?'–':r.pres+' in')+'</td></tr>'; }).join("")+'</tbody></table></div>'+(rows.length>4?'<p class="hint">The latest 4 of '+rows.length+' are shown. All '+rows.length+' are in the form.</p>':''):'')};
+      render(); });
+  }
+  else if(a=="done"){ doneOpen=true; doneMsg=""; render(); var jn=$("j-note"); if(jn) jn.focus(); }
+  else if(a=="canceldone"){ doneOpen=false; render(); }
+  else if(a=="senddone"){ var job=jobOf(S.number,w), jt=(($("j-note")||{}).value||"").trim().replace(/\|/g,"/")||"Job piece uploaded to Packback", t=now();
+    var u=formUrl({team:S.team,number:S.number,week:w,date:dkey(t),temp:"",notes:"JOB "+job+" | "+jt}), win=window.open(u,"_blank");
+    S.js=S.js||{}; var k=w+""; if((S.js[k]||"").indexOf("2")<0) S.js[k]=((S.js[k]||"")+"2").split("").sort().join("");
+    S.sent.push({ts:t.toISOString(),what:("Told my team: "+job+" piece done").slice(0,70)}); save(); doneOpen=false;
+    doneMsg='<p class="note ok">'+(win?'The class form opened with your note filled in. Press <b>Submit</b> there and your team gets the alert.':'Your browser blocked the form. <a target="_blank" rel="noopener" href="'+u+'">Open the form</a> and press <b>Submit</b>.')+'</p>'; render(); }
+  else if(a=="showall"){ showAll=!showAll; render(); }
+  else if(a=="natreset"){ S.nat=""; save(); render(); var ni=$("nm-login-in"); if(ni) ni.focus(); }
+  else if(a=="sky"){ if(!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)){ if(ev) ev.preventDefault(); dlg={kind:"done",title:"Skylog is on your phone",body:'<p class="hint">Skylog uses your phone’s camera. On your phone, open the Skylog invite link you were sent, then use the Skylog icon on your home screen. Each cloud photo you send counts here.</p>'}; render(); return; }
+    var dk=dn(now()); if(S.k.indexOf(dk)<0) S.k.push(dk); save(); setTimeout(render,60); }
+  else if(a=="pick-anchor"||a=="pick-season"){ openDlg("pick",a.slice(5)); }
+  else if(a=="log-anchor"||a=="log-season"){ openDlg("log",a.slice(4)); }
+  else if(a=="inat"){ openDlg("inat"); }
+  else if(a=="editname"){ openDlg("name"); }
+  else if(a=="savename"){ var nn=(($("n-name")||{}).value||"").trim(); if(!nn){ $("n-err").textContent="Write your name."; return; } S.nm=nn.replace(/\|/g,"/"); save(); dlg=null; render(); }
+  else if(a=="closedlg"){ dlg=null; render(); }
+  else if(a=="setwatch"){ var pk=document.querySelector('input[name="w-pick"]:checked'), sp=($("w-spot").value||"").trim();
+    if(!pk||!sp){ $("w-err").textContent="Choose one and name your spot."; return; }
+    var o={id:pk.value,spot:sp.replace(/\|/g,"/")}; if(dlg.arg=="anchor") S.wa=o; else S.ws=o; save(); dlg=null; render(); }
+  else if(a=="sendobs"){
+    var kind=dlg.arg, cur=kind=="anchor"?S.wa:S.ws, ob=watchOf(kind,cur.id), vals=ob.m.map(function(m,i){return ($("o-m"+i).value||"").trim().replace(/\|/g,"/");}), note=($("o-note").value||"").trim().replace(/\|/g,"/");
+    if(vals.some(function(v){return !v;})||!note){ $("o-err").textContent="Fill in each box and your field note."; return; }
+    var t=now(), row={team:S.team,number:S.number,week:w,date:dkey(t),temp:"",notes:"OBS "+(kind=="anchor"?"All-term":"Season")+": "+ob.name+" | "+cur.spot+" | "+vals.join(" | ")+" | "+note};
+    var u=formUrl(row), win=window.open(u,"_blank");
+    S.ol.push(w*10+(kind=="anchor"?1:2)); S.sent.push({ts:t.toISOString(),what:(ob.name+": "+note).slice(0,70)}); save();
+    dlg={kind:"done",title:"Session logged",body:'<p class="note ok">'+(win?'The class form opened in a new tab with your session filled in. Press <b>Submit</b> there to finish. Your team gets an alert.':'Your browser blocked the form. <a target="_blank" rel="noopener" href="'+u+'">Open the form</a> and press <b>Submit</b>.')+'</p>'+(ob.photo?'<p class="hint">Then post your photo in iNaturalist. <a target="_blank" rel="noopener" href="https://www.inaturalist.org/observations/upload">Post a photo</a></p>':'')};
+    render(); }
+  else if(a=="code"){ var c=($("m-code").value||"").trim(), hit=CFG.TEAMS.filter(function(t){return teamCode(t)==c;})[0];
+    if(hit){ S.team=hit; S.number=0; save(); tab="today"; render(); return; }
+    if(S.station && c==code("station:"+S.station)){ S.station=""; save(); tab="today"; render(); return; }
+    $("m-err").textContent="That code does not match. Check it with your instructor."; }
+  else if(a=="showcode"){ showCode=true; render(); var c=$("m-code"); if(c) c.focus(); }
+  else if(a=="reset"){ S={team:"",number:0,station:"",set:"",r:[],k:[],last:"",mk:"",wa:null,ws:null,nm:"",ol:[],sent:[],lr:null,js:{},nat:""}; save(); dlg=null; tab="today"; render(); }
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab]"); if(t){ tab=t.getAttribute("data-tab"); doneOpen=false; doneMsg=""; dlg=null; showCode=false; render(); return; }
+  var p=e.target.closest("[data-pt]"); if(p){ pickSel=p.getAttribute("data-pt"); confirmStation=false; render(); return; }
+  var a=e.target.closest("[data-act]"); if(a){ ev=e; act(a.getAttribute("data-act"),a); ev=null; }
+});
+document.addEventListener("keydown",function(e){ if(e.key=="Escape"&&dlg){ dlg=null; render(); return; } var p=e.target.closest&&e.target.closest("[data-pt]"); if(p&&(e.key=="Enter"||e.key==" ")){ e.preventDefault(); pickSel=p.getAttribute("data-pt"); confirmStation=false; render(); var g=document.querySelector('[data-pt="'+pickSel+'"]'); if(g) g.focus(); } });
+document.addEventListener("change",function(e){
+  if(e.target.hasAttribute&&e.target.hasAttribute("data-step")){ var k=currentWeek()+"", st=e.target.getAttribute("data-step"); S.js=S.js||{}; var cur=S.js[k]||""; cur=e.target.checked?(cur.indexOf(st)<0?cur+st:cur):cur.replace(st,""); S.js[k]=cur.split("").sort().join(""); for(var q in S.js){ if(+q<+k-1) delete S.js[q]; } save(); render(); var f=document.querySelector('[data-step="'+st+'"]'); if(f) f.focus(); return; }
+  if(e.target.id=="ptlist"){ pickSel=e.target.value; confirmStation=false; render(); var s=$("ptlist"); if(s) s.focus(); }
+  if(e.target.id=="simdate"){ simDate=e.target.value; render(); }
+  if(e.target.id=="natreq"){ natReq=e.target.checked; render(); }
+});
+var lastW=0; if(typeof ResizeObserver!=="undefined") new ResizeObserver(function(){ var s=$("map"); if(s&&Math.abs(s.clientWidth-lastW)>4){ lastW=s.clientWidth; drawMap(); } }).observe($("main"));
+scormInit(); load(); if(CFG.TEST_MODE && !simDate) simDate="2027-02-17"; var _rl=rosterLookup(); Promise.race([_rl,new Promise(function(r){setTimeout(r,1500);})]).then(function(){ render(); _rl.then(function(){ render(); }); });
+}
+</script>
+
+</body>
+</html>

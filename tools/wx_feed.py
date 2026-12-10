@@ -12,6 +12,8 @@ pr1 = rain in the hour before (in), pr = rain in the 3 hours before (in), null =
 Sources (no keys, no sign-up):
   cwop: Citizen Weather Observer Program backyard stations, from findU (wx.cgi, last 24 h)
   nws:  official airport stations, from api.weather.gov
+  en:   the University of Memphis Earth Sciences station (Earth Networks), from its public
+        Online Weather Center page's data address; current reading only, so one per run
 Standard library only.
 """
 import json, math, os, re, sys, urllib.request
@@ -75,6 +77,14 @@ def parse_nws(j, gauge=False):
                     "r1": (mm / 25.4 if mm is not None else (0.0 if gauge and p["timestamp"][14:16] >= "50" else None))})
     return out
 
+def from_en(call):
+    u = ("https://owc.enterprise.earthnetworks.com/Data/GetData.ashx?dt=o&pi=3&si=%s&units=english&verbose=false" % call)
+    o = json.loads(get(u, "application/json"))["o"]
+    t = datetime.strptime(o["otus"], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+    return [{"t": t, "temp": o.get("t"), "dew": o.get("dp"), "rh": o.get("h"), "wdeg": o.get("wd"), "wspd": o.get("ws"),
+             "gust": o.get("wgh"), "pmb": None if o.get("psl") is None else o["psl"] * 33.86389, "r1": None,
+             "rday": o.get("rd"), "local": o.get("otls", "")[:10]}]
+
 def from_nws(call, since, gauge=False):
     u = "https://api.weather.gov/stations/%s/observations?start=%s" % (call, since.strftime("%Y-%m-%dT%H:%M:%SZ"))
     return parse_nws(json.loads(get(u, "application/geo+json")), gauge)
@@ -95,7 +105,8 @@ def reading(o, at):
             "wdir": "Calm" if calm else compass(o.get("wdeg")), "wdeg": None if calm or o.get("wdeg") is None else round(o["wdeg"]),
             "wspd": None if w is None else round(w), "gust": None if o.get("gust") in (None, 0) else round(o["gust"]),
             "pres": None if o.get("pmb") is None else "%.2f" % (o["pmb"] / 33.86389),
-            "pr1": None if o.get("r1") is None else round(o["r1"], 2)}
+            "pr1": None if o.get("r1") is None else round(o["r1"], 2),
+            **({"rday": o["rday"], "local": o["local"]} if o.get("rday") is not None else {})}
 
 def hourly(obs, window_min=20):
     """Pick, for each top of the hour, the observation nearest to it within window_min minutes."""
@@ -124,8 +135,16 @@ def update(st, now, fetch):
     since = now - timedelta(hours=30)
     obs = fetch(st, since)
     if not obs: raise RuntimeError("no observations")
-    for t, r in hourly(obs).items():
+    for t, r in hourly(obs, st.get("window", 20)).items():
         if t <= now: keep[r["t"]] = r
+    if st["src"] == "en":   # rain in the hour = change in today's total since the previous hour
+        prev = None
+        for k in sorted(keep):
+            r = keep[k]
+            if r.get("rday") is not None and r.get("pr1") is None:
+                if prev and prev.get("rday") is not None and prev.get("local") == r.get("local") and k[:13] == (datetime.strptime(prev["t"], "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=1)).strftime("%Y-%m-%dT%H"):
+                    r["pr1"] = round(max(0.0, r["rday"] - prev["rday"]), 2)
+            prev = r
     cut = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = add_3h_rain(sorted((r for k, r in keep.items() if k >= cut), key=lambda r: r["t"]))
     newest = max((o for o in obs if sane(o)), key=lambda o: o["t"])
@@ -138,6 +157,7 @@ def update(st, now, fetch):
     return len(rows), out["updated"]
 
 def fetch_live(st, since):
+    if st["src"] == "en": return from_en(st["call"])
     return from_cwop(st["call"]) if st["src"] == "cwop" else from_nws(st["call"], since, st.get("rain_gauge", False))
 
 def main():

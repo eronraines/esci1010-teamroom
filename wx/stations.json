@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:10:14Z",
+ "updated": "2026-12-10T20:27:29Z",
  "stations": [
   {
    "id": "KM01",
@@ -52,6 +52,16 @@
    "lat": 34.9788,
    "lon": -89.7869,
    "role": "reference"
+  },
+  {
+   "id": "MMPNV",
+   "call": "MMPNV",
+   "src": "en",
+   "window": 45,
+   "name": "University of Memphis",
+   "place": "Earth Sciences station, campus",
+   "lat": 35.11873,
+   "lon": -89.93713
   },
   {
    "id": "GW0587",

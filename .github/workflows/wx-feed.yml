@@ -1,0 +1,31 @@
+name: Station readings feed
+# Every hour: read each station in tools/wx_stations.json (CWOP backyard stations via findU,
+# airport stations via api.weather.gov; no keys) and commit wx/<id>.json for the tea room's Record button.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wx-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read stations
+        run: python3 tools/wx_feed.py
+      - name: Save readings
+        run: |
+          git config user.name "wx-feed"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wx
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "Station readings $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull -q --rebase && git push -q

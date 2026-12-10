@@ -23,8 +23,10 @@ def main():
     for s in st:
         rec = {"name": s.get("name"), "packets": [], "codes": []}
         try:
-            page = html.unescape(re.sub(r"<[^>]+>", "\n", get("http://www.findu.com/cgi-bin/raw.cgi?call=" + s["call"] + "&last=48")))
-            pk = [l.strip() for l in page.splitlines() if l.strip().startswith(s["call"] + ">")]
+            page = html.unescape(re.sub(r"<[^>]+>", "\n", get("http://www.findu.com/cgi-bin/rawwx.cgi?call=" + s["call"])))
+            pk = [l.strip() for l in page.splitlines() if (s["call"] + ">") in l]
+            if not pk: rec["sample"] = re.sub(r"\s+", " ", page)[:400]
+            pk = [l[l.index(s["call"] + ">"):] for l in pk]
             rec["packets"] = pk[-3:]
             rec["codes"] = sorted({tail(p) for p in pk if tail(p)})
         except Exception as e:

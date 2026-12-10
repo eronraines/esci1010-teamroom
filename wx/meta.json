@@ -1,83 +1,146 @@
 {
- "made": "2026-12-10T16:01Z",
+ "made": "2026-12-10T16:10Z",
  "stations": {
   "GW0587": {
    "name": "Raleigh",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "GW0587>APRS,TCPXX*,qAX,CWOP-7:@101530z3512.98N/08952.41W_286/003g011t049r000p000P000h70b10155L....DsWLL",
+    "GW0587>APRS,TCPXX*,qAX,CWOP-5:@101545z3512.98N/08952.41W_296/005g013t048r000p000P000h70b10156L....DsWLL",
+    "GW0587>APRS,TCPXX*,qAX,CWOP-5:@101600z3512.98N/08952.41W_291/004g013t049r000p000P000h69b10156L....DsWLL"
+   ],
+   "codes": [
+    "DsWLL"
+   ]
   },
   "GW5009": {
    "name": "Bartlett",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "GW5009>APRS,TCPXX*,qAX,CWOP-5:@101530z3513.59N/08949.46W_219/004g010t049r000p000P000h71b10146L....DsIP",
+    "GW5009>APRS,TCPXX*,qAX,CWOP-3:@101545z3513.59N/08949.46W_257/004g010t049r000p000P000h70b10148L....DsIP",
+    "GW5009>APRS,TCPXX*,qAX,CWOP-6:@101600z3513.59N/08949.46W_205/007g014t050r000p000P000h69b10148L....DsIP"
+   ],
+   "codes": [
+    "DsIP"
+   ]
   },
   "CW4427": {
    "name": "Brunswick",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "CW4427>APRS,TCPXX*,qAX,CWOP-4:!3515.01N/08950.23W_350/003g012t052r000P000p000h69b10147.VWS-DavisVP2",
+    "CW4427>APRS,TCPXX*,qAX,CWOP-6:!3515.01N/08950.23W_282/007g012t052r000P000p000h69b10146.VWS-DavisVP2",
+    "CW4427>APRS,TCPXX*,qAX,CWOP-4:!3515.01N/08950.23W_279/007g012t053r000P000p000h68b10147.VWS-DavisVP2"
+   ],
+   "codes": [
+    ".VWS-DavisVP2"
+   ]
   },
   "DW9433": {
    "name": "Ellendale",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "DW9433>APRS,TCPXX*,qAX,CWOP-5:@101530z3515.27N/08948.41W_235/000g001t050r000p000P000h73b10147L....DsIP",
+    "DW9433>APRS,TCPXX*,qAX,CWOP-7:@101545z3515.27N/08948.41W_239/000g005t050r000p000P000h70b10148L....DsIP",
+    "DW9433>APRS,TCPXX*,qAX,CWOP-5:@101600z3515.27N/08948.41W_274/000g000t051r000p000P000h71b10147L....DsIP"
+   ],
+   "codes": [
+    "DsIP"
+   ]
   },
   "K4SPB-4": {
    "name": "Cordova",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "K4SPB-4>APWEE5,TCPIP*,qAC,CWOP-4:/101550z3509.14N/08946.80W_262/005g010t049r000p000P000b10139h69.weewx-5.6.0-GW1000",
+    "K4SPB-4>APWEE5,TCPIP*,qAC,CWOP-3:/101600z3509.14N/08946.80W_274/007g018t049r000p000P000b10139h67.weewx-5.6.0-GW1000",
+    "K4SPB-4>APWEE5,TCPIP*,qAC,CWOP-5:/101610z3509.14N/08946.80W_270/007g014t049r000p000P000b10139h67.weewx-5.6.0-GW1000"
+   ],
+   "codes": [
+    ".weewx-5.6.0-GW1000"
+   ]
   },
   "EW6329": {
    "name": "Lakeland",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "EW6329>APRS,TCPXX*,qAX,CWOP-6:@101530z3515.57N/08943.27W_241/005g011t047r000p000P000h75b10131L....DsIP",
+    "EW6329>APRS,TCPXX*,qAX,CWOP-4:@101545z3515.57N/08943.27W_279/004g012t048r000p000P000h72b10132L....DsIP",
+    "EW6329>APRS,TCPXX*,qAX,CWOP-5:@101600z3515.57N/08943.27W_250/004g016t049r000p000P000h71b10131L....DsIP"
+   ],
+   "codes": [
+    "DsIP"
+   ]
   },
   "DW6610": {
    "name": "Arlington",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "DW6610>APRS,TCPXX*,qAX,CWOP-6:@101555z3516.47N/08941.32W_131/002g009t051r000p001P001h75b10154L....DsWLL",
+    "DW6610>APRS,TCPXX*,qAX,CWOP-3:@101600z3516.47N/08941.32W_071/004g014t052r000p001P001h73b10154L....DsWLL",
+    "DW6610>APRS,TCPXX*,qAX,CWOP-7:@101605z3516.47N/08941.32W_164/003g014t052r000p001P001h73b10154L....DsWLL"
+   ],
+   "codes": [
+    "DsWLL"
+   ]
   },
   "KO4MMQ-10": {
    "name": "Collierville",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "KO4MMQ-10>APDW18,WIDE1-1,WIDE2-1,qAR,KA7UEC-10:!3503.13N/08940.04W_251/004g004t047r001p001P001h79b10144",
+    "KO4MMQ-10>APDW18,WIDE1-1,WIDE2-1,qAR,KA7UEC-10:!3503.13N/08940.04W_000/000g003t048r001p001P001h76b10143",
+    "KO4MMQ-10>APDW18,WIDE1-1,WIDE2-1,qAR,KA7UEC-10:!3503.13N/08940.04W_302/001g004t049r000p001P001h74b10144"
+   ],
+   "codes": []
   },
   "DW6848": {
    "name": "Olive Branch",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "DW6848>APRS,TCPXX*,qAX,CWOP-6:@101530z3457.19N/08949.78W_272/003g006t045r000p000P000h89b10161L....DsIP",
+    "DW6848>APRS,TCPXX*,qAX,CWOP-7:@101545z3457.19N/08949.78W_290/002g007t046r000p000P000h84b10162L....DsIP",
+    "DW6848>APRS,TCPXX*,qAX,CWOP-3:@101600z3457.19N/08949.78W_287/003g008t048r000p000P000h81b10164L....DsIP"
+   ],
+   "codes": [
+    "DsIP"
+   ]
   },
   "FW0416": {
    "name": "Nesbit",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "FW0416>APRS,TCPXX*,qAX,AMBCWOP-1:@101054z3453.98N/08954.20W_137/000g000t034r000p000P000h98b10133L000AmbientCWOP.com",
+    "FW0416>APRS,TCPXX*,qAX,AMBCWOP-1:@101059z3453.98N/08954.20W_137/000g000t035r000p000P000h98b10132L000AmbientCWOP.com",
+    "FW0416>APRS,TCPXX*,qAX,AMBCWOP-1:@101104z3453.98N/08954.20W_141/000g000t035r000p000P000h98b10129L000AmbientCWOP.com"
+   ],
+   "codes": [
+    "AmbientCWOP.com"
+   ]
   },
   "GW6025": {
    "name": "North Bartlett",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "GW6025>APRS,TCPXX*,qAX,AMBCWOP-1:@101051z3515.75N/08950.24W_180/000g001t038r000p000P000h95b10103L000AmbientCWOP.com",
+    "GW6025>APRS,TCPXX*,qAX,AMBCWOP-1:@101056z3515.75N/08950.24W_170/000g000t038r000p000P000h95b10104L000AmbientCWOP.com",
+    "GW6025>APRS,TCPXX*,qAX,AMBCWOP-1:@101102z3515.75N/08950.24W_161/001g003t038r000p000P000h95b10103L000AmbientCWOP.com"
+   ],
+   "codes": [
+    "AmbientCWOP.com"
+   ]
   },
   "CW5244": {
    "name": "Bartlett east",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "CW5244>APRS,TCPXX*,qAX,CWOP-3:@101601z3513.43N/08948.89W_299/002g011t049r000p003P000h74b10158L....DsIP",
+    "CW5244>APRS,TCPXX*,qAX,CWOP-6:@101605z3513.43N/08948.89W_309/003g015t049r000p003P000h73b10158L....DsIP",
+    "CW5244>APRS,TCPXX*,qAX,CWOP-5:@101610z3513.43N/08948.89W_286/003g014t049r000p003P000h72b10157L....DsIP"
+   ],
+   "codes": [
+    "DsIP"
+   ]
   },
   "GW7626": {
    "name": "North of Millington (spare)",
-   "packets": [],
-   "codes": [],
-   "error": "HTTP Error 404: Not Found"
+   "packets": [
+    "GW7626>APRS,TCPXX*,qAX,AMBCWOP-1:@101053z3523.99N/08955.76W_318/000g000t034r000p000P000h98b10127AmbientCWOP.com",
+    "GW7626>APRS,TCPXX*,qAX,AMBCWOP-1:@101058z3523.99N/08955.76W_318/000g000t033r000p000P000h98b10128AmbientCWOP.com",
+    "GW7626>APRS,TCPXX*,qAX,AMBCWOP-1:@101103z3523.99N/08955.76W_318/000g000t034r000p000P000h98b10128AmbientCWOP.com"
+   ],
+   "codes": [
+    "AmbientCWOP.com"
+   ]
   }
  }
 }

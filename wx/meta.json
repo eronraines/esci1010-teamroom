@@ -1,0 +1,83 @@
+{
+ "made": "2026-12-10T16:01Z",
+ "stations": {
+  "GW0587": {
+   "name": "Raleigh",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "GW5009": {
+   "name": "Bartlett",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "CW4427": {
+   "name": "Brunswick",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "DW9433": {
+   "name": "Ellendale",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "K4SPB-4": {
+   "name": "Cordova",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "EW6329": {
+   "name": "Lakeland",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "DW6610": {
+   "name": "Arlington",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "KO4MMQ-10": {
+   "name": "Collierville",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "DW6848": {
+   "name": "Olive Branch",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "FW0416": {
+   "name": "Nesbit",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "GW6025": {
+   "name": "North Bartlett",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "CW5244": {
+   "name": "Bartlett east",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  },
+  "GW7626": {
+   "name": "North of Millington (spare)",
+   "packets": [],
+   "codes": [],
+   "error": "HTTP Error 404: Not Found"
+  }
+ }
+}

@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Read stations
         run: python3 tools/wx_feed.py
+      - name: Read station equipment (for error bars)
+        run: python3 tools/wx_meta.py || echo "meta skipped"
       - name: Save readings
         run: |
           git config user.name "wx-feed"

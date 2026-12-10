@@ -1,0 +1,175 @@
+{
+ "updated": "2026-12-10T05:23:09Z",
+ "stations": [
+  {
+   "id": "KM01",
+   "call": "KM01",
+   "src": "nws",
+   "name": "North Memphis",
+   "place": "General DeWitt Spain Airport",
+   "lat": 35.2007,
+   "lon": -90.054,
+   "role": "reference"
+  },
+  {
+   "id": "KMEM",
+   "call": "KMEM",
+   "src": "nws",
+   "name": "Memphis Airport",
+   "rain_gauge": true,
+   "place": "Memphis International Airport",
+   "lat": 35.0611,
+   "lon": -89.985,
+   "role": "reference"
+  },
+  {
+   "id": "KAWM",
+   "call": "KAWM",
+   "src": "nws",
+   "name": "West Memphis",
+   "place": "West Memphis Municipal Airport",
+   "lat": 35.1351,
+   "lon": -90.2344,
+   "role": "reference"
+  },
+  {
+   "id": "KNQA",
+   "call": "KNQA",
+   "src": "nws",
+   "name": "Millington",
+   "rain_gauge": true,
+   "place": "Millington-Memphis Airport",
+   "lat": 35.3567,
+   "lon": -89.8703,
+   "role": "reference"
+  },
+  {
+   "id": "KOLV",
+   "call": "KOLV",
+   "src": "nws",
+   "name": "Olive Branch Airport",
+   "place": "Olive Branch Airport",
+   "lat": 34.9788,
+   "lon": -89.7869,
+   "role": "reference"
+  },
+  {
+   "id": "GW0587",
+   "call": "GW0587",
+   "src": "cwop",
+   "name": "Raleigh",
+   "place": "backyard station",
+   "lat": 35.2163,
+   "lon": -89.8735
+  },
+  {
+   "id": "GW5009",
+   "call": "GW5009",
+   "src": "cwop",
+   "name": "Bartlett",
+   "place": "backyard station",
+   "lat": 35.2265,
+   "lon": -89.8243
+  },
+  {
+   "id": "CW4427",
+   "call": "CW4427",
+   "src": "cwop",
+   "name": "Brunswick",
+   "place": "backyard station",
+   "lat": 35.2502,
+   "lon": -89.8372
+  },
+  {
+   "id": "DW9433",
+   "call": "DW9433",
+   "src": "cwop",
+   "name": "Ellendale",
+   "place": "backyard station",
+   "lat": 35.2545,
+   "lon": -89.8068
+  },
+  {
+   "id": "K4SPB-4",
+   "call": "K4SPB-4",
+   "src": "cwop",
+   "name": "Cordova",
+   "place": "backyard station",
+   "lat": 35.1523,
+   "lon": -89.78
+  },
+  {
+   "id": "EW6329",
+   "call": "EW6329",
+   "src": "cwop",
+   "name": "Lakeland",
+   "place": "backyard station",
+   "lat": 35.2595,
+   "lon": -89.7212
+  },
+  {
+   "id": "DW6610",
+   "call": "DW6610",
+   "src": "cwop",
+   "name": "Arlington",
+   "place": "backyard station",
+   "lat": 35.2745,
+   "lon": -89.6887
+  },
+  {
+   "id": "KO4MMQ-10",
+   "call": "KO4MMQ-10",
+   "src": "cwop",
+   "name": "Collierville",
+   "place": "backyard station",
+   "lat": 35.0522,
+   "lon": -89.6673
+  },
+  {
+   "id": "DW6848",
+   "call": "DW6848",
+   "src": "cwop",
+   "name": "Olive Branch",
+   "place": "backyard station",
+   "lat": 34.9532,
+   "lon": -89.8297
+  },
+  {
+   "id": "FW0416",
+   "call": "FW0416",
+   "src": "cwop",
+   "name": "Nesbit",
+   "place": "backyard station",
+   "lat": 34.8997,
+   "lon": -89.9033
+  },
+  {
+   "id": "GW6025",
+   "call": "GW6025",
+   "src": "cwop",
+   "name": "North Bartlett",
+   "place": "backyard station",
+   "lat": 35.2625,
+   "lon": -89.8373
+  },
+  {
+   "id": "CW5244",
+   "call": "CW5244",
+   "src": "cwop",
+   "name": "Bartlett east",
+   "place": "backyard station",
+   "lat": 35.2238,
+   "lon": -89.8148
+  },
+  {
+   "id": "GW7626",
+   "call": "GW7626",
+   "src": "cwop",
+   "name": "North of Millington (spare)",
+   "place": "backyard station",
+   "lat": 35.3998,
+   "lon": -89.9293,
+   "backup_only": true
+  }
+ ]
+}

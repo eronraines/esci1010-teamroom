@@ -3,7 +3,10 @@ name: Station readings feed
 # airport stations via api.weather.gov; no keys) and commit wx/<id>.json for the tea room's Record button.
 on:
   schedule:
+    # GitHub skips scheduled runs when it is busy (11 Dec 2026: 2 runs in 24 hours on one hourly line),
+    # so ask twice an hour. The concurrency group below keeps two runs from overlapping.
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

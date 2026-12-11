@@ -23,6 +23,8 @@ jobs:
         run: python3 tools/wx_feed.py
       - name: Read station equipment (for error bars)
         run: python3 tools/wx_meta.py || echo "meta skipped"
+      - name: Read MLGW power outages (for the Record button's outage check)
+        run: python3 tools/wx_outages.py || echo "outages skipped"
       - name: Save readings
         run: |
           git config user.name "wx-feed"

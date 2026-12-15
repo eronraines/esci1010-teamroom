@@ -8279,6 +8279,7 @@ function render(){
   band();
   var main=$("main");
   if(!(START_MODE&&!RV&&canvasUser())&&(!S.team||!S.number||!S.station)) main.innerHTML=setupView();
+  else if(START_MODE&&!RV&&canvasUser()&&!S.station){ var t0=S.team,n0=S.number; S.team=t0||"-"; S.number=n0||1; try{ main.innerHTML=setupView(); } finally { S.team=t0; S.number=n0; } } // Start here in Canvas: teams come from the server later, but the station is picked here first
   else main.innerHTML=(tab=="start"?gsView():tab=="today"?todayView():tab=="job"?jobView():tab=="team"?teamView():classView());
   if(RV) main.insertAdjacentHTML("beforeend",'<div class="testbar"><span><b>Review copy.</b> Every name, reading, post and report is a made-up sample, and nothing is sent anywhere.</span> <label>Date <input type="date" id="simdate" value="'+simDate+'"></label> <button class="textbtn" data-act="reset">Show the first-time setup</button></div>');
   else if(CFG.TEST_MODE) main.insertAdjacentHTML("beforeend",'<div class="testbar">Test version: sample readings and sky, saved in this browser only. Date <input type="date" id="simdate" value="'+simDate+'"> <label><input type="checkbox" id="natreq"'+(natReq?' checked':'')+'> Nature required this week</label> <button class="textbtn" data-act="reset">Start over</button>'+(natSample?'<span>Nature: made-up sample posts, because iNaturalist cannot be reached here.</span>':'')+'</div>');
@@ -8299,7 +8300,7 @@ function act(a,el){
   else if(a=="backteam"){ S.team=""; save(); render(); }
   else if(a=="confirm"){ confirmStation=true; render(); }
   else if(a=="unconfirm"){ confirmStation=false; pickSel=""; render(); }
-  else if(a=="station"){ S.station=pickSel; if(!S.set) S.set=now().toISOString(); save(); confirmStation=false; pickSel=""; if(scormOK){ API.LMSSetValue("cmi.core.lesson_status","completed"); API.LMSCommit(""); } render(); }
+  else if(a=="station"){ S.station=pickSel; if(!S.set) S.set=now().toISOString(); save(); confirmStation=false; pickSel=""; if(scormOK&&!START_MODE){ API.LMSSetValue("cmi.core.lesson_status","completed"); API.LMSCommit(""); } render(); }
   else if(a=="record"){
     if(nextOpen()||recHas(now(),half(now()))) return;
     var win=(CFG.FORM_URL&&!RV)?window.open("","_blank"):null, t=now();

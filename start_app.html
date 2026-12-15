@@ -7462,14 +7462,12 @@ function gsGet(k){ var A=GS_APP[k]; if(!A) return ""; var u=A[gsPh=="a"?2:1];
     '<a class="ghost sm gsgeta" href="'+esc(u)+'" target="_blank" rel="noopener">Install '+esc(A[0])+ic("out")+'</a></div>'; }
 function gsS(){ if(!S.gs) S.gs={}; return S.gs; }
 var GS_STEPS=[
- {k:"rec", t:"Weather record", s:"Record"},
  {k:"nat", t:"iNaturalist", s:"iNaturalist"},
  {k:"mer", t:"Merlin", s:"Merlin"},
  {k:"eb",  t:"eBird", s:"eBird"},
  {k:"sky", t:"Skylog", s:"Skylog"},
  {k:"tm",  t:"Microsoft Teams", s:"Teams"},
- {k:"how", t:"How the tea room works", s:"Tea room"},
- {k:"a11", t:"Your first tutorial", s:"Tutorial"}];
+ {k:"how", t:"How the tea room works", s:"Tea room"}];
 // one symbol per step and per tab (Eron, 13 Dec: "I'd like it if more symbols for things were used")
 var GS_ICO={
  rec:"M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0zM12 9v7.5",
@@ -7496,8 +7494,8 @@ function gsDone(k){ var g=gsS();
   if(k=="a11") return false; // Canvas checks this one (module requirement); the tea room cannot see it
   return false; }
 function gsCount(){ var n=0; GS_STEPS.forEach(function(s){ if(s.k!="a11"&&gsDone(s.k)) n++; }); return n; } // of 7 the tea room can check
-function gsAllDone(){ return gsCount()>=7; }
-function gsTabLabel(){ return "Getting started"+(gsAllDone()?" ✓":" · "+gsCount()+"/7"); }
+function gsAllDone(){ return gsCount()>=GS_STEPS.length; } // 15 Dec Eron: Record and Tutorial removed from Start here
+function gsTabLabel(){ return "Getting started"+(gsAllDone()?" ✓":" · "+gsCount()+"/"+GS_STEPS.length); }
 function gsList(arr){ return '<ol class="gsol">'+arr.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ol>'; }
 function gsNote(k){ var m=gsMsg[k]; return m?'<p class="gsmsg '+(m.ok?'ok':'no')+'">'+m.t+'</p>':''; }
 function gsField(id,ph,val){ return '<input class="gsin" id="'+id+'" placeholder="'+esc(ph)+'" value="'+esc(val||"")+'" autocomplete="off">'; }

@@ -7966,6 +7966,8 @@ function teamApply(j){
   if(j.team>0&&j.number>=1&&j.number<=4){ var t="Team "+j.team, n=+j.number;
     ROSTER.state="found"; ROSTER.team=t; ROSTER.number=n;
     if(S.team!==t||S.number!==n){ S.team=t; S.number=n; save(); } return; }
+  // the server's answer wins: a team saved earlier is dropped when the server has none for this student
+  if((j.start||j.ready)&&(S.team||S.number)){ S.team=""; S.number=0; save(); }
   if(j.start){ ROSTER.state="start"; return; }
   if(j.ready){ ROSTER.state="pending"; ROSTER.ready=j.ready; return; }
 }

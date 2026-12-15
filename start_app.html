@@ -7499,7 +7499,8 @@ function gsTabLabel(){ return "Getting started"+(gsAllDone()?" ✓":" · "+gsCou
 function gsList(arr){ return '<ol class="gsol">'+arr.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ol>'; }
 function gsNote(k){ var m=gsMsg[k]; return m?'<p class="gsmsg '+(m.ok?'ok':'no')+'">'+m.t+'</p>':''; }
 function gsField(id,ph,val){ return '<input class="gsin" id="'+id+'" placeholder="'+esc(ph)+'" value="'+esc(val||"")+'" autocomplete="off">'; }
-function gsTeamProject(){ var n=teamNum(S.team), t=(CFG.NATURE.TEAMS||[]).filter(function(x){ return x.team==n; })[0]; return t?t.project:""; }
+function gsTeamProject(){ var n=teamNum(S.team), T=CFG.NATURE.TEAMS||[], t=T.filter(function(x){ return x.team==n; })[0]; return t?t.project:(CFG.NATURE.CLASS_PROJECT||(T[0]&&T[0].project)||""); } // 15 Dec: before teams exist, use the class (test) project so every link works
+function gsTN(){ return S.team||"your team"; }
 function gsOk(t){ return '<div class="gsok"><span class="gsokc">'+gsI("ok")+'</span></div>'+(t?'<p class="gsmsg ok">'+t+'</p>':''); }
 // ---------- the panels. Every step has the same shape (Eron, 13 Dec: "The shape of the text and text boxes changes between the 1-8.
 // That can't happened"): left = one short line and at most four short steps; right = the one thing to do, and its check.
@@ -7514,7 +7515,7 @@ function gsPanel(k){ var g=gsS(), L='', R='';
   else if(k=="nat"){
     var pj=gsTeamProject();
     L='<p class="gslead">Post every living thing you find. <b>10 a week.</b></p>'+
-      gsList([gsVidLine('nat'),'Install <b>iNaturalist</b> (not Seek) and make an account.',(pj?'Join <a href="https://www.inaturalist.org/projects/'+esc(pj)+'" target="_blank" rel="noopener">'+esc(S.team)+' on iNaturalist'+ic("out")+'</a>.':'Join your team’s project. <i>The link comes in January.</i>'),'Post one wild plant or animal, with the location on.']);
+      gsList([gsVidLine('nat'),'Install <b>iNaturalist</b> (not Seek) and make an account.',(pj?'Join <a href="https://www.inaturalist.org/projects/'+esc(pj)+'" target="_blank" rel="noopener">'+esc(S.team?S.team+' on iNaturalist':'the class project on iNaturalist')+ic("out")+'</a>.':'Join your team’s project. <i>The link comes in January.</i>'),'Post one wild plant or animal, with the location on.']);
     R=gsVidBtn('nat')+((g.nat&&g.nat.u||S.nat)&&pj?gsJoin(pj):gsGet("nat"))+'<label class="gslab" for="gs-natu">Your iNaturalist username</label><div class="gsrow">'+gsField("gs-natu","username",g.nat?g.nat.u:S.nat)+'<button class="go" data-act="gs-nat"'+(gsBusy=="nat"?' disabled':'')+'>'+(gsBusy=="nat"?'Checking…':'Check')+'</button></div>'+gsNote("nat");
   }
   // 14 Dec 1:57 pm (Eron, page comment on the eBird step): "this should come after merlin in order." Merlin first (the account is made there), then eBird, which holds the checklist check. Wording MINE.
@@ -7538,9 +7539,9 @@ function gsPanel(k){ var g=gsS(), L='', R='';
     R+=gsNote("sky");
   }
   else if(k=="tm"){
-    var tc=(typeof TEAM_CHAT!="undefined"&&TEAM_CHAT[S.team])||(typeof CLASS_TEAM_URL!="undefined"?CLASS_TEAM_URL:"");
+    var tc=(typeof TEAM_CHAT!="undefined"&&TEAM_CHAT[S.team])||(typeof CLASS_TEAM_URL!="undefined"&&CLASS_TEAM_URL)||CFG.TEAMS_URL||"";
     L='<p class="gslead">Your team talks in its Teams channel.</p>'+
-      gsList(['Install <b>Microsoft Teams</b>. Sign in with your Memphis email.',(tc?'<a href="'+esc(tc)+'" target="_blank" rel="noopener">Open the class team'+ic("out")+'</a>, then':'Open the class team, then')+' <b>'+esc(S.team)+'</b>.','Set <b>Channel notifications</b> to <b>All activity</b>.','Say hello. Then tap ⋯ on your message and <b>Copy link</b>.']);
+      gsList(['Install <b>Microsoft Teams</b>. Sign in with your Memphis email.',(tc?'<a href="'+esc(tc)+'" target="_blank" rel="noopener">Open the class team'+ic("out")+'</a>, then':'Open the class team, then')+' '+(S.team?'<b>'+esc(S.team)+'</b>':'your team’s channel')+'.','Set <b>Channel notifications</b> to <b>All activity</b>.','Say hello. Then tap ⋯ on your message and <b>Copy link</b>.']);
     R=gsGet("tm")+'<label class="gslab" for="gs-tml">Your message’s link</label><div class="gsrow">'+gsField("gs-tml","https://teams.microsoft.com/l/message/…",g.tm?g.tm.url:"")+'<button class="go" data-act="gs-tm">Check</button></div>'+gsNote("tm");
   }
   else if(k=="how"){ var hw=gsHow(); L=hw[0]; R=hw[1]; }
@@ -7613,7 +7614,7 @@ function gsAct(a,el){ var g=gsS();
   if(a=="gs-tm"){ var t=(($("gs-tml")||{}).value||"").trim(), mm=/^https:\/\/teams\.(?:microsoft\.com|cloud\.microsoft)\/l\/message\/([^\/?]+)/i.exec(t);
     if(!mm){ gsMsg.tm={ok:0,t:"That is not a Teams message link. On your message, tap ⋯, then Copy link."}; render(); return; }
     var ch=decodeURIComponent(mm[1]), want=GS_TEAMS_CHANNEL[S.team];
-    if(want&&ch!=want){ gsMsg.tm={ok:0,t:"That message is not in your team’s channel, "+esc(S.team)+". Post your hello there."}; render(); return; }
+    if(want&&ch!=want){ gsMsg.tm={ok:0,t:"That message is not in your team’s channel, "+esc(gsTN())+". Post your hello there."}; render(); return; }
     g.tm={url:t,ch:ch,ts:now().toISOString()}; gsMsg.tm={ok:1,t:"Done: your hello is in the channel."}; save(); render(); return; }
   if(a=="gs-q"){ var i=+el.getAttribute("data-i"), j=+el.getAttribute("data-j"), H=g.how||(g.how={a:{}}), ok=!!GS_Q[i].o[j][1];
     H.a[i]={p:j,ok:ok}; H.ok=GS_Q.every(function(q,x){ return H.a[x]&&H.a[x].ok; }); gsQshow=ok?i:null; save(); render(); return; }
@@ -7676,8 +7677,8 @@ window.addEventListener("resize",gsVidSize);
 // typed a username, the install code gives way to a code that opens the team's project in the iNaturalist app; the student taps Join there.
 // The step still checks itself: it ticks when a post by that username shows up in the team's project.
 function gsJoin(pj){ var u="https://www.inaturalist.org/projects/"+encodeURIComponent(pj);
-  return '<div class="gsget"><div class="gsqr">'+gsQR(u)+'</div><div class="gsgetx"><b>Scan to join '+esc(S.team)+'</b><span class="gsjh">Then tap <b>Join</b> in iNaturalist.</span></div>'+
-    '<a class="ghost sm gsgeta" href="'+esc(u)+'" target="_blank" rel="noopener">Join '+esc(S.team)+ic("out")+'</a></div>'; }
+  return '<div class="gsget"><div class="gsqr">'+gsQR(u)+'</div><div class="gsgetx"><b>Scan to join '+esc(S.team||'the class project')+'</b><span class="gsjh">Then tap <b>Join</b> in iNaturalist.</span></div>'+
+    '<a class="ghost sm gsgeta" href="'+esc(u)+'" target="_blank" rel="noopener">Join '+esc(S.team||'the project')+ic("out")+'</a></div>'; }
 // what each step is for in the team's work (c1009181: "This sets up the student to be able to do the group assignments, so should be geared as such")
 var GS_FOR={rec:"Your team’s weekly report is built from these readings.",nat:"Your posts are your team’s record of spring.",mer:"Your birds go into your team’s record.",eb:"Your checklists are how your birds reach the tea room.",sky:"Your clouds go into your team’s record.",tm:"Your team plans its week here."};
 gsPanel=(function(f){ return function(k){ var r=f(k); if(GS_FOR[k]) r[0]=r[0].replace('</p>','</p><p class="gsfor">'+GS_FOR[k]+'</p>'); return r; }; })(gsPanel);

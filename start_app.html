@@ -7610,7 +7610,7 @@ function gsAct(a,el){ var g=gsS();
       if(a=="gs-skget") gsMsg.sky={ok:1,t:"Your link is ready. Scan the code with your phone."};
       else if(j.clouds>0) gsMsg.sky={ok:1,t:"Done: Skylog is set up and your first cloud arrived."};
       else gsMsg.sky={ok:0,t:!j.phones?"Skylog has not been opened from your link yet. Scan the code with your phone.":!j.terms?"Skylog is open on your phone. Accept its terms, then send one cloud.":"Skylog is set up. Send one cloud with both photos."};
-      save(); render(); },function(e){ gsBusy=""; gsMsg.sky={ok:0,t:e=="roster"?"Skylog does not have you on the class list yet. Your instructor adds late joiners; try again tomorrow.":"Skylog is not answering right now. Try again in a few minutes."}; render(); });
+      save(); render(); },function(e){ gsBusy=""; gsMsg.sky={ok:0,t:e=="roster"?"Skylog does not have you on the class list yet. Your instructor adds late joiners; try again tomorrow.":"Skylog is not answering right now. Try again in a few minutes. ("+(e=="salt"?"no class key":typeof e=="number"?"server "+e:"no connection")+")"}; try{console.warn("skylog link",e);}catch(x){} render(); });
     return; }
   if(a=="gs-tm"){ var t=(($("gs-tml")||{}).value||"").trim(), mm=/^https:\/\/teams\.(?:microsoft\.com|cloud\.microsoft)\/l\/message\/([^\/?]+)/i.exec(t);
     if(!mm){ gsMsg.tm={ok:0,t:"That is not a Teams message link. On your message, tap ⋯, then Copy link."}; render(); return; }

@@ -7447,7 +7447,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 var GS_INAT_API="https://api.inaturalist.org/v1/observations";
 var GS_TEAMS_CHANNEL={}; // "Team 1": the channel id (19:...@thread.tacv2) of that team's private channel. Filled in January, when the channels exist.
 var GS_A11_URL=""; // was .../assignments/1554539, deleted in Canvas 14 Dec on Eron's word; set the new id when Tutorial 1.1 is uploaded again // Assignment 1.1 in Canvas (compiler, 12 Dec; a re-upload gets a new number: a1-1-scorm-canvas.md)
-var gsOpen="", gsMsg={}, gsBusy="", gsSeen=0;
+var gsOpen="", gsMsg={}, gsBusy="", gsSeen=0, gsPass=false;
 var GS_SKY_API="/api/canvas/skylog"; // on the Skylog server: ?u=<Canvas user number> -> {link, terms, phones, clouds}; 404 if not on the class roster. NOT BUILT YET (proposal, 12 Dec).
 var GS_SKY_SAMPLE={link:"https://skylog.example/i/SAMPLE-not-a-real-link",st:{terms:true,phones:1,clouds:1}};
 function gsQR(t){ try{ var q=qrcode(0,"M"); q.addData(t); q.make(); return q.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){ return ""; } }
@@ -7533,7 +7533,8 @@ function gsPanel(k){ var g=gsS(), L='', R='';
     var sk=g.sky||{}, Lk=sk.link||"";
     L='<p class="gslead">Photograph the sky and name the cloud. <b>10 a week</b>, at most 3 a day.</p>'+
       gsList([gsVidLine('sky'),'Get your link. It is yours alone.','Open it on your phone. Add Skylog to your <b>Home Screen</b>.','Accept the terms and allow location.','Send one cloud. This step checks itself.']);
-    if(!Lk) R=gsVidBtn('sky')+'<button class="go" data-act="gs-skget"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Getting your link…':'Get my Skylog link')+'</button>';
+    if(!Lk&&gsPass) R=gsVidBtn('sky')+'<label class="gslab" for="gs-skpw">Instructor passcode</label><div class="gsrow"><input id="gs-skpw" type="password" autocomplete="off" spellcheck="false"><button class="go" data-act="gs-skpw"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Get my link')+'</button></div>';
+    else if(!Lk) R=gsVidBtn('sky')+'<button class="go" data-act="gs-skget"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Getting your link…':'Get my Skylog link')+'</button>';
     else R=(gsDone("sky")?gsOk(''):'<div class="gsqr">'+gsQR(Lk)+'</div>')+'<div class="acts"><a class="ghost sm" href="'+esc(Lk)+'" target="_blank" rel="noopener">Open on this phone'+ic("out")+'</a><button class="go sm" data-act="gs-skchk"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Check')+'</button></div>';
     if(Lk) R=gsVidBtn('sky')+R;
     R+=gsNote("sky");
@@ -7600,7 +7601,15 @@ function gsAct(a,el){ var g=gsS();
   if(a=="gs-eb"){ var v=(($("gs-ebl")||{}).value||"").trim(), m=/ebird\.org\/(?:[a-z]+\/)?checklist\/(S\d{6,})/i.exec(v);
     if(!m){ gsMsg.eb={ok:0,t:"That is not an eBird checklist address. It looks like https://ebird.org/checklist/S123456789."}; render(); return; }
     g.eb={sub:m[1],url:"https://ebird.org/checklist/"+m[1],ts:now().toISOString()}; gsMsg.eb={ok:1,t:"Done: checklist "+m[1]+" saved. Merlin and eBird are done."}; save(); render(); return; }
+  if(a=="gs-skpw"){ var pe=$("gs-skpw"), pw=pe?pe.value:""; if(pe) pe.value=""; // 16 Dec (Eron): instructor launch without a class key; the passcode is never stored or logged
+    if(!pw){ gsMsg.sky={ok:0,t:"Type the instructor passcode."}; render(); return; }
+    var b0=(CFG.SKYLOG_URL||"").replace(/\/$/,""); gsBusy="sky"; render();
+    fetch(b0+"/api/canvas/instructor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({passcode:pw}),cache:"no-store"}).then(function(r){ pw=""; if(r.status==404||r.status==429) throw r.status; if(!r.ok) throw "x"; return r.json(); }).then(function(j){ gsBusy=""; gsPass=false;
+      g.sky={link:j.link||"",st:{terms:!!j.terms,phones:j.phones||0,clouds:j.clouds||0},ins:1,ts:now().toISOString()}; gsMsg.sky={ok:1,t:"Your link is ready. Scan the code with your phone."}; save(); render(); },
+      function(e){ pw=""; gsBusy=""; gsMsg.sky={ok:0,t:e==404?"That passcode isn’t right.":e==429?"Too many tries. Try again in an hour.":"Skylog is not answering right now. Try again in a few minutes."}; render(); });
+    return; }
   if(a=="gs-skget"||a=="gs-skchk"){ var u=canvasUser(), base=(CFG.SKYLOG_URL||"").replace(/\/$/,"");
+    if(!RV&&!((window.TW_SHELL&&TW_SHELL.salt)||"")){ if(a=="gs-skget"){ gsPass=true; delete gsMsg.sky; render(); } return; } // no class key = instructor launch: passcode box (Eron, 16 Dec)
     if(RV){ if(a=="gs-skget"){ g.sky={link:(CFG.SKYLOG_URL||GS_SKY_SAMPLE.link)}; gsMsg.sky={ok:1,t:"Review copy: this code opens the Skylog test server."}; save(); render(); } return; } // 14 Dec 5:56 pm Eron: "I need to see that the QR code works." No faked check in the review copy.
     if(!u){ gsMsg.sky={ok:0,t:"Open the tea room from Canvas to get your Skylog link. Canvas tells Skylog who you are."}; render(); return; }
     gsBusy="sky"; render();
@@ -7635,6 +7644,7 @@ var GS_AUTO_S=20, gsTyT=null, gsFoc="";
 function gsAutoRun(a){ var id=gsFoc, el=id&&document.getElementById(id), pos=el?el.selectionStart:null; gsAct(a,null);
   var e2=id&&document.getElementById(id); if(e2&&document.activeElement!==e2&&id==gsFoc){ try{ e2.focus({preventScroll:true}); if(pos!=null) e2.setSelectionRange(pos,pos); }catch(x){} } }
 document.addEventListener("focusin",function(e){ var t=e.target; if(t&&/^gs-(natu|ebl|tml)$/.test(t.id||"")) gsFoc=t.id; });
+document.addEventListener("keydown",function(e){ if(e.key=="Enter"&&e.target&&e.target.id=="gs-skpw"){ e.preventDefault(); gsAct("gs-skpw",null); } });
 document.addEventListener("focusout",function(e){ var t=e.target; if(t&&t.id==gsFoc&&t.isConnected) gsFoc=""; });
 document.addEventListener("input",function(e){ var t=e.target, id=t&&t.id; if(!id||!/^gs-(natu|ebl|tml)$/.test(id)) return; var v=(t.value||"").trim(); clearTimeout(gsTyT);
   if(id=="gs-natu"){ if(v.length>1) gsTyT=setTimeout(function(){ var c=document.getElementById("gs-natu"); if(c&&c.value.trim()==v) gsAutoRun("gs-nat"); },1200); }

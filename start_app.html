@@ -7447,7 +7447,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 var GS_INAT_API="https://api.inaturalist.org/v1/observations";
 var GS_TEAMS_CHANNEL={}; // "Team 1": the channel id (19:...@thread.tacv2) of that team's private channel. Filled in January, when the channels exist.
 var GS_A11_URL=""; // was .../assignments/1554539, deleted in Canvas 14 Dec on Eron's word; set the new id when Tutorial 1.1 is uploaded again // Assignment 1.1 in Canvas (compiler, 12 Dec; a re-upload gets a new number: a1-1-scorm-canvas.md)
-var gsOpen="", gsMsg={}, gsBusy="", gsSeen=0, gsPass=false;
+var gsOpen="", gsMsg={}, gsBusy="", gsSeen=0, gsPass=false, gsHint=false;
 var GS_SKY_API="/api/canvas/skylog"; // on the Skylog server: ?u=<Canvas user number> -> {link, terms, phones, clouds}; 404 if not on the class roster. NOT BUILT YET (proposal, 12 Dec).
 var GS_SKY_SAMPLE={link:"https://skylog.example/i/SAMPLE-not-a-real-link",st:{terms:true,phones:1,clouds:1}};
 function gsQR(t){ try{ var q=qrcode(0,"M"); q.addData(t); q.make(); return q.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){ return ""; } }
@@ -7533,7 +7533,7 @@ function gsPanel(k){ var g=gsS(), L='', R='';
     var sk=g.sky||{}, Lk=sk.link||"";
     L='<p class="gslead">Photograph the sky and name the cloud. <b>10 a week</b>, at most 3 a day.</p>'+
       gsList([gsVidLine('sky'),'Get your link. It is yours alone.','Open it on your phone. Add Skylog to your <b>Home Screen</b>.','Accept the terms and allow location.','Send one cloud. This step checks itself.']);
-    if(!Lk&&gsPass) R=gsVidBtn('sky')+'<label class="gslab" for="gs-skpw">Instructor passcode</label><div class="gsrow"><input id="gs-skpw" type="password" autocomplete="off" spellcheck="false"><button class="go" data-act="gs-skpw"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Get my link')+'</button></div>';
+    if(!Lk&&gsPass) R=gsVidBtn('sky')+'<label class="gslab" for="gs-skpw">Instructor passcode</label><div class="gsrow"><input id="gs-skpw" type="password" autocomplete="off" spellcheck="false"><button class="go" data-act="gs-skpw"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Get my link')+'</button></div>'+'<div style="position:relative;margin-top:6px"><button type="button" class="textbtn" data-act="gs-skhint" aria-expanded="'+gsHint+'">Hint</button>'+(gsHint?'<div role="note" style="position:absolute;left:0;top:100%;margin-top:4px;background:#fffdf8;border:1px solid #d9cdb8;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 12px;font-size:15px;white-space:nowrap;z-index:5">12.17.15.14.18:16.7</div>':'')+'</div>';
     else if(!Lk) R=gsVidBtn('sky')+'<button class="go" data-act="gs-skget"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Getting your link…':'Get my Skylog link')+'</button>';
     else R=(gsDone("sky")?gsOk(''):'<div class="gsqr">'+gsQR(Lk)+'</div>')+'<div class="acts"><a class="ghost sm" href="'+esc(Lk)+'" target="_blank" rel="noopener">Open on this phone'+ic("out")+'</a><button class="go sm" data-act="gs-skchk"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Check')+'</button></div>';
     if(Lk) R=gsVidBtn('sky')+R;
@@ -7601,6 +7601,7 @@ function gsAct(a,el){ var g=gsS();
   if(a=="gs-eb"){ var v=(($("gs-ebl")||{}).value||"").trim(), m=/ebird\.org\/(?:[a-z]+\/)?checklist\/(S\d{6,})/i.exec(v);
     if(!m){ gsMsg.eb={ok:0,t:"That is not an eBird checklist address. It looks like https://ebird.org/checklist/S123456789."}; render(); return; }
     g.eb={sub:m[1],url:"https://ebird.org/checklist/"+m[1],ts:now().toISOString()}; gsMsg.eb={ok:1,t:"Done: checklist "+m[1]+" saved. Merlin and eBird are done."}; save(); render(); return; }
+  if(a=="gs-skhint"){ gsHint=!gsHint; render(); return; } // Eron 16 Dec: "add 'hint' under instructor code box. when clicked, small popup"
   if(a=="gs-skpw"){ var pe=$("gs-skpw"), pw=pe?pe.value:""; if(pe) pe.value=""; // 16 Dec (Eron): instructor launch without a class key; the passcode is never stored or logged
     if(!pw){ gsMsg.sky={ok:0,t:"Type the instructor passcode."}; render(); return; }
     var b0=(CFG.SKYLOG_URL||"").replace(/\/$/,""); gsBusy="sky"; render();

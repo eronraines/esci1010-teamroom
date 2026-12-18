@@ -3008,6 +3008,69 @@ body.startmode .tabs,body.startmode #bandExtra .prog,body.startmode #instb{displ
 #tstbar .tsr button[data-d]{border:1px solid #d9cdb8;background:#fbf6ec;color:#2f2b26;border-radius:8px;padding:4px 9px;cursor:pointer;font:inherit;font-size:13px}
 #tstbar .tsr button.on{background:#3d4f3a;border-color:#3d4f3a;color:#fff}
 #tstbar .tsclr{border:0;background:none;color:#b0503c;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:2px 0}
+
+/* Skeptic, every element (14 Dec 7:25-7:27 pm comments). Earth tones; burnt orange = more than the airport, slate blue = less. Layout MINE. */
+.sketabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.sketab{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #d9cdb8;background:#fbf6ec;border-radius:10px;padding:6px 12px;cursor:pointer;color:#2f2b26;font:inherit;line-height:1.15}
+.sketab span{font-weight:700;font-size:14px}.sketab small{font-size:11.5px;color:#7a5a3a}
+.sketab.on{background:#3d4f3a;border-color:#3d4f3a;color:#fff}.sketab.on small{color:#e9dcc6}
+.sketab.ok:not(.on){border-color:#5f7a55}.sketab svg{width:13px;height:13px;margin-right:3px;vertical-align:-1px}
+.skel{border:1px solid #e3d8c4;border-radius:12px;background:#faf7f0;padding:10px 14px}
+.skelh{margin:0 0 6px;font-weight:700;font-size:16px;color:#2f2b26}.skelh span{font-weight:400;font-size:13px;color:#7a5a3a;margin-left:6px}
+.skrows{display:flex;flex-direction:column}
+.skrow{display:grid;grid-template-columns:minmax(110px,170px) 120px 1fr auto;gap:14px;align-items:center;padding:5px 0;border-top:1px solid #efe6d6}
+.skrow:first-child{border-top:0}
+.sksn b{display:block;font-size:15px}.sksn span{font-size:12px;color:#7a5a3a}
+.sknum{font-size:13px;color:#4a4036;line-height:1.15}.sknum b{font-size:19px;color:#2f2b26}.sknum small{display:block;font-size:12.5px;color:#7a5a3a}
+.skna{font-size:14px!important;color:#9a8a76!important;font-weight:600}
+.skscale{position:relative;height:26px;min-width:160px}
+.skscale:before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:#d9cdb8}
+.skzone{position:absolute;top:3px;height:20px;background:#efe3cc;border:2px solid #7a5a3a;border-radius:6px;box-sizing:border-box}
+.skzone em{display:none}
+.skzero{position:absolute;left:50%;top:0;width:2px;height:26px;margin-left:-1px;background:#2f2b26;z-index:1}
+.skap{display:none}
+.skdot{position:absolute;top:4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:2;box-shadow:0 0 0 3px #fff}
+.skdot.skup{background:#b8612e}.skdot.skdn{background:rgb(47,107,102)}
+.skmark{display:flex;gap:6px}
+.skhint,.sknone{font-size:13.5px;color:#4a4036;margin:8px 0 0}
+@media(max-width:700px){ .skrow{grid-template-columns:1fr auto;gap:6px 10px} .skscale{grid-column:1/-1} .skmark{grid-column:1/-1} }
+.skkey2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#2f2b26;margin:4px 0 8px}.skkey2 span{display:inline-flex;align-items:center;gap:4px}
+.kk{display:inline-block;width:16px;height:12px;border-radius:6px;border:2px solid}
+.kk.skmore{border-color:#b8612e}.kk.skless{border-color:rgb(47,107,102)}.kk.skmore.skfill{background:#b8612e}.kk.skless.skfill{background:rgb(47,107,102)}.kk.skline{background:#fff}
+.skmaps2{display:flex;flex-wrap:wrap;gap:12px}
+.skfig2{flex:1 1 360px;margin:0;border:1px solid #e3d8c4;border-radius:12px;background:#faf7f0;padding:8px}
+.skfig2 figcaption{font-weight:700;font-size:14px;margin:0 0 4px}
+.skmap2,.sktr2{width:100%;height:auto;max-height:185px;display:block}
+.skriv{fill:none;stroke:#cbbeac;stroke-width:5;opacity:.7}
+.skap2{fill:#2f2b26}.skdt{fill:#9a8a76}.skpt{fill:#2f2b26}
+.sk2l{font-size:13px;fill:#2f2b26}.sk2l.skdim{fill:#7a6a56}
+.skpill rect{stroke-width:3}.skpill text{font-size:17px}.skbg{fill:#f7f1e6}.skmap2 .sk2l{font-size:15px}
+.skpill.skmore.skfill rect{fill:#b8612e;stroke:#b8612e}.skpill.skless.skfill rect{fill:rgb(47,107,102);stroke:rgb(47,107,102)}.skpill.skfill text{fill:#fff}
+.skpill.skmore.skline rect{fill:#fff;stroke:#b8612e}.skpill.skless.skline rect{fill:#fff;stroke:rgb(47,107,102)}.skpill.skline text,.skpill.skeven text{fill:#2f2b26}
+.skpill.skeven rect,.skpill.sknil rect{fill:#f4efe6;stroke:#c9bba3}.skpill.sknil text{fill:#7a6a56}
+.sk0b{stroke:#2f2b26;stroke-width:2}.skl2{fill:none;stroke:#7a5a3a;stroke-width:2.5}
+.skzkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:#4a4036;margin:0 0 4px}.skzkey span{display:inline-flex;align-items:center;gap:5px}
+.skzkey .zb{display:inline-block;width:22px;height:12px;background:#efe3cc;border:2px solid #7a5a3a;border-radius:4px}.skzkey .zl{display:inline-block;width:2px;height:14px;background:#2f2b26}
+.skzkey .zd{display:inline-block;width:12px;height:12px;border-radius:50%}
+.sktemp .skfig{flex:1 1 300px;max-height:250px}.sktemp .skmap{max-height:205px}
+@media(max-width:560px){
+  .sketabs{flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:4px 0 6px;padding-bottom:2px}
+  .sketab{padding:4px 9px;flex:0 0 auto}.sketab span{font-size:12.5px}.sketab small{font-size:10.5px}
+  .skel{padding:6px 8px}.skelh{font-size:13.5px;margin:0 0 3px}.skelh span{display:none}
+  .skzkey{font-size:11px;gap:2px 10px}
+  .skrow{grid-template-columns:1fr auto;gap:2px 8px;padding:4px 0}
+  .sksn b{font-size:13.5px;display:inline}.sksn span{font-size:11px;margin-left:5px}
+  .sknum b{font-size:16px}.sknum small{display:inline;margin-left:4px;font-size:11px}
+  .skscale{grid-column:1;min-width:0;height:22px}.skscale:before{top:10px}.skzone{top:2px;height:18px}.skzero{height:22px}.skdot{top:3px;width:16px;height:16px;margin-left:-8px}
+  .skmark{grid-column:2;gap:4px}.skmark button{padding:3px 7px!important;font-size:11.5px!important;min-height:0!important}
+}
+@media(max-width:560px){
+  .sksn span{display:none}.skzkey span:not(:nth-child(2)){display:none}.skelh{display:none}
+  .skrow{grid-template-columns:1fr auto;align-items:center}.sksn,.sknum{line-height:1.1}
+  .skscale{margin:2px 0}
+}
+
+/* (14 Dec) the four count cards keep their own row under the map */
 </style>
 
 </head>
@@ -6677,8 +6740,8 @@ function jpChkCard(){ var pw=jpChkWeek(); if(!pw||!S.number) return ''; var rows
   else h+='<p class="jplinep'+(rows&&ok<mates.length?' bad':'')+'">'+(rows?'<b>Your feedback mark: '+ok+' of '+mates.length+'.</b> Yes means they sent 90% or more of the week; No means they did not.':'Sent. The tea room cannot check the answers yet (it does not keep last week’s counts).')+'</p>';
   return h+'</div>'; }
 planView=(function(f){ return function(w,ti){ var ow=obsWeek(), LL=jpLeaveLine(ow), off=jpAway(ow).indexOf(S.number)>-1;
-  if(off) return '<div class="wkh"><h2>Your week</h2></div><p class="jpleave">'+LL+'</p>'+jpTeamLine()+(RV?'<p class="rvnote jprvbar"><b>Review copy only.</b> Put on leave and back on My job (purple buttons).</p>':'');
-  return (LL?'<p class="jpleave">'+LL+'</p>':'')+f(w,ti)+jpChkCard()+jpTeamLine()+(RV&&!jpChkWeek()?'<p class="rvnote jprvbar"><b>Review copy only.</b> <button data-act="jw-pfri">See Friday’s check</button> (sets the date to the Friday; the date box at the bottom brings it back)</p>':''); }; })(planView);
+  if(off) return '<div class="wkh"><h2>Your week</h2></div><p class="jpleave">'+LL+'</p>'+(RV?'<p class="rvnote jprvbar"><b>Review copy only.</b> Put on leave and back on My job (purple buttons).</p>':'');
+  return (LL?'<p class="jpleave">'+LL+'</p>':'')+f(w,ti)+jpChkCard()+(RV&&!jpChkWeek()?'<p class="rvnote jprvbar"><b>Review copy only.</b> <button data-act="jw-pfri">See Friday’s check</button> (sets the date to the Friday; the date box at the bottom brings it back)</p>':''); }; })(planView);
 if(typeof TODAYNOTE=="string") TODAYNOTE+='</p><p><b>For your 2:37 and 2:39 AM messages (your yes, 2:50 AM).</b> The weather and observation week now runs Friday to Thursday 11 pm (Week 1: Tuesday to Thursday; Week 14: Friday to Monday, so the chain can finish by Wednesday). Everything counts from it: Today, the Team tab’s day buttons, iNaturalist, birds and the Collector’s tracker. Under Your week, everyone now sees “Your team this week”: each member’s share of what should be in by now, all four kinds together. On Friday, “Did they do their part?” asks about each teammate for the week just ended; each answer is checked against what that teammate sent, and an answer that does not fit costs 1 point of your feedback mark. <b>Mine:</b> the 90% line, 1 team-mark point per teammate under it, 1 feedback point per answer, due Friday 11 pm. <b>Not built:</b> outside this review copy, the tea room does not yet keep last week’s counts, so the check cannot score live; Skylog’s server still counts Monday to Sunday.';
 function jpGapsLeft(w){ var M=jpH(w,"Collector").g||{}; return jpGaps().filter(function(x){ return !M[x.k]; }); }
 function jpRecSum(){ var rows=jpTeam(), due=0, inn=0; rows.forEach(function(r){ due+=r.wxDue; inn+=r.wx; }); return {due:due,inn:inn,n:rows.length}; }
@@ -7469,9 +7532,10 @@ function gsPanel(k){ var g=gsS(), L='', R='';
   else if(k=="sky"){
     var sk=g.sky||{}, Lk=sk.link||"";
     L='<p class="gslead">Photograph the sky and name the cloud. <b>10 a week</b>, at most 3 a day.</p>'+
-      gsList(['Get your link. It is yours alone.','Open it on your phone. Add Skylog to your <b>Home Screen</b>.','Accept the terms and allow location.','Send one cloud. This step checks itself.']);
-    if(!Lk) R='<button class="go" data-act="gs-skget"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Getting your link…':'Get my Skylog link')+'</button>';
+      gsList([gsVidLine('sky'),'Get your link. It is yours alone.','Open it on your phone. Add Skylog to your <b>Home Screen</b>.','Accept the terms and allow location.','Send one cloud. This step checks itself.']);
+    if(!Lk) R=gsVidBtn('sky')+'<button class="go" data-act="gs-skget"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Getting your link…':'Get my Skylog link')+'</button>';
     else R=(gsDone("sky")?gsOk(''):'<div class="gsqr">'+gsQR(Lk)+'</div>')+'<div class="acts"><a class="ghost sm" href="'+esc(Lk)+'" target="_blank" rel="noopener">Open on this phone'+ic("out")+'</a><button class="go sm" data-act="gs-skchk"'+(gsBusy=="sky"?' disabled':'')+'>'+(gsBusy=="sky"?'Checking…':'Check')+'</button></div>';
+    if(Lk) R=gsVidBtn('sky')+R;
     R+=gsNote("sky");
   }
   else if(k=="tm"){
@@ -7586,7 +7650,8 @@ setInterval(function(){ if(!document.querySelector(".gs2")||gsBusy||document.hid
 // The player is a pop-up outside the page's own redraw, so a redraw (the 20 s self-checks) never restarts it. The step
 // marks itself "Watched" when the video ends; nothing is locked behind it (MINE: he asked for it first, not for a gate).
 var GS_VID={nat:{t:"Spring in Memphis",len:"4 minutes",src:"media/spring_in_memphis.mp4",poster:"media/spring_in_memphis.jpg"},
-            mer:{t:"Birds on the Move",len:"4 minutes",src:"media/birds_on_the_move.mp4",poster:"media/birds_on_the_move.jpg"}};
+            mer:{t:"Birds on the Move",len:"4 minutes",src:"media/birds_on_the_move.mp4",poster:"media/birds_on_the_move.jpg"},
+            sky:{t:"Setting up Skylog",len:"1 minute",src:"media/reading_the_sky.mp4",poster:"media/reading_the_sky.jpg"}}; // 15 Dec: Eron's page comment 07d4a3c2 "there has to be a tutorial video for Skylog like for inaturalist and merlin" (video thread, 3:37 long)
 function gsVidSeen(k){ var g=gsS(); return !!(g.vw&&g.vw[k]); }
 function gsVidLine(k){ var v=GS_VID[k]; return 'Watch <b>'+esc(v.t)+'</b> ('+v.len+').'; }
 function gsVidBtn(k){ var v=GS_VID[k], d=gsVidSeen(k);
@@ -7994,6 +8059,25 @@ act=function(a,el){
   return _actTeam.apply(this,arguments);
 };
 
+// 16 Dec 2026 (Eron): the Skylog server texts him when someone who used the Start here QR code goes 3 days in a row
+// without pressing the tea room's daily weather Record button. This tells the server each time a Record is saved.
+// Sends only the scrambled ID (same h as /api/canvas/team and /api/canvas/skylog) and the time. Live tea room only (not RV).
+// Append AFTER server_team.js (needs canvasUser, sha, TW_SHELL.salt, CFG.SKYLOG_URL). Fire-and-forget; a failure never blocks Record.
+(function(){
+  if(typeof act!="function") return;
+  var base=(CFG.SKYLOG_URL||"").replace(/\/$/,"");
+  function ping(){ try{
+    if(RV||!base) return; var u=canvasUser(), salt=(window.TW_SHELL&&TW_SHELL.salt)||""; if(!u||!salt) return;
+    sha(salt+":"+u).then(function(h){ if(!h) return;
+      return fetch(base+"/api/canvas/record",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({h:h,t:new Date().toISOString()}),cache:"no-store"}); }).catch(function(){});
+  }catch(e){} }
+  var prev=act;
+  act=function(a,el){ var n0=(S.r||[]).length, last0=S.last; var r=prev.apply(this,arguments);
+    if(a=="record"){ var chk=function(){ if((S.r||[]).length>n0||S.last!=last0){ ping(); return true; } return false; };
+      if(!chk()){ var k=0, iv=setInterval(function(){ if(chk()||++k>30) clearInterval(iv); },1000); } } // the reading arrives asynchronously
+    return r; };
+})();
+
 // ---------- 14 Dec (Eron, page comment 5b14b856 on "Your part of the forecast", team of 3: "this isn't the forecast task. that should
 // be in the logs."). My reading (said to him on the page): the team-of-3 forecast piece leaves My job and is made where the student
 // logs the weather. It now sits in the "Weather recorded" pop-up after Record, on any record of the week until it is filled in.
@@ -8011,6 +8095,143 @@ function flBlock(w){ var part=jpPartOf(S.number), P=jpH(w,"Part");
 function flWants(){ var w=currentWeek(); return !START_MODE&&dlg&&dlg.kind=="done"&&/Weather recorded/.test(dlg.title||"")&&jpThree(w)&&!!jpPartOf(S.number); }
 dlgView=(function(f){ return function(){ if(!flWants()) return f.apply(this,arguments); var b=dlg.body; dlg.body=b+flBlock(currentWeek()); try{ return f.apply(this,arguments); } finally{ dlg.body=b; } }; })(dlgView);
 document.addEventListener("input",function(e){ var t=e.target; if(!t||!t.closest||!t.closest(".recpart")) return; var s=document.getElementById("fl-st"); if(s) s.innerHTML=flDone(currentWeek())?ic("check")+'Your part is in. It goes into your team’s forecast.':'Fill this in on any record this week.'; });
+
+// ===== "Your team this week" moved from Today to the Team tab (Eron, page comment 14 Dec 7:23 pm Central: "the your team this week shouldn't be on Today. It should be moved to team.")
+teamView=(function(f){ return function(){ var h=f(), t=""; try{ t=jpTeamLine(); }catch(e){} if(!t) return h; var i=h.indexOf('<div class="list'); if(i<0) return t+h; var j=h.indexOf('>',i)+1; return h.slice(0,j)+'<div class="card tmline">'+t+'</div>'+h.slice(j); }; })(teamView);
+
+// ===== Today's panel holds only the weather Record information (Eron, page comment 14 Dec 7:24 pm Central on "Your week, in order":
+// "this information doesn't belong here. All that should be in this panel is the record weather information.")
+// The comment's anchor quoted the job line ("Your job: Skeptic 0 of 4 steps"): the job line and its date leave this panel (it is on My job).
+// The week's four count cards stay, in their own row under the map on a laptop, because they are where students write their reports.
+render=(function(f){ return function(){ var r=f.apply(this,arguments); try{ if(tab=="today"&&!START_MODE){
+  var ul=document.querySelector("#main ul.wkl"); if(ul){ var L=[].slice.call(ul.children), drop=[];
+    L.forEach(function(li,i){ var t=(li.innerText||"").trim();
+      if(/^Your job/.test(t)){ drop.push(li); var h=L[i-1]; if(h&&h.classList.contains("gh")) drop.push(h); }
+      });
+    drop.forEach(function(li){ if(li.parentNode) li.parentNode.removeChild(li); }); ul.classList.add("recOnly"); } } }catch(e){} return r; }; })(render);
+
+// ===== The Skeptic checks every element of weather, not only temperature (Eron, page comments 14 Dec 7:25-7:27 pm Central):
+// cd5eab0f "The collector is supposes to look at more than just temperature. they are evaluating rainfall, solar insolation, cloud data, and etc.
+//   this is not it. you must rectify." (on the Skeptic's step 1)
+// 3694d304 "The formatting will make it hard to discern if an observation is within or outside of errors."
+// 79318ae6 "The visual representation of information isn't clear. the colors and patterns are hard to read. and the text doesn't really help"
+// Elements: temperature (afternoons, nights), humidity, wind speed, air pressure, rainfall (week total), sunshine. Clouds: the sky at the
+// airports and the team's Skylog clouds come in as evidence in step 3. Error of a difference = station sensor's rating and the airport's,
+// combined (makers' sheets; NWS ASOS). Sunshine: the airport has no sensor, so it is shown, not marked. Layout and ratings MINE.
+var SK_EL_LIST=[["aft","Temperature","afternoons","°C"],["night","Temperature","nights","°C"],["rh","Humidity","afternoons","%"],["wind","Wind speed","all four hours","knots"],
+  ["pr","Air pressure","all four hours","hPa"],["rain","Rainfall","week total","mm"],["sun","Sunshine","afternoons","W/m²"]];
+function skEl(p){ return SK_EL_LIST.filter(function(e){ return e[0]==p; })[0]||SK_EL_LIST[0]; }
+SK_PART.rh="Humidity"; SK_PART.wind="Wind speed"; SK_PART.pr="Air pressure"; SK_PART.rain="Rainfall"; SK_PART.sun="Sunshine";
+var SK_RATE={Davis:{rh:2,wind:2,pr:1.0,rain:0.04},"Ambient Weather":{rh:5,wind:2,pr:3,rain:0.05},Ecowitt:{rh:5,wind:2,pr:1,rain:0.05}}, SK_APR={rh:4,wind:2,pr:0.7,rain:0.04};
+function skErrEl(id,p,v){ var mk=(SK_INST[id]||[0,""])[1], r=SK_RATE[mk]; if(!r) return null;
+  if(p=="rain"){ var site=v+SK_APRAIN, e=Math.sqrt(Math.pow(r.rain*site,2)+Math.pow(SK_APR.rain*SK_APRAIN,2)); return Math.max(0.5,Math.round(e*10)/10); }
+  return Math.round(Math.sqrt(r[p]*r[p]+SK_APR[p]*SK_APR[p])*10)/10; }
+function skU(p){ return skEl(p)[3]; }
+function skFU(v,p){ return skF(v)+' '+skU(p); }
+function skSun(s){ return typeof SK_EL!="undefined"&&SK_EL[s.id]?SK_EL[s.id].sun:null; }
+skRows=(function(f){ return function(w){ var r=f(w); if(typeof SK_EL=="undefined") return r;
+  skSites(w).forEach(function(s){ var E=SK_EL[s.id]; if(!E) return; ["rh","wind","pr","rain"].forEach(function(p){ var v=E[p]; if(v==null) return; if(p=="rain") v=Math.round((v-SK_APRAIN)*10)/10;
+    var e=skErrEl(s.id,p,v); if(e==null) return; r.push({k:s.id+"_"+p,s:s,p:p,d:v,e:e,out:Math.abs(v)>e}); }); });
+  var ord=SK_EL_LIST.map(function(e){ return e[0]; }); return r.sort(function(a,b){ return ord.indexOf(a.p)-ord.indexOf(b.p); }); }; })(skRows);
+// ---- element tabs (shared by steps 1 and 2)
+var skE="";
+function skTabs(R,M,mark){ var els=SK_EL_LIST.filter(function(e){ return e[0]=="sun"||R.some(function(r){ return r.p==e[0]; }); });
+  if(!els.some(function(e){ return e[0]==skE; })){ var first=els.filter(function(e){ return R.some(function(r){ return r.p==e[0]&&!M[r.k]; }); })[0]; skE=(first||els[0])[0]; }
+  return '<div class="sketabs" role="tablist" aria-label="Weather element">'+els.map(function(e){ var rs=R.filter(function(r){ return r.p==e[0]; }), ok=mark&&rs.length&&rs.every(function(r){ return M[r.k]; }), on=e[0]==skE;
+    return '<button role="tab" class="sketab'+(on?' on':'')+(ok?' ok':'')+'" aria-selected="'+on+'" data-act="jw-ske" data-d="'+e[0]+'">'+(ok?ic("check"):'')+'<span>'+e[1]+'</span><small>'+e[2]+'</small></button>'; }).join("")+'</div>'; }
+// ---- step 1: one element at a time; each site = its number, the error beside it, and a scale where the error zone is a bordered box
+function skStep1(w){ var X=jpH(w,"Skeptic"), M=X.m||{}, R=skRows(w), rv=RV?'<p class="rvtag">Review copy: real readings, 13 to 19 February 2026.</p>':'';
+  var ch=function(path,val,lab,cur){ return jwChip("jw-pyn","Skeptic|"+path+"|"+val,lab,cur==val); };
+  var h=rv+jpPostBox(w,"Collector",false)+skTabs(R,M,true), el=skEl(skE);
+  if(skE=="sun"){ var S2=skSites(w), any=S2.some(function(s){ return skSun(s)!=null; });
+    return h+'<div class="skel"><p class="skelh">Sunshine, afternoons <span>W/m²</span></p>'+(any?'<div class="skrows">'+S2.map(function(s){ var v=skSun(s); return '<div class="skrow"><div class="sksn"><b>'+esc(s.st.area)+'</b><span>'+esc(s.st.who)+'</span></div><div class="sknum">'+(v==null?'<b class="skna">No sensor</b>':'<b>'+v+'</b> W/m²')+'</div></div>'; }).join("")+'</div>':'<p class="sknone">None of your team’s stations has a sunshine sensor.</p>')+
+      '<p class="skhint">The airport does not measure sunshine, so there is nothing to mark here. In step 3, the sky at the airports and your team’s Skylog clouds stand in for it.</p></div>'+jpNext(w,"Skeptic",0); }
+  var rs=R.filter(function(r){ return r.p==skE; }), mx=rs.reduce(function(m,r){ return Math.max(m,Math.abs(r.d),r.e); },0)*1.35||1;
+  h+='<div class="skel"><p class="skelh">'+el[1]+', '+el[2]+' <span>your site minus the airport, '+el[3]+'</span></p><p class="skzkey"><span><i class="zl"></i>Airport (0)</span><span><i class="zb"></i>Error zone: inside it = within error</span><span><i class="zd" style="background:#b8612e"></i>More than the airport</span><span><i class="zd" style="background:rgb(47,107,102)"></i>Less</span></p><div class="skrows">'+rs.map(function(r){
+    var x=50+50*r.d/mx, bw=100*r.e/mx, side=r.d>0?'skup':'skdn';
+    return '<div class="skrow'+(M[r.k]?' done':'')+'" data-k="'+r.k+'" data-dv="'+r.d+'" data-e="'+r.e+'"><div class="sksn"><b>'+esc(r.s.st.area)+'</b><span>'+esc(r.s.st.who)+' · '+esc(r.s.make)+'</span></div>'+
+      '<div class="sknum"><b>'+skF(r.d)+'</b> '+el[3]+'<small>error ±'+r.e.toFixed(1)+'</small></div>'+
+      '<div class="skscale" role="img" aria-label="'+esc(skFU(r.d,r.p))+', error ±'+r.e.toFixed(1)+' '+el[3]+'"><i class="skzero"></i><i class="skzone" style="left:'+(50-bw/2).toFixed(1)+'%;width:'+bw.toFixed(1)+'%"><em>error zone</em></i><i class="skdot '+side+'" style="left:'+Math.max(2,Math.min(98,x)).toFixed(1)+'%"></i><span class="skap">Airport</span></div>'+
+      '<div class="skmark">'+ch("m."+r.k,"in","Within error",M[r.k])+ch("m."+r.k,"out","Outside error",M[r.k])+'</div></div>'; }).join("")+'</div></div>';
+  return h+jpNext(w,"Skeptic",0); }
+// ---- step 2: one clear map for the chosen element; filled = outside error, outlined = within; orange = more than the airport, blue = less
+function skMap2(w,p){ var S2=skSites(w), R=skRows(w).filter(function(r){ return r.p==p; }), by={}; R.forEach(function(r){ by[r.s.id]=r; });
+  var pts=S2.map(function(s){ return [s.st.lat,s.st.lon]; });
+  var la0=Math.min.apply(null,pts.map(function(q){ return q[0]; }))-0.025, la1=Math.max.apply(null,pts.map(function(q){ return q[0]; }))+0.025, lo0=Math.min.apply(null,pts.map(function(q){ return q[1]; }))-0.05, lo1=Math.max.apply(null,pts.map(function(q){ return q[1]; }))+0.05;
+  var W=300,H=Math.max(150,Math.round(W*(la1-la0)/((lo1-lo0)*0.82))), X=function(lo){ return (lo-lo0)/(lo1-lo0)*W; }, Y=function(la){ return (la1-la)/(la1-la0)*H; }, VW=W+330;
+  var inb=function(la,lo){ return la>la0&&la<la1&&lo>lo0&&lo<lo1; };
+  var h='<svg class="skmap2" viewBox="-14 -14 '+VW+' '+(H+60)+'" role="img" aria-label="'+esc(SK_PART[p])+': each site minus the airport"><rect x="-14" y="-14" width="'+VW+'" height="'+(H+60)+'" class="skbg"/>';
+  // the airport is south-west of the team: an arrow at the bottom edge pointing to it, with its distance
+  var km=function(a,b,c,d){ var R=6371,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180,q=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)*Math.sin(dn/2); return 2*R*Math.asin(Math.sqrt(q)); };
+  var cla=(la0+la1)/2, clo=(lo0+lo1)/2, dkm=Math.round(km(cla,clo,35.042,-89.977));
+  if(inb(35.042,-89.977)) h+='<rect x="'+(X(-89.977)-9)+'" y="'+(Y(35.042)-9)+'" width="18" height="18" class="skap2"/><text x="'+(X(-89.977)+14)+'" y="'+(Y(35.042)+6)+'" class="sk2l"><tspan font-weight="700">Airport</tspan> 0</text>';
+  else h+='<g class="skapo"><rect x="0" y="'+(H+16)+'" width="18" height="18" class="skap2"/><text x="26" y="'+(H+31)+'" class="sk2l"><tspan font-weight="700">Memphis airport</tspan> = 0, the baseline, about '+dkm+' km south-west</text></g>';
+  var L=S2.map(function(s){ return {s:s,r:by[s.id],x:X(s.st.lon),y:Y(s.st.lat)}; }), used=[];
+  L.sort(function(a,b){ return a.y-b.y; }).forEach(function(q){ var y=q.y; used.forEach(function(u){ if(Math.abs(u-y)<36) y=u+36; }); used.push(y); q.ly=y; });
+  L.forEach(function(q){ var r=q.r, v=r?r.d:(p=="sun"?skSun(q.s):null), t=v==null?(p=="sun"?'no sensor':'–'):(p=="sun"?v+' W/m²':skFU(v,p)), cls=r?(r.d>0?' skmore':r.d<0?' skless':' skeven')+(r.out?' skfill':' skline'):' sknil';
+    var lab=q.s.st.area+'  '+t, wd=Math.max(110,lab.length*10+26), lx=q.x+16;
+    if(Math.abs(q.ly-q.y)>3) h+='<line x1="'+q.x+'" y1="'+q.y+'" x2="'+lx+'" y2="'+q.ly+'" class="sklead"/>';
+    h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="7" class="skpt"/><g class="skpill'+cls+'"><rect x="'+lx+'" y="'+(q.ly-15)+'" width="'+wd+'" height="30" rx="15"/><text x="'+(lx+12)+'" y="'+(q.ly+6)+'"><tspan font-weight="700">'+esc(q.s.st.area)+'</tspan>  '+esc(t)+'</text></g>'; });
+  return '<figure class="skfig2">'+h+'</svg></figure>'; }
+function skKey2(){ return '<p class="skkey2"><span><i class="kk skmore skfill"></i>More than the airport</span><span><i class="kk skless skfill"></i>Less than the airport</span><span><i class="kk skmore skfill"></i><i class="kk skless skfill"></i>Filled: outside error</span><span><i class="kk skmore skline"></i><i class="kk skless skline"></i>Outlined: within error</span></p>'; }
+// month by month (temperature only: the long record exists for it): each line its own dash, labelled at its end
+function skTrend2(w,p){ var S2=skSites(w), W=520,H=150, mo=["Jan","Feb","Mar","Apr","May"], all=[], dash=["","8 4","2 4","12 4 2 4"];
+  S2.forEach(function(s){ ((s.trend||{})[p]||[]).forEach(function(v){ if(v!=null) all.push(v); }); });
+  var lo=Math.min(-2.5,Math.min.apply(null,all.concat([0]))), hi=Math.max(1.5,Math.max.apply(null,all.concat([0]))), Y=function(v){ return 12+(hi-v)/(hi-lo)*(H-34); }, X=function(i){ return 84+i*(W-240)/4; };
+  var h='<svg class="sktr2" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(SK_PART[p])+', month by month"><line x1="80" x2="'+X(4)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" class="sk0b"/>';
+  [Math.ceil(lo),Math.floor(hi)].forEach(function(v){ if(v) h+='<text x="76" y="'+(Y(v)+4)+'" text-anchor="end" class="sk2l skdim">'+skF(v).replace('.0','')+'</text>'; });
+  h+='<text x="76" y="'+(Y(0)+4)+'" text-anchor="end" class="sk2l"><tspan font-weight="700">Airport</tspan> 0</text>';
+  mo.forEach(function(m,i){ h+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" class="sk2l skdim">'+m+'</text>'; });
+  var ends=[]; S2.forEach(function(s,j){ var v=(s.trend||{})[p]||[], pt=v.map(function(x,i){ return x==null?null:X(i).toFixed(1)+','+Y(x).toFixed(1); }).filter(Boolean), last=v.length?v[v.length-1]:null;
+    h+='<polyline points="'+pt.join(' ')+'" class="skl2" stroke-dasharray="'+dash[j%4]+'"/>'; if(last!=null) ends.push({y:Y(last),t:s.st.area+' '+skF(last)}); });
+  ends.sort(function(a,b){ return a.y-b.y; }); var uy=[]; ends.forEach(function(e){ var y=e.y; uy.forEach(function(u){ if(Math.abs(u-y)<17) y=u+17; }); uy.push(y); h+='<text x="'+(X(4)+6)+'" y="'+(y+4)+'" class="sk2l">'+esc(e.t)+'</text>'; });
+  return '<figure class="skfig2"><figcaption>'+esc(SK_PART[p])+', January to May 2026, °C</figcaption>'+h+'</svg></figure>'; }
+function skStep2(w){ var R=skRows(w), rv=RV?'<p class="rvtag">Review copy: real readings, 13 to 19 February 2026.</p>':'';
+  var tk=(skE=="aft"||skE=="night")?'<p class="skkey"><span><i class="skkd" style="background:#d9534f"></i>Warmer than the airport</span><span><i class="skkd" style="background:#3a78c2"></i>Cooler</span><span><i class="skkd skkr"></i>Ringed: outside error</span></p>':skKey2(); var h=rv+skTabs(R,{},false)+tk+((skE=="aft"||skE=="night")?'<div class="skmaps2 sktemp">'+skMap(w,skE)+skTrend2(w,skE)+'</div>':'<div class="skmaps2">'+skMap2(w,skE)+'</div>');
+  return h+jpBox("Skeptic","pat","What pattern do you see? Which elements differ, where, and has it changed since January?",3,JP_MIN.sk)+jpNext(w,"Skeptic",1); }
+// ---- step 3 evidence for the other elements: this site, the airport, and other backyard stations nearby
+var SK_WHY2={rh:["The sensor sits over a lawn, garden or wet ground","The sensor is shaded or in a sheltered corner","Different air reached the site and the airport","A problem with the station"],
+  wind:["Trees, houses or fences shelter the wind sensor","The wind sensor is mounted lower than the airport's (10 m)","The airport is open, flat ground","A problem with the station"],
+  pr:["The station's height above sea level is set wrong","The sensor drifted and needs setting","A front or storm passed between the two","A problem with the station"],
+  rain:["Showers or storms fell in one place and missed the other","Trees or buildings block the rain gauge","Wind blows rain past a small gauge","The gauge was clogged or not level","A problem with the station"]};
+function skNear(id,p){ if(typeof SK_EL=="undefined") return null; var mine=jpStations(teamNum(S.team),jpSize()).map(function(s){ return s.id; }), a=[];
+  Object.keys(SK_EL).forEach(function(k){ if(k!=id&&mine.indexOf(k)<0&&SK_EL[k][p]!=null) a.push(SK_EL[k][p]-(p=="rain"?SK_APRAIN:0)); });
+  return a.length?Math.round(a.reduce(function(s,x){ return s+x; },0)/a.length*10)/10:null; }
+skPanel=(function(f){ return function(w,i){
+  if(i==0&&skRows(w).length) return skStep1(w);
+  if(i==1&&skRows(w).length) return skStep2(w);
+  if(i==2){ var O=skOutRows(w);
+    if(!O.length) return f(w,i);
+    var X=jpH(w,"Skeptic"), Y2=X.y||{}, tipb=function(t){ return '<button type="button" class="tipi" data-tip="'+esc(t)+'" aria-label="'+esc(t)+'">i</button>'; };
+    var done=function(r){ var sl=Y2[r.k]||{}; return Object.keys(sl).some(function(k){ return sl[k]; })&&jpW(jpGet("y"+r.k,w,"Skeptic"))>=JP_MIN.off; };
+    var cur=O.filter(function(r){ return r.k==JP.skO; })[0]||O.filter(function(r){ return !done(r); })[0]||O[0];
+    var tile=function(l,v,sub,tip){ return '<div class="sket"><span class="sketl">'+l+(tip?tipb(tip):'')+'</span><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'; };
+    var rv=RV?'<p class="rvtag">Review copy: real readings, 13 to 19 February 2026.</p>':'';
+    var D=skData(), ag=D&&D.cloud_agree?Object.keys(D.cloud_agree).map(function(k){ var a=D.cloud_agree[k]; return {n:{NQA:"Millington",M01:"North Memphis",AWM:"West Memphis",OLV:"Olive Branch"}[k],same:a[0],of:a[1]}; }):[];
+    var sky=ag.length?'<div class="sket sketw"><span class="sketl">Same sky as Memphis airport'+tipb('The share of hours this week when each of the other airports reported the same sky as Memphis airport. Low numbers mean the sky, and the rain, differed across the area.')+'</span><b>'+ag.map(function(a){ return esc(a.n)+' '+Math.round(100*a.same/Math.max(1,a.of))+'%'; }).join(' · ')+'</b></div>':'';
+    var h=rv+skOTabs(O,cur,done)+O.map(function(r){ var sel=Y2[r.k]||{}, el=skEl(r.p), temp=(r.p=="aft"||r.p=="night"), why=temp?SK_WHY:(SK_WHY2[r.p]||SK_WHY), t='';
+      if(temp){ var E=skEv(r), part=r.p=="aft"?'afternoons':'nights', n=function(c){ return c+' reading'+(c==1?'':'s'); };
+        t=tile('Nearby backyard stations',skF(E.nb)+' °C','','This site minus the backyard stations nearby, over the same hours.')+
+          tile('Clear, calm '+part,E.ncc?skF(E.cc)+' °C':'none',E.ncc?n(E.ncc):'this week','This site minus the airport when the airport had clear sky or few clouds and wind under 5 knots.')+
+          tile('Cloudy or windy '+part,E.ncw?skF(E.cw)+' °C':'none',E.ncw?n(E.ncw):'this week','This site minus the airport at all the other times.'); }
+      else { var nb=skNear(r.s.id,r.p);
+        t=(r.p=="rain"?tile('This site',(Math.round((r.d+SK_APRAIN)*10)/10)+' mm','the week')+tile('Airport',SK_APRAIN.toFixed(1)+' mm','the week'):'')+
+          tile('Other backyard stations nearby',nb==null?'none':skFU(nb,r.p),'their difference from the airport','The average difference from the airport of the backyard stations near Memphis that are not your team’s. If they differ the same way, the cause is likely shared.'); }
+      return '<div class="jpoff skoff"'+(r.k==cur.k?'':' hidden')+'><p class="skoh"><b>'+skFU(r.d,r.p)+'</b> from the airport ('+el[1].toLowerCase()+', '+el[2]+'). The error is ±'+r.e.toFixed(1)+' '+el[3]+'.</p><div class="skets">'+t+
+        '<div class="sket sketw"><span class="sketl">Where it is</span><b>'+jpWhere(r.s.st)+'</b></div>'+(temp||r.p=="rain"||r.p=="rh"?sky:'')+
+        '</div><p class="jwq"><b>What explains it?</b> Choose all that the evidence supports.</p><div class="jpwhy">'+why.map(function(x,k){ return jwChip("jw-psk",r.k+"|"+k,x,!!sel[k]); }).join("")+'</div>'+
+        jpBox("Skeptic","y"+r.k,"Your explanation, from the evidence",3,JP_MIN.off)+'</div>'; }).join("");
+    return h+jpNext(w,"Skeptic",2); }
+  return f(w,i); }; })(skPanel);
+function skOTabs(O,cur,done){ return '<div class="cbtabs sktabs" role="tablist">'+O.map(function(r){ var on=r.k==cur.k, el=skEl(r.p); return '<button role="tab" class="cbtab sktab'+(on?' on':'')+(done(r)?' ok':'')+'" aria-selected="'+on+'" data-act="jw-skt" data-d="'+r.k+'">'+(done(r)?ic("check"):'')+esc(r.s.st.area)+'<small>'+el[1].toLowerCase()+(r.p=="aft"||r.p=="night"?' '+el[2]:'')+' '+skFU(r.d,r.p)+'</small></button>'; }).join("")+'</div>'; }
+// the Skeptic's post and the explanation list name each element with its unit
+skText=(function(f){ return function(w){ var t=f(w); return t.replace(/Each site minus the Memphis airport, this week, °C \(afternoons: noon and 3 pm; nights: 3 am and 6 am\):\n[\s\S]*?\n\nThe pattern/,function(){
+  var X=jpH(w,"Skeptic"), M=X.m||{}; return 'Each site minus the Memphis airport, this week (temperature afternoons: noon and 3 pm; nights: 3 am and 6 am):\n'+skRows(w).map(function(r){ var el=skEl(r.p); return r.s.st.area+', '+el[1].toLowerCase()+' '+el[2]+': '+skFU(r.d,r.p)+' (error ±'+r.e.toFixed(1)+'), '+(M[r.k]=="out"?'outside error':M[r.k]=="in"?'within error':'not marked'); }).join('\n')+'\n\nThe pattern'; }); }; })(skText);
+jwAct=(function(f){ return function(a,el){ if(a!="jw-ske") return f(a,el); var d=el.getAttribute("data-d"), y=jwKeep(); skE=d; render(); jwBack(y,'[data-act="jw-ske"][data-d="'+d+'"]'); }; })(jwAct);
+skText=(function(f){ return function(w){ var t=f(w), X=jpH(w,"Skeptic"), Y2=X.y||{}, O=skOutRows(w), G=function(b){ return jpGet(b,w,"Skeptic").trim(); };
+  if(!O.length) return t; return t.replace(/\n\nWhy the differences outside error exist:\n[\s\S]*$/,'\n\nWhy the differences outside error exist:\n'+O.map(function(r){ var sel=Y2[r.k]||{}, L=(r.p=="aft"||r.p=="night")?SK_WHY:(SK_WHY2[r.p]||SK_WHY), el=skEl(r.p);
+    return r.s.st.area+', '+el[1].toLowerCase()+' '+el[2]+': '+(L.filter(function(x,k){ return sel[k]; }).join('; ')||'–')+'. '+G("y"+r.k); }).join('\n')); }; })(skText);
+skRvText=(function(f){ return function(w){ var t=f(w); return t.replace(/Each site minus the Memphis airport, this week, °C:\n[\s\S]*?\n\nThe pattern/,function(){ return 'Each site minus the Memphis airport, this week:\n'+skRows(w).map(function(r){ var el=skEl(r.p); return r.s.st.area+', '+el[1].toLowerCase()+' '+el[2]+': '+skFU(r.d,r.p)+' (error ±'+r.e.toFixed(1)+'), '+(r.out?'outside error':'within error'); }).join('\n')+'\n\nThe pattern'; }); }; })(skRvText);
 
 // ===== Tester bar (review copy only). Eron 14 Dec 5:56 pm: "I need to be able to see the different jobs and the different days and to be able to see where the record buttons are. I am testing it."
 // A small "Test" pill at the bottom right opens a panel: Job (any of the four), Day (Mon-Sun of the sample week), Time (morning, afternoon, night).

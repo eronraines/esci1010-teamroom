@@ -7508,7 +7508,7 @@ function gsPanel(k){ var g=gsS(), L='', R='';
   if(k=="rec"){
     var nx=nextOpen(), has=recHas(now(),half(now()));
     L='<p class="gslead"><b>Record</b> brings your station’s readings into the tea room.</p>'+
-      gsList(['Record <b>twice a day</b>: morning, then afternoon or evening.','Keep them at least <b>'+CFG.MIN_GAP_HOURS+' hours</b> apart.','The week runs <b>Friday to Thursday</b>, 11 pm.']);
+      gsList(['Record <b>once a day</b>, before midnight.','The week runs <b>Friday to Thursday</b>, 11 pm.']);
     R=gsDone("rec")?gsOk('Done: your first record arrived'+(S.last?' ('+new Date(S.last).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"})+')':'')+'.')
       :'<button class="go" data-act="record"'+(nx||has?' disabled':'')+'>Record now</button>'+(has?'<p class="hint">This half-day is already recorded.</p>':nx?'<p class="hint">Next Record opens at '+nx.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+'.</p>':'');
   }
@@ -7554,7 +7554,7 @@ function gsPanel(k){ var g=gsS(), L='', R='';
   return [L,R]; }
 // ---------- how the tea room works: a short tour, then four questions (each right to finish)
 var GS_Q=[
- {q:"When do you press Record?",o:[["Every day: once in the morning and once in the afternoon or evening.",1,"Two records a day, every day, at least "+CFG.MIN_GAP_HOURS+" hours apart."],["Once a day, at noon.",0,"One a day misses half your records: you record morning and afternoon."],["Only when the weather changes.",0,"Records are due every morning and afternoon, whatever the weather."]]},
+ {q:"When do you press Record?",o:[["Once every day, before midnight.",1,"One record a day, every day, before midnight."],["Twice a day, morning and afternoon.",0,"Once a day is enough: one record each day, before midnight."],["Only when the weather changes.",0,"A record is due every day, whatever the weather."]]},
  {q:"It is Thursday evening. One teammate has sent only 3 of this week’s 10 clouds. What happens if they do not catch up by 11 pm?",o:[["Your whole team loses a point.",1,"Each member under 90% of what was due by Thursday 11 pm costs the team 1 point."],["Only that teammate loses points.",0,"They lose their own points, and the team loses 1 too."],["Nothing: the week starts over on Friday.",0,"The week closes Thursday at 11 pm, and the shortfall counts."]]},
  {q:"You know you will be away all of Week 6. What do you do?",o:[["Send an Away request in Canvas by Friday of Week 5.",1,"Away requests open on the Monday of the week before and are due that Friday at 11:59 pm. Up to 2 a term; your instructor approves them."],["Tell your team in Teams on the day.",0,"Leave is approved by your instructor through the Canvas Away request, ahead of time."],["Nothing: the tea room covers for you.",0,"The tea room adjusts only after your instructor approves an Away request."]]},
  {q:"Which job starts the chain each week?",o:[["The Collector",1,typeof JP_WHAT!="undefined"?JP_WHAT.Collector:"The Collector is first."],["The Reporter",0,"The Reporter is last: they put the others’ posts together."],["The Forecaster",0,"The Forecaster works from the Skeptic’s checked numbers, so comes later."]]}];
